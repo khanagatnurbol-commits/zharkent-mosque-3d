@@ -1,0 +1,25 @@
+{
+  "name": "zharkent-mosque-3d",
+  "version": "1.0.0",
+  "description": "мешіт",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khanagatnurbol-commits/zharkent-mosque-3d.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/khanagatnurbol-commits/zharkent-mosque-3d/issues"
+  },
+  "homepage": "https://github.com/khanagatnurbol-commits/zharkent-mosque-3d#readme",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "three": "^0.170.0"
+  }
+}

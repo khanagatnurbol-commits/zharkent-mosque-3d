@@ -1,0 +1,5 @@
+node_modules/
+build/
+audio/*.npy
+audio/test_*.wav
+*.tmp
