@@ -30,3 +30,12 @@ ffmpeg -y -v error -framerate 30 -i build/frames/f%04d.jpg -i build/mix_norm.wav
 cp audio/voice_60s.wav $OUT/Zharkent_Mosque_Voiceover_KZ.wav
 cp build/Zharkent_Mosque_KZ.srt build/Zharkent_Mosque_Cover.png $OUT/
 ls -la $OUT
+
+# GitHub 100 MB шегі үшін: 2-pass 11 Mbps (~85 MB) қайта кодтау
+for f in Zharkent_Mosque_3D_60sec Zharkent_Mosque_3D_No_Subtitles; do
+  mv dist/$f.mp4 build/$f.hq.mp4
+  ffmpeg -v error -y -i build/$f.hq.mp4 -c:v libx264 -preset slow -b:v 11M -maxrate 16M -bufsize 22M \
+    -profile:v high -pix_fmt yuv420p -pass 1 -passlogfile build/x264 -an -f mp4 /dev/null
+  ffmpeg -v error -y -i build/$f.hq.mp4 -c:v libx264 -preset slow -b:v 11M -maxrate 16M -bufsize 22M \
+    -profile:v high -pix_fmt yuv420p -pass 2 -passlogfile build/x264 -c:a copy -movflags +faststart dist/$f.mp4
+done
