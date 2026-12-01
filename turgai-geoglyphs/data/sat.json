@@ -1,0 +1,45 @@
+{
+ "ushtogay": {
+  "lat": 50.832933,
+  "lon": 65.326276,
+  "size_m": 3000,
+  "product": "S2B_41UPS_20220920_0_L2A"
+ },
+ "triradial": {
+  "lat": 50.102778,
+  "lon": 65.360833,
+  "size_m": 3000,
+  "product": "S2A_41UPR_20220922_0_L2A"
+ },
+ "ashutasty": {
+  "lat": 50.227727,
+  "lon": 66.285,
+  "size_m": 3000,
+  "product": "S2A_41UQR_20220922_0_L2A"
+ },
+ "ring": {
+  "lat": 50.368283,
+  "lon": 66.150156,
+  "size_m": 3000,
+  "product": "S2A_41UQR_20220922_0_L2A"
+ },
+ "nazca": {
+  "lat": -14.7,
+  "lon": -75.12,
+  "size_m": 9000,
+  "product": "S2B_18LVJ_20230721_1_L2A"
+ },
+ "region": {
+  "W": 63.8,
+  "S": 49.4,
+  "E": 67.8,
+  "N": 51.7,
+  "res": 0.0015
+ },
+ "ushtogay_mid": {
+  "lat": 50.832933,
+  "lon": 65.326276,
+  "size_m": 24000,
+  "product": "S2B_41UPS_20220920_0_L2A"
+ }
+}
