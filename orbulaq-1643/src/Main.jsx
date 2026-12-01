@@ -113,7 +113,7 @@ const Numbers = ({a, b}) => {
   const sweep = interpolate(t, [l(tJ + 2.4), l(tJ + 4.4)], [0, 500], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill>
-      <Shot id="dawn" rate={0.85} style={{filter: 'blur(10px) brightness(.35) saturate(.7)', transform: 'scale(1.1)'}} />
+      <Shot id="dawn" rate={0.85} style={{filter: 'brightness(.3) saturate(.6)'}} />
       <div style={{position: 'absolute', top: 330, left: 90, right: 90, opacity: fadeIn(t, l(tJ))}}>
         <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 34, color: GOLD}}>ЖӘҢГІР ХАН — 600 САРБАЗ</div>
         <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 34, color: RED, opacity: fadeIn(t, l(tJ + 2.4))}}>БАТЫР ҚОНТАЙШЫ — 50 000 ЖАУЫНГЕР</div>
@@ -238,8 +238,8 @@ const Smoke6 = ({a, b}) => {
     <AbsoluteFill>
       <Shot id="fog" />
       <Smoke opacity={0.7} />
-      <Title at={l(tS - 0.2)} until={l(b + 0.3)} top={430} size={92} text="САСЫҚТЕКЕ ТҮТІНІ" />
-      <Chip at={l(tS + 0.6)} until={l(b + 0.3)} top={560} size={32}>АУЫЗША ТАРИХИ ДЕРЕК</Chip>
+      <Title at={l(tS - 0.2)} until={l(b + 0.3)} top={430} size={72} spacing={4} text="САСЫҚТЕКЕ ТҮТІНІ" />
+      <Chip at={l(tS + 0.6)} until={l(b + 0.3)} top={545} size={32}>АУЫЗША ТАРИХИ ДЕРЕК</Chip>
       <Chip at={l(tN)} until={l(b + 0.3)} top={680} border="rgba(224,83,63,.8)" size={30}>✗ XVII ғасырдағы жазбаша құжаттармен расталмаған</Chip>
       <MapNote at={l(tS + 1)} until={l(b + 0.3)} top={1070} text="Өсімдіктің нақты түрі ғылыми тұрғыдан анықталмаған" />
     </AbsoluteFill>
@@ -263,7 +263,7 @@ const Ally = ({a, b}) => {
       </MapView>
       {PHOTO.sherdor && (
         <AbsoluteFill style={{opacity: fadeIn(t, l(tPhoto), 0.7)}}>
-          <Img src={staticFile(PHOTO.sherdor)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(.45) saturate(.8)', transform: 'scale(1.2)'}} />
+          <Img src={staticFile('orb/photos/registan_blur.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(.45) saturate(.8)'}} />
           <div style={{position: 'absolute', top: 820, left: 40, right: 40, height: 400, overflow: 'hidden', borderRadius: 18, border: '2px solid rgba(242,193,78,.6)', boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>
             <Img src={staticFile(PHOTO.sherdor)} style={{position: 'absolute', height: 400, left: interpolate(t, [l(tPhoto), l(tPhoto) + 6], [-0, -330], {extrapolateRight: 'clamp'}), top: 0}} />
           </div>
@@ -306,10 +306,7 @@ const Archive = ({a, b}) => {
   return (
     <AbsoluteFill style={{background: '#1b140c'}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #d9c39a 0%, #b8996a 45%, #6d5435 85%, #2a1f12 100%)', transform: `scale(${1.03 + t * 0.004})`}} />
-      <svg width="1080" height="1920" style={{position: 'absolute', opacity: 0.35, mixBlendMode: 'multiply'}}>
-        <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7" /><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .9 0" /></filter>
-        <rect width="1080" height="1920" filter="url(#paper)" />
-      </svg>
+      <Img src={staticFile('orb/paper.png')} style={{position: 'absolute', width: 1080, height: 1920, opacity: 0.55, mixBlendMode: 'multiply'}} />
       <div style={{position: 'absolute', top: 330, left: 90, right: 90, textAlign: 'center', color: '#2b1d0e'}}>
         <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 150, lineHeight: 1, opacity: fadeIn(t, l(a + 0.3))}}><CountUp to={1644} at={l(a + 0.3)} dur={1.0} /></div>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 28, letterSpacing: 3, marginTop: 8, opacity: fadeIn(t, l(a + 0.9))}}>ЖАЗБАША ТАРИХИ ДЕРЕК</div>
@@ -390,7 +387,7 @@ const Finale = ({a}) => {
       <Rays x={120} y={790} color="255,170,110" strength={0.38} />
       <Dust count={60} seed="fin" color="255,210,160" opacity={0.6} />
       <AbsoluteFill style={{background: 'rgba(0,0,0,.25)', opacity: fadeIn(t, l(cta), 0.8)}} />
-      <Title at={l(a + 0.2)} until={l(cta)} top={430} size={120} spacing={6} text="ОРБҰЛАҚ — 1643" />
+      <Title at={l(a + 0.2)} until={l(cta)} top={450} size={88} spacing={4} text="ОРБҰЛАҚ — 1643" />
       <div style={{position: 'absolute', top: 640, left: 40, right: 40, textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 62, letterSpacing: 5, color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,.8)', opacity: fadeOut(t, l(cta) - 0.5, 0.5)}}>
         <div style={{opacity: fadeIn(t, l(tE))}}>ЕРЛІК.</div>
         <div style={{opacity: fadeIn(t, l(tB))}}>БІРЛІК.</div>

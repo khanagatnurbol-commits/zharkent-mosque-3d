@@ -21,7 +21,7 @@ export const SERIF = 'Cormorant, "PT Serif", serif';
 export const shadow = '0 3px 14px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)';
 
 // Layout guards (1080×1920 design space). Logo zone: y 110–270. Info zone: y 300–1150. Name cards: 1150–1260. Captions: 1290–1450.
-export const ZONE = {logoTop: 125, logoW: 150, infoTop: 310, infoBottom: 1150, capTop: 1300};
+export const ZONE = {logoTop: 125, logoW: 158, infoTop: 310, infoBottom: 1150, capTop: 1300};
 
 // t = seconds relative to the enclosing Sequence
 export const useT = () => useCurrentFrame() / FPS;
@@ -73,7 +73,7 @@ export const Chip = ({at, until = 999, top, left, right, children, color = 'rgba
   return (
     <div style={{position: 'absolute', top, ...pos, opacity: o, transform: `translateX(${x}px)`}}>
       <div style={{display: 'inline-block', padding: '12px 22px', background: color, border: `2px solid ${border}`, borderRadius: 14,
-        fontFamily: SANS, fontWeight: 700, fontSize: size, color: '#fff', textAlign: align, lineHeight: 1.25, backdropFilter: 'blur(6px)', maxWidth: 820}}>
+        fontFamily: SANS, fontWeight: 700, fontSize: size, color: '#fff', textAlign: align, lineHeight: 1.25, maxWidth: 820}}>
         {children}
       </div>
     </div>
@@ -123,10 +123,7 @@ export const FilmLook = ({grain = 0.06}) => {
     <AbsoluteFill style={{pointerEvents: 'none', zIndex: 40}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 58%, rgba(0,0,0,.6) 100%)'}} />
-      <svg width="100%" height="100%" style={{position: 'absolute', opacity: grain, mixBlendMode: 'overlay'}}>
-        <filter id={`g${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={seed} /></filter>
-        <rect width="100%" height="100%" filter={`url(#g${seed})`} />
-      </svg>
+      <Img src={staticFile(`orb/grain${seed}.png`)} style={{position: 'absolute', width: '100%', height: '100%', opacity: grain * 1.6, mixBlendMode: 'overlay'}} />
     </AbsoluteFill>
   );
 };
@@ -170,7 +167,7 @@ export const Smoke = ({opacity = 0.6, color = '205,203,195'}) => {
         const x = ((f * (0.6 + i * 0.25) + i * 400) % 2400) - 900;
         const y = 500 + i * 260 + Math.sin(f / 50 + i) * 40;
         return <div key={i} style={{position: 'absolute', left: x, top: y, width: 1500, height: 700, borderRadius: '50%',
-          background: `radial-gradient(ellipse, rgba(${color},${opacity * (0.55 - i * 0.05)}) 0%, rgba(${color},0) 70%)`, filter: 'blur(30px)'}} />;
+          background: `radial-gradient(ellipse, rgba(${color},${opacity * (0.55 - i * 0.05)}) 0%, rgba(${color},${opacity * 0.2}) 35%, rgba(${color},0) 70%)`}} />;
       })}
     </AbsoluteFill>
   );

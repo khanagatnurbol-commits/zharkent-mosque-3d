@@ -48,7 +48,7 @@ export const Region = ({p, s, pts, color, at, until = 999, label, labelAt, size 
   const L = labelAt || c;
   return (
     <g opacity={o}>
-      <path d={d} fill={color} fillOpacity={0.28} stroke={color} strokeWidth={3 / s} strokeDasharray={`${10 / s} ${7 / s}`} style={{filter: 'blur(0.4px)'}} />
+      <path d={d} fill={color} fillOpacity={0.28} stroke={color} strokeWidth={3 / s} strokeDasharray={`${10 / s} ${7 / s}`} />
       {label && <text x={L[0]} y={L[1]} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={size / s} fill="#fff" stroke="rgba(0,0,0,.65)" strokeWidth={5 / s} paintOrder="stroke" letterSpacing={2 / s}>{label.split('\n').map((ln, i) => <tspan key={i} x={L[0]} dy={i ? size * 1.1 / s : 0}>{ln}</tspan>)}</text>}
     </g>
   );
