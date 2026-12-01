@@ -7,7 +7,7 @@ from pathlib import Path
 from scipy import signal
 
 SR = 48000
-DUR = 90.0
+DUR = 96.5
 N = int(SR * DUR)
 ROOT = Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(7)
@@ -116,11 +116,11 @@ for tm, a in [(6.1, 1.0), (10.8, 0.7), (15.0, 0.8), (27.6, 0.6), (33.7, 0.6), (4
     hit(tm, a)
 
 # final swell
-sw = np.interp(t, [0, 82, 87, 90], [0, 0, 1, 0])
+sw = np.interp(t, [0, 82, 87, 91], [0, 0, 1, 0])
 music += lp(saw_pad(note(50), N, 0.25) + saw_pad(note(57), N, 0.25), 1500) * sw * 0.10
 
 # master fades
-music *= np.interp(t, [0, 1.0, 88.5, 90], [0, 1, 1, 0])
+music *= np.interp(t, [0, 1.0, 89.0, 90.5, 95.0, 96.5], [0, 1, 1, 0.55, 0.55, 0])
 
 # ---------- SFX ----------
 sfx = np.zeros(N)

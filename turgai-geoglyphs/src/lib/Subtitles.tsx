@@ -6,8 +6,8 @@ import {lerp} from './ui';
 
 const KEY = /^(\d[\d\s,.]*|«Наска»|Наска|Торғай|Үштоғай|Ашутас|Бестам|Google|Earth)$/;
 
-export const Subtitles: React.FC = () => {
-  const f = useCurrentFrame();
+export const Subtitles: React.FC<{offset?: number}> = ({offset = 0}) => {
+  const f = useCurrentFrame() + offset * FPS;
   const t = f / FPS;
   const cue = CUES.find((c) => t >= c.start - 0.05 && t < c.end + 0.12);
   if (!cue) return null;
