@@ -407,7 +407,7 @@ const Compare: React.FC<{f: number}> = ({f}) => {
   };
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg,#0b1424,#1a140c)'}}>
-      <Panel top={210} title="ҚАЗАҚСТАН — ТОРҒАЙ" color={C.gold} delay={0} bullets={['Дала', 'Топырақ үйінділері', 'Шаршы, айқыш, шеңбер', '2 нысан ≈ 2800 жыл (OSL)']}>
+      <Panel top={196} title="ҚАЗАҚСТАН — ТОРҒАЙ" color={C.gold} delay={0} bullets={['Дала', 'Топырақ үйінділері', 'Шаршы, айқыш, шеңбер', '2 нысан ≈ 2800 жыл (OSL)']}>
         <svg width={1000} height={210}>
           <rect x={0} y={120} width={1000} height={90} fill="#6b5034" />
           <rect x={0} y={112} width={1000} height={10} fill="#8b8a52" />
@@ -417,7 +417,7 @@ const Compare: React.FC<{f: number}> = ({f}) => {
           <text x={500} y={30} fill="#fff" fontFamily="Montserrat" fontWeight={800} fontSize={26} textAnchor="middle">ҚИМА: топырақ үйіледі ↑</text>
         </svg>
       </Panel>
-      <Panel top={750} title="ПЕРУ — НАСКА" color={C.blue} delay={14} bullets={['Шөл', 'Үстіңгі қабатты аршу', 'Құстар, жануарлар, сызықтар', 'б.з.д. 500 – б.з. 500 жж. (UNESCO)']}>
+      <Panel top={728} title="ПЕРУ — НАСКА" color={C.blue} delay={14} bullets={['Шөл', 'Үстіңгі қабатты аршу', 'Құстар, жануарлар, сызықтар', 'б.з.д. 500 – б.з. 500 жж. (UNESCO)']}>
         <svg width={1000} height={210}>
           <rect x={0} y={120} width={1000} height={90} fill="#e2c79a" />
           <rect x={0} y={104} width={1000} height={18} fill="#6e3a26" />
@@ -430,8 +430,8 @@ const Compare: React.FC<{f: number}> = ({f}) => {
           <text x={500} y={40} fill="#fff" fontFamily="Montserrat" fontWeight={800} fontSize={26} textAnchor="middle">ҚИМА: қара тастар алынып, ашық қабат ашылады ↓</text>
         </svg>
       </Panel>
-      <div style={{position: 'absolute', left: 64, right: 170, top: 1282, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 22, color: 'rgba(255,255,255,0.7)', opacity: lerp(f, 40, 55, 0, 1)}}>
-        Екі ескерткіштің арасында тарихи байланыс дәлелденбеген · сызбалар шартты
+      <div style={{position: 'absolute', left: 64, right: 170, top: 1262, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 20, whiteSpace: 'nowrap', color: 'rgba(255,255,255,0.7)', opacity: lerp(f, 40, 55, 0, 1)}}>
+        Тарихи байланысы дәлелденбеген · қималар шартты
       </div>
     </AbsoluteFill>
   );
