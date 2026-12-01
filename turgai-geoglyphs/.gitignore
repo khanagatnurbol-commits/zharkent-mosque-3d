@@ -1,0 +1,12 @@
+node_modules
+out/test
+out/render.log
+out/render_time.log
+out/video_silent.mp4
+*.log
+out/chunks
+out/mix.wav
+out/music.wav
+out/concat.txt
+turgai-geoglyphs/out/outro.mp4
+out/outro.mp4
