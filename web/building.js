@@ -13,6 +13,8 @@ export const DIM = { L: 54, W: 28, colX: 26, colZ: 13, wallX: 23.6, wallZ: 10.6,
 export function buildMosque(scene) {
   const B = { parts: {}, mats: {} };
   const root = new THREE.Group(); scene.add(root); B.root = root;
+  // mirrored along x: the entrance gablet faces the gate (+x), the tower stands at the rear (-x), as in the drone footage
+  root.scale.x = -1;
   const cast = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 
   // ---------- materials ----------
@@ -321,6 +323,7 @@ export function buildMosque(scene) {
     // courtyard paving
     const pv2 = stoneTex(); pv2.repeat.set(12, 1.5);
     const path = new THREE.Mesh(new THREE.PlaneGeometry(18, 7), new THREE.MeshStandardMaterial({ map: pv2, roughness: 0.95 })); path.rotation.x = -Math.PI / 2; path.position.set(38.5, 0.03, 0); g.add(path);
+    g.scale.x = -1; // undo the root mirror: gate and compound stay at +x
     cast(g); root.add(g); B.parts.gate = g;
   }
 

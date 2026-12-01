@@ -143,7 +143,7 @@ function makeTrees(scene) {
     list.push({ x, z, t: r() < 0.4 ? 'p' : 'r' });
   }
   // a few garden trees in the courtyard (front yard and behind the hall)
-  for (const [x, z] of [[34, 17.5], [38, -17.5], [41, 15.5], [-35, -12], [-36, 2]]) list.push({ x, z, t: 'r', s: 0.55 });
+  for (const [x, z] of [[34, 17.5], [38, -17.5], [41, 15.5], [-33, -25], [-34, 25]]) list.push({ x, z, t: 'r', s: 0.55 });
   const fol = foliageGeo(4, 3);
   const pop = list.filter((t) => t.t === 'p'), rnd = list.filter((t) => t.t === 'r');
   const leafMat = new THREE.MeshStandardMaterial({ color: 0x4f6e35, roughness: 0.85 });

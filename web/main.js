@@ -66,19 +66,19 @@ const SHOTS = [
     { t: 49.6, p: [46, 1.8, 29], l: [14, 9.5, 0], fov: 60 }] },
   // low dolly at the tower-end gallery (replaces the former photo)
   { a: 49.6, b: 53.4, keys: [
-    { t: 49.6, p: [38, 2.0, 15], l: [17, 10, 0], fov: 56 },
-    { t: 53.4, p: [34, 2.8, 12], l: [16, 11, 0], fov: 56 }] },
+    { t: 49.6, p: [-38, 2.0, 15], l: [-17, 10, 0], fov: 56 },
+    { t: 53.4, p: [-34, 2.8, 12], l: [-16, 11, 0], fov: 56 }] },
   // ---- drone sequence: the finished mosque from every side ----
-  // D1: low pass along the south gallery, rear (gablet) end -> tower end
+  // D1: low pass along the south gallery, entrance (gablet) end -> tower end
   { a: 53.4, b: 57.6, keys: [
-    { t: 53.4, p: [-46, 9, 34], l: [-24, 7, 10], fov: 46 },
-    { t: 55.5, p: [-16, 9.5, 36], l: [0, 7, 10], fov: 46 },
-    { t: 57.6, p: [14, 11, 37], l: [20, 10, 6], fov: 46 }] },
+    { t: 53.4, p: [46, 9, 34], l: [24, 7, 10], fov: 46 },
+    { t: 55.5, p: [16, 9.5, 36], l: [0, 7, 10], fov: 46 },
+    { t: 57.6, p: [-14, 11, 37], l: [-20, 10, 6], fov: 46 }] },
   // D2: rise around the tower
   { a: 57.6, b: 61.8, keys: [
-    { t: 57.6, p: [40, 13, 22], l: [18, 15, 0], fov: 44 },
-    { t: 59.7, p: [42, 22, -6], l: [18, 15.5, 0], fov: 44 },
-    { t: 61.8, p: [30, 30, -30], l: [17, 14, 0], fov: 44 }] },
+    { t: 57.6, p: [-40, 13, 22], l: [-18, 15, 0], fov: 44 },
+    { t: 59.7, p: [-42, 22, -6], l: [-18, 15.5, 0], fov: 44 },
+    { t: 61.8, p: [-30, 30, -30], l: [-17, 14, 0], fov: 44 }] },
   // D3: top-down, slowly rotating (roof plan)
   { a: 61.8, b: 65.0, keys: [
     { t: 61.8, p: [-24, 124, -9], l: [0, 0, 0], fov: 40 },
@@ -208,7 +208,7 @@ function renderAt(t, opts = {}) {
       const y0 = 0.5;
       svgHTML += dimLine('d54', new THREE.Vector3(-28, y0, 16.8), new THREE.Vector3(28, y0, 16.8), '<b>54</b> м', t, 38.0, cam, [-70, 0]);
       svgHTML += dimLine('d28', new THREE.Vector3(30.5, y0, -15), new THREE.Vector3(30.5, y0, 15), '<b>28</b> м', t, 39.0, cam, [70, 40]);
-      svgHTML += dimLine('d19', new THREE.Vector3(18, 0.5, -9), new THREE.Vector3(18, 19, -9), 'мұнара <b>19</b> м', t, 40.0, cam, [-200, -60]);
+      svgHTML += dimLine('d19', new THREE.Vector3(-18, 0.5, -9), new THREE.Vector3(-18, 19, -9), 'мұнара <b>19</b> м', t, 40.0, cam, [-200, -60]);
     } else ['d54', 'd28', 'd19'].forEach((id) => { const e = document.getElementById(id); if (e) e.style.opacity = 0; });
   }
   svg.innerHTML = svgHTML;
