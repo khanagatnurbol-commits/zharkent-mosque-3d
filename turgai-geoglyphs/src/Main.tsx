@@ -11,6 +11,8 @@ import {Tag, Heading, Stat, Vignette, Scrims, Grain, Fade, lerp, useIn, ease} fr
 import {C, FONT_BODY, FONT_HEAD, SAFE} from './lib/theme';
 import sat from '../data/sat.json';
 import {GLYPHS} from './lib/glyphs';
+import {PhotoCard} from './PhotoCard';
+import {Img, staticFile} from 'remotion';
 
 const S2 = (k: string) => {
   const p = (sat as any)[k].product as string;
@@ -368,16 +370,22 @@ const SceneNazca: React.FC = () => {
   return (
     <AbsoluteFill>
       <Fade from={0} to={104} inDur={8}><Globe view={globeToPeru} /></Fade>
-      <Fade from={88} to={176} inDur={14}>
-        <SatStack view={{lat: n.lat, lon: n.lon, widthM: W}} layers={[{...LAYERS.nazca, opacity: 1}]} />
+      <Fade from={88} to={216} inDur={14}>
+        <AbsoluteFill style={{overflow: 'hidden', background: '#222'}}>
+          <Img src={staticFile('photos/nazca_sat.jpg')} style={{position: 'absolute', left: -420, top: 0, width: 1920, height: 1920, transform: `scale(${lerp(f, 88, 216, 1.0, 1.18, (t) => t)})`, transformOrigin: '62% 58%'}} />
+        </AbsoluteFill>
         <Scrims />
-        <Tag text="ШЫНАЙЫ СПУТНИКТІК СУРЕТ" sub={S2('nazca') + ' · Наска үстірті'} kind="real" />
-        <div style={{position: 'absolute', left: SAFE.left, top: 1060, fontFamily: FONT_BODY, fontWeight: 700, fontSize: 30, color: C.white, textShadow: '0 2px 10px #000', maxWidth: 800}}>
-          Ұзын түзу сызықтар мен трапециялар ғарыштан көрінеді. Құс пен жануар бейнелері 10 м суретте көрінбейді.
-        </div>
+        <Tag text="ШЫНАЙЫ СПУТНИКТІК СУРЕТ" sub="Наска үстірті, Перу · ұзын сызықтар мен трапециялар" kind="real" />
+        {[
+          {src: 'photos/nazca_hummingbird.jpg', title: 'КОЛИБРИ'},
+          {src: 'photos/nazca_spider.jpg', title: 'ӨРМЕКШІ'},
+          {src: 'photos/nazca_monkey.jpg', title: 'МАЙМЫЛ'},
+        ].map((c, i) => (
+          <PhotoCard key={c.src} src={c.src} title={c.title} credit="Әуеден түсірілген фото" start={112 + i * 12} end={216} x={64 + i * 286} y={680} w={262} h={262} zoom={1.1} />
+        ))}
       </Fade>
-      <Heading kicker="ОҢТҮСТІК АМЕРИКА · ИКА ӨҢІРІ" title="ПЕРУ — НАСКА СЫЗЫҚТАРЫ" start={30} end={176} y={300} size={60} />
-      <Fade from={164} to={331} inDur={14} outDur={1}><Compare f={f - 164} /></Fade>
+      <Heading kicker="ОҢТҮСТІК АМЕРИКА · ИКА ӨҢІРІ" title="ПЕРУ — НАСКА СЫЗЫҚТАРЫ" start={30} end={214} y={345} size={60} />
+      <Fade from={204} to={331} inDur={14} outDur={1}><Compare f={f - 204} /></Fade>
     </AbsoluteFill>
   );
 };
