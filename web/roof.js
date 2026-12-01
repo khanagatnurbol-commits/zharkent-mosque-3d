@@ -6,17 +6,19 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 export function roofSurface(o) {
   const { outer: O, inner: I, yE, yT } = o;
   const p = o.p ?? 1.7, ns = o.ns ?? 18, lift = o.lift ?? 1.2, flare = o.flare ?? 0.8, R = o.R ?? 3.2;
-  const cl = o.cornerLift ?? [1, 1, 1, 1];
-  const cx = (O.x0 + O.x1) / 2, cz = (O.z0 + O.z1) / 2;
   // corners in order: c0=(x0,z1) c1=(x1,z1) c2=(x1,z0) c3=(x0,z0) ; sides k: c_k -> c_{k+1}
-  const oc = [[O.x0, O.z1], [O.x1, O.z1], [O.x1, O.z0], [O.x0, O.z0]];
-  const ic = [[I.x0, I.z1], [I.x1, I.z1], [I.x1, I.z0], [I.x0, I.z0]];
+  // or arbitrary polygons (o.outerPoly / o.innerPoly, same vertex count) e.g. hexagonal pavilion roofs
+  const oc = o.outerPoly ?? [[O.x0, O.z1], [O.x1, O.z1], [O.x1, O.z0], [O.x0, O.z0]];
+  const ic = o.innerPoly ?? [[I.x0, I.z1], [I.x1, I.z1], [I.x1, I.z0], [I.x0, I.z0]];
+  const NC = oc.length;
+  const cl = o.cornerLift ?? new Array(NC).fill(1);
+  const cx = oc.reduce((a, c) => a + c[0], 0) / NC, cz = oc.reduce((a, c) => a + c[1], 0) / NC;
   const dirs = oc.map(([x, z]) => { const v = new THREE.Vector2(x - cx, z - cz).normalize(); return v; });
   const sides = [];
-  for (let k = 0; k < 4; k++) {
-    const a = oc[k], b = oc[(k + 1) % 4];
+  for (let k = 0; k < NC; k++) {
+    const a = oc[k], b = oc[(k + 1) % NC];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    sides.push({ k, a, b, ia: ic[k], ib: ic[(k + 1) % 4], len, n: Math.max(6, Math.round(len * 1.6)),
+    sides.push({ k, a, b, ia: ic[k], ib: ic[(k + 1) % NC], len, n: Math.max(6, Math.round(len * 1.6)),
       dir: new THREE.Vector2(b[0] - a[0], b[1] - a[1]).normalize() });
   }
   const point = (side, u, s) => {
@@ -26,10 +28,10 @@ export function roofSurface(o) {
     let x = ox + (ix - ox) * s, z = oz + (iz - oz) * s;
     let y = yE + (yT - yE) * Math.pow(s, p);
     const wa = Math.exp(-Math.pow((u * len) / R, 2)) * cl[k];
-    const wb = Math.exp(-Math.pow(((1 - u) * len) / R, 2)) * cl[(k + 1) % 4];
+    const wb = Math.exp(-Math.pow(((1 - u) * len) / R, 2)) * cl[(k + 1) % NC];
     const f = Math.pow(1 - s, 2.2);
     y += lift * Math.max(wa, wb) * f;
-    const da = dirs[k], db = dirs[(k + 1) % 4];
+    const da = dirs[k], db = dirs[(k + 1) % NC];
     x += (da.x * wa + db.x * wb) * flare * f; z += (da.y * wa + db.y * wb) * flare * f;
     return new THREE.Vector3(x, y, z);
   };

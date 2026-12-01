@@ -17,8 +17,6 @@
   html, body { margin: 0; background: #000; width: 1080px; height: 1920px; overflow: hidden; }
   #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', sans-serif; }
   canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
-  #photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
-  #photo img { position: absolute; height: 1920px; left: 50%; top: 0; transform-origin: 40% 40%; }
   #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); }
   #topgrad { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(rgba(10,12,14,0.55), rgba(10,12,14,0)); opacity: 0; }
   #flash { position: absolute; inset: 0; background: #fff4dc; opacity: 0; }
@@ -50,7 +48,6 @@
 <body>
 <div id="wrap">
   <canvas id="gl" width="1080" height="1920"></canvas>
-  <div id="photo"><img id="photoimg" src="/web/assets/photo_real.jpg"></div>
   <div id="warm" style="position:absolute;inset:0;opacity:0;mix-blend-mode:soft-light;background:linear-gradient(160deg,#ffb35c 0%,#ff9a3d 45%,#5a3a20 100%)"></div>
   <div id="vig"></div>
   <div id="topgrad"></div>
@@ -117,7 +114,6 @@
     <div class="rule"></div>
     <div class="sub">Қазақстанның бірегей<br>сәулет мұрасы</div>
   </div>
-  <div class="ov" id="iphoto" style="top:1200px; font-size:26px; font-weight:600; color:#f1e6c9">ҚАЗІРГІ КӨРІНІСІ · ФОТО</div>
 
   <div class="ov" id="ifinal" style="top:300px">
     <div class="big" style="font-size:104px">ЖАРКЕНТ<br>МЕШІТІ</div>

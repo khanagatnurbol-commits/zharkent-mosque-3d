@@ -8,7 +8,7 @@ import { seg, eout, eback, sm, rng, lerp, clamp } from './util.js';
 // Dimensions (m). Plan ~54 x 28 m incl. gallery (sources: 54 x 28; e-history: 54.5 x 29).
 // 122 columns: 52 outer gallery + 70 interior. Tower (minaret) apex ~19 m.
 // ---------------------------------------------------------------------------------------
-export const DIM = { L: 54, W: 28, colX: 26, colZ: 13, wallX: 23.6, wallZ: 10.6, base: 0.9, galH: 4.4, eave: 5.8, ridge: 14.5, tower: 19 };
+export const DIM = { L: 54, W: 28, colX: 26, colZ: 13, wallX: 23.6, wallZ: 10.6, base: 0.9, galH: 4.4, eave: 6.2, ridge: 14.5, tower: 19 };
 
 export function buildMosque(scene) {
   const B = { parts: {}, mats: {} };
@@ -24,9 +24,9 @@ export function buildMosque(scene) {
   M.plinth = new THREE.MeshStandardMaterial({ color: 0x9a978f, roughness: 0.85 });
   const rt = roofTex(); rt.map.repeat.set(1, 1);
   M.roof = new THREE.MeshStandardMaterial({ map: rt.map, bumpMap: rt.bump, bumpScale: 1.2, roughness: 0.5, metalness: 0.2, side: THREE.FrontSide });
-  M.under = new THREE.MeshStandardMaterial({ map: rafterTex(), roughness: 0.85, side: THREE.BackSide });
+  M.under = new THREE.MeshStandardMaterial({ map: rafterTex(), color: 0x9a7458, roughness: 0.85, side: THREE.BackSide });
   M.under.name = 'RoofUnderside'; M.roof.name = 'RoofMetalGreen';
-  M.trim = new THREE.MeshStandardMaterial({ color: 0x2b7a55, roughness: 0.5, metalness: 0.3 });
+  M.trim = new THREE.MeshStandardMaterial({ color: 0x4e9a84, roughness: 0.5, metalness: 0.3 });
   const bt = bandTex(), rbt = rawBandTex();
   M.fasciaRaw = new THREE.MeshStandardMaterial({ map: rbt, roughness: 0.8, side: THREE.DoubleSide });
   M.fasciaPaint = new THREE.MeshStandardMaterial({ map: bt, roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0 });
@@ -68,7 +68,7 @@ export function buildMosque(scene) {
   for (let j = 1; j < 9; j++) { const z = -DIM.colZ + j * 26 / 9; cols.push({ x: -DIM.colX, z, g: 1 }, { x: DIM.colX, z, g: 1 }); }
   for (let i = 0; i < 10; i++) for (let j = 0; j < 7; j++) cols.push({ x: -21 + i * 42 / 9, z: -9 + j * 3, g: 0 });
   // order of erection: gallery front-to-back, then interior
-  cols.forEach((c) => { c.h = c.g ? DIM.galH : (c.x > 12 ? 7.6 : 7.2); c.r = c.g ? 0.19 : 0.22; });
+  cols.forEach((c) => { c.h = c.g ? DIM.galH : 6.4; c.r = c.g ? 0.19 : 0.22; });
   const order = cols.map((c, i) => i).sort((a, b) => (cols[b].g - cols[a].g) || (cols[b].x - cols[a].x) || (cols[a].z - cols[b].z));
   B.cols = cols; B.colOrder = order;
   {
@@ -78,7 +78,13 @@ export function buildMosque(scene) {
     const pl = new THREE.InstancedMesh(pg, M.plinth, cols.length);
     cm.castShadow = pl.castShadow = true; cm.receiveShadow = pl.receiveShadow = true;
     cm.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cols.length * 3).fill(1), 3);
-    root.add(cm, pl); B.parts.columns = cm; B.parts.plinths = pl;
+    // blue-painted column bases (as on the real building)
+    const bg = new THREE.CylinderGeometry(1.18, 1.22, 1, 18, 1); bg.translate(0, 0.5, 0);
+    M.colBase = new THREE.MeshStandardMaterial({ color: 0x2f74c0, roughness: 0.55, transparent: true, opacity: 0 });
+    const cb = new THREE.InstancedMesh(bg, M.colBase, cols.length);
+    for (let i = 0; i < cols.length; i++) { const c = cols[i]; _M.compose(_P.set(c.x, DIM.base, c.z), _Q.identity(), _S.set(c.r, 0.32, c.r)); cb.setMatrixAt(i, _M); }
+    cb.renderOrder = 2;
+    root.add(cm, pl, cb); B.parts.columns = cm; B.parts.plinths = pl; B.parts.colBase = cb;
   }
 
   // ---------- beams ----------
@@ -96,8 +102,8 @@ export function buildMosque(scene) {
       ar.push([P(c.x, y - 0.1, c.z), w, 0.18, 0.26]);
     }
     // interior grid beams
-    for (let j = 0; j < 7; j++) ar.push([P(-21.3, 8.2, -9 + j * 3), P(21.3, 8.2, -9 + j * 3), 0.26, 0.36]);
-    for (let i = 0; i < 10; i++) ar.push([P(-21 + i * 42 / 9, 8.0, -9.3), P(-21 + i * 42 / 9, 8.0, 9.3), 0.24, 0.32]);
+    for (let j = 0; j < 7; j++) ar.push([P(-21.3, 7.15, -9 + j * 3), P(21.3, 7.15, -9 + j * 3), 0.26, 0.36]);
+    for (let i = 0; i < 10; i++) ar.push([P(-21 + i * 42 / 9, 6.95, -9.3), P(-21 + i * 42 / 9, 6.95, 9.3), 0.24, 0.32]);
     // wall plates
     ar.push([P(-DIM.wallX, 5.4, -DIM.wallZ), P(DIM.wallX, 5.4, -DIM.wallZ), 0.3, 0.3], [P(-DIM.wallX, 5.4, DIM.wallZ), P(DIM.wallX, 5.4, DIM.wallZ), 0.3, 0.3]);
     ar.push([P(-DIM.wallX, 5.4, -DIM.wallZ), P(-DIM.wallX, 5.4, DIM.wallZ), 0.3, 0.3], [P(DIM.wallX, 5.4, -DIM.wallZ), P(DIM.wallX, 5.4, DIM.wallZ), 0.3, 0.3]);
@@ -131,6 +137,7 @@ export function buildMosque(scene) {
     for (const [x, z] of [[-0.85, 0], [0.85, 0], [0, 1.3]]) box(0.24, 0.16, 0.24, x, 0.82, z, 0x9e2a1f);
     box(0.2, 0.2, 0.2, 0, 0.82, 0, 0x9e2a1f);
     const geo = mergeGeometries(parts.map((p) => p.toNonIndexed()));
+    geo.scale(1, 0.7, 1); // keep the bracket sets under the eave line
     geo.computeVertexNormals();
     // uv for wood map
     const uv = []; const p = geo.attributes.position; for (let i = 0; i < p.count; i++) uv.push(p.getX(i) + p.getZ(i), p.getY(i) * 2);
@@ -185,14 +192,35 @@ export function buildMosque(scene) {
     B.roofs.push(r); return r;
   };
   const E = DIM.eave;
-  B.roofMain = addRoof({ outer: { x0: -28.4, x1: 10.8, z0: -15.4, z1: 15.4 }, inner: { x0: -12.6, x1: -5.0, z0: -0.05, z1: 0.05 }, yE: E, yT: DIM.ridge, p: 1.55, lift: 1.5, flare: 1.0, cornerLift: [1, 0.25, 0.25, 1], ridge: true, ns: 22 }, 'main');
-  B.roofFront = addRoof({ outer: { x0: 10.2, x1: 28.4, z0: -15.4, z1: 15.4 }, inner: { x0: 12.4, x1: 23.6, z0: -5.6, z1: 5.6 }, yE: E, yT: 8.3, p: 1.4, lift: 1.5, flare: 1.0, cornerLift: [0.25, 1, 1, 0.25], ns: 14 }, 'front');
+  // Main hall: one long roof, ridge along almost the whole length (drone footage), hip-and-gable end at the rear
+  B.roofMain = addRoof({ outer: { x0: -28.4, x1: 10.8, z0: -15.4, z1: 15.4 }, inner: { x0: -21.6, x1: 4.0, z0: -0.05, z1: 0.05 }, yE: E, yT: DIM.ridge, p: 1.55, lift: 1.5, flare: 1.0, cornerLift: [1, 0.25, 0.25, 1], ridge: true, ns: 22 }, 'main');
+  {
+    // gablet (xieshan) triangle + bargeboards at the rear end of the main roof
+    const g = new THREE.Group();
+    const xg = -24.3, yb = 9.95, ya = DIM.ridge - 0.05, hw = 4.1;
+    const tri = new THREE.BufferGeometry();
+    tri.setAttribute('position', new THREE.Float32BufferAttribute([xg, yb, -hw, xg, yb, hw, xg, ya, 0], 3));
+    tri.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 1, 1.2], 2));
+    tri.computeVertexNormals();
+    M.gable = new THREE.MeshStandardMaterial({ color: 0x3f8f78, roughness: 0.55, metalness: 0.2, side: THREE.DoubleSide });
+    g.add(new THREE.Mesh(tri, M.gable));
+    const P3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    g.add(new THREE.Mesh(boxBetween(P3(xg - 0.15, ya + 0.15, 0), P3(xg - 0.15, yb - 0.2, -hw - 0.5), 0.3, 0.22), M.trim));
+    g.add(new THREE.Mesh(boxBetween(P3(xg - 0.15, ya + 0.15, 0), P3(xg - 0.15, yb - 0.2, hw + 0.5), 0.3, 0.22), M.trim));
+    g.add(new THREE.Mesh(boxBetween(P3(xg - 0.2, ya + 0.17, 0), P3(-21.4, ya + 0.17, 0), 0.5, 0.4), M.trim));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), M.gold); ball.position.set(xg - 0.2, ya + 0.65, 0);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.07, 1.2, 8), M.gold); spike.position.set(xg - 0.2, ya + 1.3, 0);
+    g.add(ball, spike); cast(g); root.add(g); B.parts.gablet = g;
+  }
+  B.roofFront = addRoof({ outer: { x0: 10.2, x1: 28.4, z0: -15.9, z1: 15.9 }, inner: { x0: 12.4, x1: 23.6, z0: -5.6, z1: 5.6 }, yE: E, yT: 8.3, p: 1.4, lift: 1.5, flare: 1.0, cornerLift: [0.25, 1, 1, 0.25], ns: 14 }, 'front');
   // tower tiers (centre x=18)
   const tc = 18;
   const sq = (h) => ({ x0: tc - h, x1: tc + h, z0: -h, z1: h });
   B.roofT1 = addRoof({ outer: sq(6.9), inner: sq(4.1), yE: 9.9, yT: 10.8, p: 1.3, lift: 1.1, flare: 0.8, R: 2.4, ns: 8 }, 't1');
   B.roofT2 = addRoof({ outer: sq(5.6), inner: sq(2.8), yE: 13.2, yT: 14.2, p: 1.3, lift: 1.2, flare: 0.8, R: 2.0, ns: 8 }, 't2');
-  B.roofT3 = addRoof({ outer: sq(4.5), inner: sq(0.12), yE: 16.3, yT: 19.0, p: 1.9, lift: 1.6, flare: 0.9, R: 1.8, ns: 14, frameEnd: 0.97 }, 't3');
+  // top tier: hexagonal pavilion roof (drone footage / photos)
+  const hex = (r) => [0, 1, 2, 3, 4, 5].map((k) => [tc + r * Math.cos(-k * Math.PI / 3), r * Math.sin(-k * Math.PI / 3)]);
+  B.roofT3 = addRoof({ outerPoly: hex(4.9), innerPoly: hex(0.12), yE: 16.3, yT: 19.0, p: 1.9, lift: 1.7, flare: 1.0, R: 1.5, ns: 14, frameEnd: 0.97 }, 't3');
 
   // ---------- tower pavilions ----------
   {
@@ -222,7 +250,24 @@ export function buildMosque(scene) {
     };
     pav(5.5, 8.3, 9.9, 4, false, 'pav1');
     pav(4.0, 10.8, 13.2, 3, true, 'pav2');
-    pav(2.7, 14.2, 16.3, 2, true, 'pav3');
+    {
+      // hexagonal top pavilion with lattice balustrade
+      const g = new THREE.Group(), r = 3.05, y0 = 14.2, y1 = 16.3, h = y1 - y0;
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.78, r * 0.78, h, 6), new THREE.MeshStandardMaterial({ color: 0x4a2a20, roughness: 0.8 }));
+      core.position.set(tc, (y0 + y1) / 2, 0); core.rotation.y = Math.PI / 6; g.add(core);
+      const cgs = [];
+      for (let k = 0; k < 6; k++) { const a = -k * Math.PI / 3; const c = new THREE.CylinderGeometry(0.13, 0.14, h, 10); c.translate(tc + r * Math.cos(a), (y0 + y1) / 2, r * Math.sin(a)); cgs.push(c); }
+      g.add(new THREE.Mesh(mergeGeometries(cgs), M.column));
+      const fl = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.4, r + 0.4, 0.25, 6), M.wood); fl.position.set(tc, y0 + 0.12, 0); fl.rotation.y = Math.PI / 6; g.add(fl);
+      const side = 2 * r * Math.sin(Math.PI / 6), ap = r * Math.cos(Math.PI / 6);
+      for (let k = 0; k < 6; k++) {
+        const a = -k * Math.PI / 3 - Math.PI / 6;
+        const p = new THREE.Mesh(new THREE.PlaneGeometry(side, 0.95), M.lattice); p.position.set(tc + ap * Math.cos(a), y0 + 0.72, ap * Math.sin(a)); p.rotation.y = -a + Math.PI / 2; g.add(p);
+        const t = new THREE.Mesh(new THREE.BoxGeometry(side, 0.1, 0.12), M.trim); t.position.set(tc + ap * Math.cos(a), y0 + 1.2, ap * Math.sin(a)); t.rotation.y = -a + Math.PI / 2; g.add(t);
+      }
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.15, r + 0.15, 0.45, 6), M.fasciaRaw); band.position.set(tc, y1 - 0.2, 0); band.rotation.y = Math.PI / 6; g.add(band); g.userData.band = band;
+      cast(g); root.add(g); B.parts.pav3 = g;
+    }
     // finial: golden spheres + crescent
     const fg = new THREE.Group();
     const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 14), M.gold); s1.position.set(tc, 19.25, 0);
@@ -351,7 +396,8 @@ export function updateMosque(B, t, T, opt = {}) {
   P.plinths.instanceMatrix.needsUpdate = true; P.columns.instanceMatrix.needsUpdate = true; P.columns.instanceColor.needsUpdate = true;
   // column paint: raw spruce -> painted red-brown
   const paint = sm(seg(t, T.paint[0], T.paint[1]));
-  B.mats.column.color.setRGB(1, 1, 1).lerp(_C.setRGB(0.78, 0.36, 0.26), paint);
+  B.mats.column.color.setRGB(1, 1, 1).lerp(_C.setRGB(0.6, 0.17, 0.15), paint);
+  B.mats.colBase.opacity = paint; P.colBase.visible = paint > 0;
   // beams slide down into place
   const nb = B.beams.length;
   B.beams.forEach((m, i) => {
@@ -386,6 +432,7 @@ export function updateMosque(B, t, T, opt = {}) {
     r.fRaw.visible = kc > 0.05; r.fPaint.visible = paint > 0;
   }
   B.mats.fasciaPaint.opacity = paint;
+  { const tm = T.roofs.main.cover; const k = eout(seg(t, tm[1] - 0.4, tm[1] + 0.3)); P.gablet.visible = k > 0; P.gablet.scale.setScalar(Math.max(k, 0.001)); P.gablet.position.set(-24.3 * (1 - k), DIM.ridge * (1 - k), 0); }
   // tower pavilions rise
   for (const [name, a] of [['pav1', T.pav[0]], ['pav2', T.pav[1]], ['pav3', T.pav[2]]]) {
     const k = eout(seg(t, a, a + 0.9)); P[name].visible = k > 0; P[name].position.y = -(1 - k) * 3.5;

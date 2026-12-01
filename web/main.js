@@ -4,7 +4,7 @@ import { buildMosque, updateMosque, DIM } from './building.js';
 import { buildDetail, updateDetail } from './detail.js';
 import { seg, sm, eout, eio, camPath, clamp, lerp, rng } from './util.js';
 
-const FPS = 30, DUR = 60;
+const FPS = 30, DUR = 78;
 const params = new URLSearchParams(location.search);
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -31,7 +31,7 @@ export const T = {
   },
   pav: [32.8, 33.5, 34.1], finial: 35.1, walls: [34.6, 35.8], paint: [35.6, 37.4], gate: [35.2, 36.6],
 };
-const FOREST = [15.0, 17.4], DETAIL = [24.0, 31.0], PHOTO = [49.4, 53.6], GOLD = 53.4;
+const FOREST = [15.0, 17.4], DETAIL = [24.0, 31.0], DRONE = [53.4, 73.4], GOLD = 73.4;
 const fc = W.forest.center;
 
 const SHOTS = [
@@ -64,12 +64,47 @@ const SHOTS = [
     { t: 45.6, p: [242, 214, 52], l: [2, 6, 0], fov: 21 },
     { t: 47.6, p: [96, 34, 82], l: [8, 8, 0], fov: 40 },
     { t: 49.6, p: [46, 1.8, 29], l: [14, 9.5, 0], fov: 60 }] },
+  // low dolly at the tower-end gallery (replaces the former photo)
   { a: 49.6, b: 53.4, keys: [
-    { t: 49.6, p: [46, 1.8, 29], l: [14, 9.5, 0], fov: 60 },
-    { t: 53.4, p: [45, 1.8, 28], l: [14, 9.5, 0], fov: 60 }] },
-  { a: 53.4, b: 60.1, keys: [
-    { t: 53.4, p: [-60, 4, 84], l: [4, 9, 0], fov: 40 },
-    { t: 60.1, p: [-92, 42, 118], l: [4, 8, 0], fov: 40 }] },
+    { t: 49.6, p: [38, 2.0, 15], l: [17, 10, 0], fov: 56 },
+    { t: 53.4, p: [34, 2.8, 12], l: [16, 11, 0], fov: 56 }] },
+  // ---- drone sequence: the finished mosque from every side ----
+  // D1: low pass along the south gallery, rear (gablet) end -> tower end
+  { a: 53.4, b: 57.6, keys: [
+    { t: 53.4, p: [-46, 9, 34], l: [-24, 7, 10], fov: 46 },
+    { t: 55.5, p: [-16, 9.5, 36], l: [0, 7, 10], fov: 46 },
+    { t: 57.6, p: [14, 11, 37], l: [20, 10, 6], fov: 46 }] },
+  // D2: rise around the tower
+  { a: 57.6, b: 61.8, keys: [
+    { t: 57.6, p: [40, 13, 22], l: [18, 15, 0], fov: 44 },
+    { t: 59.7, p: [42, 22, -6], l: [18, 15.5, 0], fov: 44 },
+    { t: 61.8, p: [30, 30, -30], l: [17, 14, 0], fov: 44 }] },
+  // D3: top-down, slowly rotating (roof plan)
+  { a: 61.8, b: 65.0, keys: [
+    { t: 61.8, p: [-24, 124, -9], l: [0, 0, 0], fov: 40 },
+    { t: 63.4, p: [-26, 116, 0], l: [0, 0, 0], fov: 40 },
+    { t: 65.0, p: [-24, 108, 9], l: [0, 0, 0], fov: 40 }] },
+  // D4: 330-degree orbit around the whole complex
+  { a: 65.0, b: 73.4, keys: [
+    { t: 65.000, p: [-90.09, 46.00, -33.52], l: [2, 6, 0], fov: 40 },
+    { t: 65.600, p: [-67.39, 44.22, -66.01], l: [2, 6, 0], fov: 40 },
+    { t: 66.200, p: [-34.38, 42.53, -86.31], l: [2, 6, 0], fov: 40 },
+    { t: 66.800, p: [3.14, 41.01, -91.76], l: [2, 6, 0], fov: 40 },
+    { t: 67.400, p: [39.09, 39.75, -82.20], l: [2, 6, 0], fov: 40 },
+    { t: 68.000, p: [67.98, 38.79, -59.71], l: [2, 6, 0], fov: 40 },
+    { t: 68.600, p: [85.66, 38.20, -28.11], l: [2, 6, 0], fov: 40 },
+    { t: 69.200, p: [89.67, 38.00, 7.67], l: [2, 6, 0], fov: 40 },
+    { t: 69.800, p: [79.50, 38.20, 42.21], l: [2, 6, 0], fov: 40 },
+    { t: 70.400, p: [56.61, 38.79, 70.26], l: [2, 6, 0], fov: 40 },
+    { t: 71.000, p: [24.25, 39.75, 87.39], l: [2, 6, 0], fov: 40 },
+    { t: 71.600, p: [-12.81, 41.01, 90.56], l: [2, 6, 0], fov: 40 },
+    { t: 72.200, p: [-48.82, 42.53, 78.68], l: [2, 6, 0], fov: 40 },
+    { t: 72.800, p: [-77.80, 44.22, 52.96], l: [2, 6, 0], fov: 40 },
+    { t: 73.400, p: [-94.51, 46.00, 17.02], l: [2, 6, 0], fov: 40 }] },
+  // final: golden light, slow pull-back + title
+  { a: 73.4, b: 78.1, keys: [
+    { t: 73.4, p: [-60, 4, 84], l: [4, 9, 0], fov: 40 },
+    { t: 78.1, p: [-92, 42, 118], l: [4, 8, 0], fov: 40 }] },
 ];
 const DSHOT = [
   { t: 24.0, p: [2.6, 3.6, 3.3], l: [0, 3.3, 0], fov: 42 },
@@ -177,7 +212,7 @@ function renderAt(t, opts = {}) {
   svg.innerHTML = svgHTML;
 
   // ---- text overlays ----
-  const tg = Math.max(fade(t, 0.3, 4.5), fade(t, 9.0, 15.0), fade(t, 15.1, 17.5), fade(t, 18.8, 23.8), fade(t, 31.8, 35.9), fade(t, 37.6, 45.6), fade(t, 46.3, 53.4), fade(t, 54.6, 60.5));
+  const tg = Math.max(fade(t, 0.3, 4.5), fade(t, 9.0, 15.0), fade(t, 15.1, 17.5), fade(t, 18.8, 23.8), fade(t, 31.8, 35.9), fade(t, 37.6, 45.6), fade(t, 46.3, 53.4), fade(t, 74.6, 78.5));
   $('topgrad').style.opacity = tg;
   showOv('title', t, 0.5, 4.4);
   showOv('i1887', t, 9.2, 14.9);
@@ -195,19 +230,13 @@ function renderAt(t, opts = {}) {
   }
   showOv('inote', t, 38.8, 45.4, 0);
   showOv('ihist', t, 46.4, 53.3);
-  showOv('iphoto', t, 50.4, 53.3, 0);
-  showOv('ifinal', t, 55.0, 61, 30);
-  $('badge').style.opacity = Math.max(fade(t, 4.8, 49.6), fade(t, 54.0, 58.0)) * 0.95;
+  showOv('ifinal', t, 75.0, 79, 30);
+  $('badge').style.opacity = Math.max(fade(t, 4.8, 53.3), fade(t, 54.0, 77.6)) * 0.95;
 
-  // photo match-cut
-  const ph = sm(seg(t, PHOTO[0], PHOTO[0] + 0.9)) * (1 - sm(seg(t, PHOTO[1] - 0.6, PHOTO[1])));
-  $('photo').style.opacity = ph;
-  const kb = seg(t, PHOTO[0], PHOTO[1]);
-  $('photoimg').style.transform = `translateX(-62%) scale(${1.02 + 0.06 * kb})`;
   // flashes at hard transitions
   const fl = (c) => Math.max(0, 1 - Math.abs(t - c) / 0.22);
-  $('flash').style.opacity = Math.min(0.9, Math.max(fl(FOREST[0]), fl(FOREST[1]), fl(DETAIL[0]), fl(DETAIL[1]), 0.7 * fl(35.8), 0.7 * fl(37.6)) * 1.0);
-  $('black').style.opacity = Math.max(1 - sm(seg(t, 0, 0.6)), sm(seg(t, 59.3, 60)));
+  $('flash').style.opacity = Math.min(0.9, Math.max(fl(FOREST[0]), fl(FOREST[1]), fl(DETAIL[0]), fl(DETAIL[1]), 0.7 * fl(35.8), 0.7 * fl(37.6), 0.45 * fl(DRONE[1])) * 1.0);
+  $('black').style.opacity = Math.max(1 - sm(seg(t, 0, 0.6)), sm(seg(t, DUR - 0.7, DUR)));
   $('vig').style.opacity = 1;
   $('warm').style.opacity = 0.75 * sm(seg(t, GOLD, GOLD + 1.2));
 }

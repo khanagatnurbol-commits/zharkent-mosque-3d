@@ -10,7 +10,7 @@ sys.path.insert(0, '/home/user/zharkent-mosque-3d/tools')
 from narration import LINES
 
 SR = 48000
-DUR = 60.0
+DUR = 78.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 A = '/home/user/zharkent-mosque-3d/audio/'
@@ -154,31 +154,34 @@ def build_music():
     # string pad progression Dm – Bb – F – C | Dm – Gm – A – Dm  (4 s each from 4 s)
     chords = [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55], [50, 53, 57], [43, 50, 55], [45, 49, 52], [50, 53, 57]]
     t = 4.0; k = 0
-    while t < 58:
+    while t < 73:
         c = chords[k % len(chords)]
-        lvl = 0.16 if 31 <= t < 46 else 0.11
+        lvl = 0.16 if (31 <= t < 46 or 54 <= t < 73) else 0.11
         add(m, pad([midi(x) for x in c], 4.6, k), t, lvl, pan=-0.2 + 0.4 * (k % 2))
         t += 4.0; k += 1
-    add(m, pad([midi(x) for x in [38, 50, 57, 62]], 6.5, 99), 53.5, 0.16)
+    add(m, pad([midi(x) for x in [38, 50, 57, 62]], 4.8, 99), 73.4, 0.17)
     # kobyz melody (D dorian/pentatonic), intro and outro + bridge
     mel1 = [(0.8, 62, 2.2), (3.0, 60, 1.2), (4.2, 57, 2.6), (7.0, 60, 1.4), (8.4, 62, 3.0)]
     mel2 = [(46.0, 69, 1.6), (47.6, 67, 1.2), (48.8, 65, 1.6), (50.4, 64, 1.0), (51.4, 62, 2.6)]
     mel3 = [(54.0, 62, 1.4), (55.4, 65, 1.4), (56.8, 64, 1.0), (57.8, 62, 2.2)]
-    for (st, n_, d) in mel1 + mel2 + mel3:
+    # drone flight (53.4–73.4) and finale
+    mel4 = [(62.0, 69, 1.6), (63.6, 67, 1.2), (64.8, 65, 1.6), (66.4, 64, 1.0), (67.4, 62, 2.2), (69.8, 60, 1.2), (71.0, 62, 2.2)]
+    mel5 = [(73.6, 62, 1.4), (75.0, 57, 2.4)]
+    for (st, n_, d) in mel1 + mel2 + mel3 + mel4 + mel5:
         add(m, bowed(midi(n_ - 12), d + 0.4, seed=int(st)), st, 0.28, pan=0.15)
     # dombra: 6/8-like strummed pattern (küy feel) 15–53 s, two strings a fourth apart
     beat = 60 / 132 / 2
     t = 15.2; i = 0
-    roots = {15: 50, 23: 48, 31: 46, 39: 50, 46: 45}
-    while t < 53.0:
+    roots = {15: 50, 23: 48, 31: 46, 39: 50, 46: 45, 53: 50, 61: 48, 65: 46, 69: 45}
+    while t < 73.0:
         r_ = [v for k_, v in roots.items() if t >= k_][-1]
         pat = [1, 0.5, 0.7, 1, 0.5, 0.8][i % 6]
-        g = 0.13 * pat * (1.25 if 31 <= t < 46 else 1.0)
+        g = 0.13 * pat * (1.25 if (31 <= t < 46 or 54 <= t < 73) else 1.0)
         for s_, off in ((r_, 0.0), (r_ + 5, 0.012)):
             add(m, pluck_c(s_ + (12 if i % 12 in (3, 9) else 0), 0.9, i), t + off, g, pan=0.25)
         t += beat; i += 1
     # low hits at section changes
-    for th in (15.0, 24.0, 31.0, 37.6, 53.4):
+    for th in (15.0, 24.0, 31.0, 37.6, 53.4, 73.4):
         n = int(2.2 * SR); x = np.sin(2 * np.pi * 52 * t_axis(n) * (1 - 0.15 * t_axis(n))) * np.exp(-t_axis(n) * 2.4)
         x += lp(rng.standard_normal(n), 300) * np.exp(-t_axis(n) * 9) * 0.6
         add(m, x * 0.35, th - 0.02)
@@ -239,11 +242,11 @@ def build_sfx():
     tt = t_axis(N)
     # wind bed (stronger outdoors at intro/outro, absent in the studio detail segment)
     w = lp(rng.standard_normal(N), 500) * (0.6 + 0.4 * np.sin(2 * np.pi * tt / 7.3))
-    wl = np.interp(tt, [0, 4, 15, 17.5, 23.8, 24.2, 30.8, 31.2, 49.4, 53.4, 60], [0.9, 0.6, 0.45, 0.55, 0.35, 0, 0, 0.3, 0.3, 0.7, 0.8])
+    wl = np.interp(tt, [0, 4, 15, 17.5, 23.8, 24.2, 30.8, 31.2, 49.4, 53.4, 73, 78], [0.9, 0.6, 0.45, 0.55, 0.35, 0, 0, 0.3, 0.3, 0.6, 0.6, 0.8])
     w2 = lp(rng.standard_normal(N), 500)
     s[:, 0] += w * wl * 0.16; s[:, 1] += w2 * wl * 0.16
     # birds far away
-    for tb in (1.2, 2.6, 6.1, 11.3, 15.6, 16.4, 45.9, 54.6, 56.9, 58.4):
+    for tb in (1.2, 2.6, 6.1, 11.3, 15.6, 16.4, 45.9, 54.6, 56.9, 58.4, 60.2, 64.7, 68.3, 70.1, 74.6, 76.2):
         add(s, bird(int(tb * 10)), tb, 0.10, pan=rng.uniform(-0.8, 0.8))
     # craftsmen at work 5–15: adze chops + saw
     t = 5.2
@@ -269,10 +272,10 @@ def build_sfx():
     for k in range(6):
         add(s, bp(rng.standard_normal(int(0.4 * SR)), 1500, 7000) * np.exp(-t_axis(int(0.4 * SR)) * 9), 32.4 + k * 0.42, 0.05)
     # transitions
-    for tw in (14.75, 17.15, 23.7, 30.75, 35.55, 37.35, 49.2, 53.1):
+    for tw in (14.75, 17.15, 23.7, 30.75, 35.55, 37.35, 49.2, 53.1, 57.35, 61.55, 64.75, 73.15):
         add(s, whoosh(0.8, int(tw * 10)), tw, 0.16)
     # infographic chimes
-    for tc in (9.3, 15.4, 19.1, 25.5, 28.9, 32.1, 38.1, 39.1, 40.1, 41.4, 42.6, 43.8, 46.5, 55.1):
+    for tc in (9.3, 15.4, 19.1, 25.5, 28.9, 32.1, 38.1, 39.1, 40.1, 41.4, 42.6, 43.8, 46.5, 75.1):
         add(s, chime(1318.5 if tc < 41 else 1174.7, int(tc)), tc, 0.07)
     return s
 
@@ -290,6 +293,8 @@ if __name__ == '__main__':
     music = build_music(); write(A + 'music.wav', music * 0.9)
     sfx = build_sfx(); write(A + 'sfx.wav', sfx)
     mus = duck(music, voice[:, 0])
+    # no narration after ~53 s: music carries the drone flight and finale
+    mus *= np.interp(t_axis(N), [0, 53.3, 54.5, DUR], [1, 1, 2.0, 2.0])[:, None]
     mix = voice * 1.0 + mus * 0.55 + sfx * 0.8
     tt = t_axis(N)
     mix *= np.clip((DUR - tt) / 0.7, 0, 1)[:, None]

@@ -34,13 +34,13 @@ export function woodCanvas(base = [196, 160, 112], w = 256, h = 1024, seed = 3) 
 export function woodTex(base, rx = 1, ry = 1, seed) { return tex(woodCanvas(base, 256, 1024, seed), rx, ry); }
 
 export function roofTex() {
-  // Standing-seam painted metal (green), seams every 1/4 of the tile, along V
+  // Standing-seam painted metal (pale turquoise-green), seams every 1/4 of the tile, along V
   const w = 256, h = 256;
   const c = pixels(w, h, (x, y) => {
     const s = x % 64;
     let k = 1 + (N.fbm(x / 50, y / 30, 3) - 0.5) * 0.12;
     if (s < 3) k *= 1.32; else if (s < 6) k *= 0.62;
-    const r = 34, g = 118, b = 74;
+    const r = 58, g = 128, b = 106; // pale turquoise-green standing-seam metal (drone footage)
     return [r * k, g * k, b * k];
   });
   const bump = pixels(w, h, (x) => { const s = x % 64; const v = s < 4 ? 255 : 60; return [v, v, v]; });

@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const [out, wi, wn, s = 0, e = 1800] = process.argv.slice(2).map((x, i) => (i ? +x : x));
+  const [out, wi, wn, s = 0, e = 2340] = process.argv.slice(2).map((x, i) => (i ? +x : x));
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

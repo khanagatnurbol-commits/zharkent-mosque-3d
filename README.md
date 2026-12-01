@@ -1,6 +1,6 @@
-# Жаркент мешіті — 3D тарихи-деректі бейнеролик (60 с, 9:16)
+# Жаркент мешіті — 3D тарихи-деректі бейнеролик (78 с, 9:16)
 
-Жаркент мешітінің бос алаңнан толық ғимаратқа дейін құрастырылуын көрсететін 60 секундтық 3D анимация.
+Жаркент мешітінің бос алаңнан толық ғимаратқа дейін құрастырылуын көрсететін 3D анимация (78 с). Соңында (53–73 с) аяқталған мешіт дрон кадрларындай жан-жақтан көрсетіледі: галерея бойымен төмен ұшу, мұнараны айнала көтерілу, жоғарыдан көрініс, 330° айналма ұшу; содан кейін алтын сағаттағы финал.
 Бүкіл ролик кодпен жасалған: 3D модель мен анимация — **three.js** (WebGL, headless Chromium арқылы кадрма-кадр рендер),
 диктор — **Piper TTS** (ISSAI KazakhTTS «Iseke» ер дауысы), музыка мен дыбыс эффектілері — **Python/NumPy** синтезі,
 монтаж — **FFmpeg**, Blender файлы — **bpy 5.3**.
@@ -9,9 +9,9 @@
 
 | Файл | Сипаттама |
 |------|-----------|
-| `Zharkent_Mosque_3D_60sec.mp4` | Негізгі ролик: 1080×1920, 30 fps, H.264 + AAC, субтитрмен |
+| `Zharkent_Mosque_3D_78sec.mp4` | Негізгі ролик: 78 с, 1080×1920, 30 fps, H.264 + AAC, субтитрмен |
 | `Zharkent_Mosque_3D_No_Subtitles.mp4` | Субтитрсіз нұсқа |
-| `Zharkent_Mosque_Voiceover_KZ.wav` | Диктор дауысы (60 с уақыт сызығына орналастырылған, 48 кГц) |
+| `Zharkent_Mosque_Voiceover_KZ.wav` | Диктор дауысы (78 с уақыт сызығына орналастырылған, 3–53 с, 48 кГц) |
 | `Zharkent_Mosque_KZ.srt` | Қазақша субтитр |
 | `Zharkent_Mosque_Cover.png` | Мұқаба 1080×1920 |
 | `Zharkent_Mosque_3D.glb` | Аяқталған 3D модель (кез келген 3D бағдарламада ашылады) |
@@ -49,7 +49,7 @@ pip install piper-tts numpy scipy pillow bpy==5.3.0      # Python тәуелді
 python3 -m http.server 8123 --bind 127.0.0.1 &           # репозиторий түбірінен
 python3 tools/tts.py 0.88 && python3 tools/audio.py      # дауыс + музыка + микс
 python3 tools/subs.py && node tools/subs_render.js       # субтитр
-node tools/render.js build/frames 0 2 & node tools/render.js build/frames 1 2   # 1800 кадр (CPU-да ≈1 сағ)
+node tools/render.js build/frames2 0 2 & node tools/render.js build/frames2 1 2   # 2340 кадр (CPU-да ≈1,5 сағ)
 node tools/cover.js build/Zharkent_Mosque_Cover.png
 bash tools/assemble.sh                                    # dist/*.mp4
 ```
@@ -63,5 +63,7 @@ bash tools/assemble.sh                                    # dist/*.mp4
 - Уақыт: `web/main.js` → `T` (құрылыс кезеңдері), `SHOTS` (камера), `tools/audio.py` → `STARTS` (диктор).
 - Өлшемдер: `web/building.js` → `DIM`.
 - Blender: `dist/Zharkent_Mosque_3D.blend` ашып, Cycles-пен кез келген ракурсты 4K-та рендерлеуге болады (анимация three.js-те, .blend-те тек аяқталған модель).
+
+Модель пішіні тапсырыс беруші жіберген дрон бейнелері мен фотоларға сай келтірілді: ұзын жотасы бар бір үлкен негізгі шатыр, артқы шетінде үшбұрышты фронтон (сешань), мұнараның жоғарғы қабаты алтықырлы, ақшыл көкшіл-жасыл металл шатыр, қою қызыл бағаналар және көк түсті табандары.
 
 Деректер мен олардың расталуы: [SOURCES.md](SOURCES.md).
