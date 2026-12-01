@@ -1,0 +1,4 @@
+node_modules/
+project_source/render/
+project_source/remotion/public/*.wav
+project_source/audio/final_mix.wav
