@@ -49,7 +49,7 @@ pip install piper-tts numpy scipy pillow bpy==5.3.0      # Python тәуелді
 python3 -m http.server 8123 --bind 127.0.0.1 &           # репозиторий түбірінен
 python3 tools/tts.py 0.88 && python3 tools/audio.py      # дауыс + музыка + микс
 python3 tools/subs.py && node tools/subs_render.js       # субтитр
-node tools/render.js build/frames3 0 2 & node tools/render.js build/frames3 1 2   # 2340 кадр (CPU-да ≈1,5 сағ)
+node tools/render.js build/frames4 0 2 & node tools/render.js build/frames4 1 2   # 2340 кадр (CPU-да ≈1,5 сағ)
 node tools/cover.js build/Zharkent_Mosque_Cover.png
 bash tools/assemble.sh                                    # dist/*.mp4
 ```

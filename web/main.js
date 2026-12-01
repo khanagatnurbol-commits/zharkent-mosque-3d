@@ -184,7 +184,7 @@ function renderAt(t, opts = {}) {
     const c = camPath(DSHOT, t);
     dcam.position.set(...c.p); dcam.lookAt(...c.l); dcam.fov = c.fov * 1.34;
     // 3:4 frame: push the exploded column down so the headline above stays clear
-    dcam.setViewOffset(1080, 1440, -150, -150, 1080, 1440); dcam.updateProjectionMatrix();
+    dcam.setViewOffset(1080, 1440, -125, -150, 1080, 1440); dcam.updateProjectionMatrix();
     renderer.render(D.scene, dcam);
     // part labels during the exploded hold
     const lk = fade(t, DETAIL[0] + 1.3, DETAIL[0] + 3.0, 0.35);
@@ -240,8 +240,7 @@ function renderAt(t, opts = {}) {
   $('flash').style.opacity = Math.min(0.9, Math.max(fl(FOREST[0]), fl(FOREST[1]), fl(DETAIL[0]), fl(DETAIL[1]), 0.7 * fl(35.8), 0.7 * fl(37.6), 0.45 * fl(DRONE[1])) * 1.0);
   $('black').style.opacity = Math.max(1 - sm(seg(t, 0, 0.6)), sm(seg(t, DUR - 0.7, DUR)));
   $('vig').style.opacity = 1;
-  $('logofinal').style.opacity = sm(seg(t, 75.6, 76.6)) * (1 - sm(seg(t, DUR - 0.7, DUR)));
-  $('logo').style.opacity = 0.92 * (1 - sm(seg(t, 75.0, 75.6)));
+  $('logo').style.opacity = 0.92;
   $('warm').style.opacity = 0.75 * sm(seg(t, GOLD, GOLD + 1.2));
 }
 
