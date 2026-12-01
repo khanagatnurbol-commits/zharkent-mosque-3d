@@ -5,3 +5,6 @@ out/render_time.log
 out/video_silent.mp4
 *.log
 out/chunks
+out/mix.wav
+out/music.wav
+out/concat.txt
