@@ -87,8 +87,8 @@ export const S6Map: React.FC = () => {
     {f: sec(1.3), p: [shy[0] + 0.8, 8.5, -shy[1] + 10.5], t: [shy[0], 1.0, -shy[1] - 1.0], fov: 44},
     {f: sec(2.4), p: [shy[0] + 1.4, 10, -shy[1] + 9.5], t: [shy[0] + 1.2, 1.0, -shy[1] - 3], fov: 44},
     {f: sec(4.6), p: [pav[0] + 0.3, 8.5, -pav[1] + 10.5], t: [pav[0], 1.2, -pav[1] - 0.6], fov: 44},
-    {f: sec(7.0), p: [(shy[0] + pav[0]) / 2 - 0.4, 15, -shy[1] + 9.5], t: [(shy[0] + pav[0]) / 2, 1.5, -(shy[1] + pav[1]) / 2 - 0.5], fov: 50},
-    {f: sec(10.5), p: [(shy[0] + pav[0]) / 2 - 0.3, 15.5, -shy[1] + 9], t: [(shy[0] + pav[0]) / 2, 1.5, -(shy[1] + pav[1]) / 2 - 0.5], fov: 50},
+    {f: sec(7.0), p: [(shy[0] + pav[0]) / 2 - 1.0, 15.5, -shy[1] + 10], t: [(shy[0] + pav[0]) / 2 - 0.6, 1.5, -(shy[1] + pav[1]) / 2 - 0.5], fov: 50},
+    {f: sec(10.5), p: [(shy[0] + pav[0]) / 2 - 0.9, 16, -shy[1] + 9.5], t: [(shy[0] + pav[0]) / 2 - 0.6, 1.5, -(shy[1] + pav[1]) / 2 - 0.5], fov: 50},
   ];
   // bars: 193.8 vs >200 (scaled 1 unit = 50 mln)
   const kS = prog(f, sec(0.4), sec(1.8), easeOut);
@@ -118,7 +118,7 @@ export const S6Map: React.FC = () => {
       <Bar at={shy} h={hS} color={C.red} base={D + 0.05} />
       <Bar at={pav} h={hP} color={C.red} base={D + 0.17} />
       <Label at={[shy[0], shy[1] - 0.9]} y={D + 0.3} text="ШЫМКЕНТ" size={0.42} k={prog(f, sec(0.5), sec(1.1), easeOut)} yaw={yaw} />
-      <Label at={[shy[0], shy[1] - 0.5]} y={D + hS + 0.9} text="193,8 млн ₸" size={0.58} color="#ff4d5e" k={prog(f, sec(1.4), sec(2.0), easeOut)} yaw={yaw} />
+      <Label at={[shy[0] + 0.4, shy[1] - 0.5]} y={D + hS + 1.7} text="193,8 млн ₸" size={0.5} color="#ff4d5e" k={prog(f, sec(1.4), sec(2.0), easeOut)} yaw={yaw} />
       <Label at={[pav[0], pav[1] - 1.0]} y={D + 0.4} text="ПАВЛОДАР ОБЛЫСЫ" size={0.38} k={prog(f, sec(2.1), sec(2.7), easeOut)} yaw={yaw} />
       <Label at={[pav[0], pav[1] - 0.5]} y={D + hP + 1.6} text="200 млн ₸-ден" size={0.58} color="#ff4d5e" k={prog(f, sec(4.4), sec(5.0), easeOut)} yaw={yaw} />
       <Label at={[pav[0], pav[1] - 0.5]} y={D + hP + 0.85} text="астам" size={0.5} color="#ff4d5e" k={prog(f, sec(4.5), sec(5.1), easeOut)} yaw={yaw} />
