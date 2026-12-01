@@ -1,0 +1,36 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W_KM=47.5,H_KM=48.9,N=768,EXAG=1.25;
+const SKY={dawn:['#30476b','#9a7f8e','#f2b98a','#f7d6b0'],day:['#5d86b3','#8fb0cf','#a9bfd3','#d6dde2'],fog:['#8d9399','#a3a5a4','#b9b9b3','#c8c6be'],gold:['#46527a','#8a6f78','#c08a63','#f0c58f'],sunset:['#222c4d','#83536a','#e08a5a','#f2c08a']};
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1080,1920,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1080/1920,0.05,200);
+const buf=await (await fetch('/public/orb/h768.f32')).arrayBuffer();const h=new Float32Array(buf);
+const tex=await new THREE.TextureLoader().loadAsync('/public/orb/sat4k.jpg');tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+const g=new THREE.PlaneGeometry(W_KM,H_KM,N-1,N-1);g.rotateX(-Math.PI/2);
+const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,((h[i]-1000)/1000)*EXAG);g.computeVertexNormals();
+scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,roughness:1,metalness:0})));
+const hemi=new THREE.HemisphereLight('#dfe9f5','#3a3326',0.9);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#ffe2b8',2.2);scene.add(sun);
+const heightAt=(x,z)=>{const c=Math.round((x/W_KM+0.5)*(N-1)),r=Math.round((z/H_KM+0.5)*(N-1));const v=h[Math.max(0,Math.min(N-1,r))*N+Math.max(0,Math.min(N-1,c))];return((v-1000)/1000)*EXAG;};
+let paths=[];
+function skyTex(c){const cv=document.createElement('canvas');cv.width=4;cv.height=512;const x=cv.getContext('2d');const gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,c[0]);gr.addColorStop(0.3,c[1]);gr.addColorStop(0.42,c[2]);gr.addColorStop(0.5,c[3]);gr.addColorStop(1,c[3]);x.fillStyle=gr;x.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function mkPath(pts,color,width,lift=0.06){const v=pts.map(([x,z])=>new THREE.Vector3(x,heightAt(x,z)+lift,z));const c=new THREE.CatmullRomCurve3(v);const dense=c.getPoints(120).map(q=>new THREE.Vector3(q.x,Math.max(q.y,heightAt(q.x,q.z)+lift),q.z));const curve=new THREE.CatmullRomCurve3(dense);const geo=new THREE.TubeGeometry(curve,240,width,8,false);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.92}));const head=new THREE.Mesh(new THREE.ConeGeometry(width*3.2,width*8,16),new THREE.MeshBasicMaterial({color}));scene.add(m);scene.add(head);return {geo,curve,head,m};}
+window.setup=(s,P)=>{paths.forEach(o=>{scene.remove(o.m);scene.remove(o.head);});paths=[];
+ scene.background=skyTex(SKY[s.sky]);scene.fog=new THREE.FogExp2(s.fog,s.density);
+ hemi.intensity=0.9*s.light;sun.intensity=2.2*s.light;sun.position.set(...s.sun);
+ const list=[];if(s.trench)list.push({pts:P.trench,color:'#f2c14e',width:0.06,t:s.id==='gorge'?[0.2,0.8]:null,head:false});
+ if(s.arrows)P[s.arrows].forEach(a=>list.push({...a,width:0.09,head:true}));
+ list.forEach(a=>{const o=mkPath(a.pts,a.color,a.width);o.t=a.t;o.hasHead=a.head;paths.push(o);});};
+const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.frame=(s,i,n)=>{const t=ease(i/(n-1));const K=s.keys;const seg=Math.min(K.length-2,Math.floor(t*(K.length-1)));const lt=t*(K.length-1)-seg;const A=K[seg],B=K[seg+1];
+ const L=(a,b)=>a.map((v,j)=>v+(b[j]-v)*lt);cam.position.set(...L(A.pos,B.pos));cam.lookAt(...L(A.look,B.look));cam.fov=A.fov??50;cam.updateProjectionMatrix();
+ const u=i/n;paths.forEach(o=>{let pr=1;if(o.t)pr=Math.max(0,Math.min(1,(u-o.t[0])/(o.t[1]-o.t[0])));o.geo.setDrawRange(0,Math.floor(o.geo.index.count*pr/6)*6);
+  o.head.visible=o.hasHead&&pr>0.01;if(o.head.visible){const uu=Math.max(0.001,Math.min(1,pr));o.head.position.copy(o.curve.getPointAt(uu));o.head.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),o.curve.getTangentAt(uu));}});
+ renderer.render(scene,cam);return document.getElementById('c').toDataURL('image/jpeg',0.95);};
+window.ready=true;
+</script></body></html>
