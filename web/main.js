@@ -8,7 +8,7 @@ const FPS = 30, DUR = 78;
 const params = new URLSearchParams(location.search);
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.setPixelRatio(1); renderer.setSize(1080, 1440, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -18,8 +18,8 @@ const scene = new THREE.Scene();
 const W = buildWorld(scene, renderer);
 const B = buildMosque(scene);
 const D = buildDetail(renderer);
-const cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 20000);
-const dcam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 100);
+const cam = new THREE.PerspectiveCamera(40, 1080 / 1440, 0.1, 20000);
+const dcam = new THREE.PerspectiveCamera(40, 1080 / 1440, 0.05, 100);
 
 // ------------------------------- timeline -------------------------------
 export const T = {
@@ -124,7 +124,7 @@ function showOv(id, t, a, b, rise = 40) {
 const fmt = (n) => Math.round(n).toString();
 const svg = $('svg');
 const labelsEl = $('labels');
-function project(v, c) { const p = v.clone().project(c); return [(p.x * 0.5 + 0.5) * 1080, (-p.y * 0.5 + 0.5) * 1920, p.z]; }
+function project(v, c) { const p = v.clone().project(c); return [(p.x * 0.5 + 0.5) * 1080, (-p.y * 0.5 + 0.5) * 1440, p.z]; }
 function dimLine(id, a, b, label, t, t0, cam, offsetPx = [0, 0]) {
   const k = eout(seg(t, t0, t0 + 1.0)); const fo = 1 - sm(seg(t, 45.0, 45.6));
   const A = project(a, cam), Bp = project(b, cam);
@@ -150,7 +150,7 @@ const partLabels = D.parts.filter((p) => p.label).map((p, i) => {
 
 // film grain
 const gctx = $('grain').getContext('2d');
-const gimg = gctx.createImageData(540, 960);
+const gimg = gctx.createImageData(540, 720);
 function grain(f) {
   const r = rng(f + 1);
   for (let i = 0; i < gimg.data.length; i += 4) { const v = r() * 255; gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; }
@@ -182,7 +182,9 @@ function renderAt(t, opts = {}) {
     const lt = t - DETAIL[0];
     updateDetail(D, lt);
     const c = camPath(DSHOT, t);
-    dcam.position.set(...c.p); dcam.lookAt(...c.l); dcam.fov = c.fov; dcam.updateProjectionMatrix();
+    dcam.position.set(...c.p); dcam.lookAt(...c.l); dcam.fov = c.fov * 1.34;
+    // 3:4 frame: push the exploded column down so the headline above stays clear
+    dcam.setViewOffset(1080, 1440, -150, -150, 1080, 1440); dcam.updateProjectionMatrix();
     renderer.render(D.scene, dcam);
     // part labels during the exploded hold
     const lk = fade(t, DETAIL[0] + 1.3, DETAIL[0] + 3.0, 0.35);
@@ -238,6 +240,8 @@ function renderAt(t, opts = {}) {
   $('flash').style.opacity = Math.min(0.9, Math.max(fl(FOREST[0]), fl(FOREST[1]), fl(DETAIL[0]), fl(DETAIL[1]), 0.7 * fl(35.8), 0.7 * fl(37.6), 0.45 * fl(DRONE[1])) * 1.0);
   $('black').style.opacity = Math.max(1 - sm(seg(t, 0, 0.6)), sm(seg(t, DUR - 0.7, DUR)));
   $('vig').style.opacity = 1;
+  $('logofinal').style.opacity = sm(seg(t, 75.6, 76.6)) * (1 - sm(seg(t, DUR - 0.7, DUR)));
+  $('logo').style.opacity = 0.92 * (1 - sm(seg(t, 75.0, 75.6)));
   $('warm').style.opacity = 0.75 * sm(seg(t, GOLD, GOLD + 1.2));
 }
 
@@ -263,7 +267,7 @@ window.renderCoverFrame = () => {
   renderAt(44.0, { shot: { p: [92, 40, 96], l: [-4, 13, -3], fov: 36 } });
   B.parts.gate.visible = false; renderer.render(scene, cam);
   document.querySelectorAll('.ov,#badge,#labels,#svg').forEach((e) => (e.style.opacity = 0));
-  $('topgrad').style.opacity = 1; $('topgrad').style.height = '980px';
+  $('topgrad').style.opacity = 1; $('topgrad').style.height = '760px'; $('logo').style.opacity = 0.92;
   $('cover').style.opacity = 1; $('black').style.opacity = 0; $('flash').style.opacity = 0;
   return true;
 };

@@ -5,7 +5,7 @@ const fs = require('fs');
   const [out, wi, wn, s = 0, e = 2340] = process.argv.slice(2).map((x, i) => (i ? +x : x));
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: 1 });
   p.on('pageerror', (er) => console.log('PAGEERR', er.message));
   await p.goto('http://127.0.0.1:8123/web/index.html');
   await p.waitForFunction(() => window.__ready && window.renderFrame, null, { timeout: 120000 });

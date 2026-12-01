@@ -3,10 +3,10 @@
 set -e
 cd "$(dirname "$0")/.."
 OUT=dist; mkdir -p $OUT
-N=$(ls build/frames2/f*.jpg | wc -l); [ "$N" -eq 2340 ] || { echo "frames: $N/2340"; exit 1; }
+N=$(ls build/frames3/f*.jpg | wc -l); [ "$N" -eq 2340 ] || { echo "frames: $N/2340"; exit 1; }
 # loudness-normalised master audio (-14 LUFS, -1.5 dBTP) for social platforms
 ffmpeg -y -v error -i audio/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 build/mix_norm.wav
-ffmpeg -y -v error -framerate 30 -i build/frames2/f%04d.jpg -i build/mix_norm.wav \
+ffmpeg -y -v error -framerate 30 -i build/frames3/f%04d.jpg -i build/mix_norm.wav \
   -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -level 4.2 -r 30 \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t 78 $OUT/Zharkent_Mosque_3D_No_Subtitles.mp4
 # burn subtitles: overlay each cue PNG with a 0.12 s alpha fade
@@ -23,7 +23,7 @@ print(last, end='')
 PY
 FILTER=$(head -n 1 build/subfilter.txt); LAST=$(tail -n 1 build/subfilter.txt)
 INPUTS=""; for f in build/subs/c*.png; do INPUTS="$INPUTS -loop 1 -framerate 30 -t 78 -i $f"; done
-ffmpeg -y -v error -framerate 30 -i build/frames2/f%04d.jpg -i build/mix_norm.wav $INPUTS \
+ffmpeg -y -v error -framerate 30 -i build/frames3/f%04d.jpg -i build/mix_norm.wav $INPUTS \
   -filter_complex "$FILTER" -map "[$LAST]" -map 1:a \
   -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -level 4.2 -r 30 \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t 78 $OUT/Zharkent_Mosque_3D_78sec.mp4

@@ -14,19 +14,19 @@
 <link rel="stylesheet" href="/node_modules/@fontsource/montserrat/latin-800.css">
 <style>
   :root { --gold: #e6b955; --gold2: #f6d98c; --ink: #15181c; }
-  html, body { margin: 0; background: #000; width: 1080px; height: 1920px; overflow: hidden; }
-  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', sans-serif; }
-  canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  html, body { margin: 0; background: #000; width: 1080px; height: 1440px; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1440px; overflow: hidden; font-family: 'Montserrat', sans-serif; }
+  canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1440px; }
   #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); }
-  #topgrad { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(rgba(10,12,14,0.55), rgba(10,12,14,0)); opacity: 0; }
+  #topgrad { position: absolute; left: 0; right: 0; top: 0; height: 600px; background: linear-gradient(rgba(10,12,14,0.55), rgba(10,12,14,0)); opacity: 0; }
   #flash { position: absolute; inset: 0; background: #fff4dc; opacity: 0; }
   #black { position: absolute; inset: 0; background: #000; opacity: 0; }
-  .ov { position: absolute; left: 80px; right: 160px; opacity: 0; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
+  .ov { position: absolute; left: 70px; right: 160px; opacity: 0; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
   .big { font-weight: 800; color: var(--gold); letter-spacing: 2px; line-height: 1.0; }
   .sub { font-weight: 600; color: #fff; font-size: 40px; letter-spacing: 0.5px; margin-top: 18px; line-height: 1.2; }
   .small { font-weight: 400; color: #e9e4d8; font-size: 30px; margin-top: 12px; line-height: 1.3; }
   .rule { height: 4px; width: 140px; background: linear-gradient(90deg, var(--gold), rgba(230,185,85,0)); margin: 22px 0 0; }
-  #badge { position: absolute; left: 80px; top: 228px; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #f1e6c9; background: rgba(20,22,26,0.55); border: 1px solid rgba(230,185,85,0.6); padding: 8px 16px; border-radius: 8px; opacity: 0; }
+  #badge { position: absolute; left: 70px; top: 64px; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: #f1e6c9; background: rgba(20,22,26,0.55); border: 1px solid rgba(230,185,85,0.6); padding: 8px 16px; border-radius: 8px; opacity: 0; }
   .lbl { position: absolute; transform: translate(-50%, -50%); font-weight: 800; color: #fff; font-size: 40px; padding: 6px 16px; background: rgba(18,20,24,0.72); border: 2px solid var(--gold); border-radius: 10px; white-space: nowrap; opacity: 0; }
   .lbl b { color: var(--gold); }
   .plbl { position: absolute; font-weight: 700; font-size: 32px; color: #fff; background: rgba(18,20,24,0.7); border-left: 4px solid var(--gold); padding: 6px 12px; white-space: nowrap; opacity: 0; transform: translate(0, -50%); }
@@ -39,6 +39,8 @@
   .stat { display: flex; align-items: baseline; gap: 22px; opacity: 0; margin-bottom: 8px; }
   .stat .n { font-weight: 800; color: var(--gold); font-size: 96px; min-width: 250px; }
   .stat .t { font-weight: 600; color: #fff; font-size: 36px; line-height: 1.15; }
+  #logo { position: absolute; right: 60px; top: 52px; width: 230px; opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.55)); }
+  #logofinal { position: absolute; left: 50%; bottom: 150px; width: 440px; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 3px 14px rgba(0,0,0,0.6)); }
   #grain { position: absolute; inset: -50%; width: 200%; height: 200%; opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
 </style>
 <script type="importmap">
@@ -47,21 +49,23 @@
 </head>
 <body>
 <div id="wrap">
-  <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="gl" width="1080" height="1440"></canvas>
   <div id="warm" style="position:absolute;inset:0;opacity:0;mix-blend-mode:soft-light;background:linear-gradient(160deg,#ffb35c 0%,#ff9a3d 45%,#5a3a20 100%)"></div>
   <div id="vig"></div>
   <div id="topgrad"></div>
-  <svg id="svg" width="1080" height="1920"></svg>
+  <svg id="svg" width="1080" height="1440"></svg>
   <div id="labels"></div>
+  <img id="logo" src="/web/assets/logo.png">
+  <img id="logofinal" src="/web/assets/logo.png">
   <div id="badge">ШАРТТЫ 3D РЕКОНСТРУКЦИЯ</div>
 
-  <div class="ov" id="title" style="top:300px">
+  <div class="ov" id="title" style="top:150px">
     <div class="big" style="font-size:104px">ЖАРКЕНТ<br>МЕШІТІ</div>
     <div class="rule"></div>
     <div class="sub" style="font-size:44px">Шегесіз салынған<br>сәулет жауһары</div>
   </div>
 
-  <div class="ov" id="i1887" style="top:300px">
+  <div class="ov" id="i1887" style="top:150px">
     <div class="big" style="font-size:128px"><span id="y1887">1887</span> <span style="font-size:64px">ЖЫЛ</span></div>
     <div class="sub">Мешіт салу бастамасы</div>
     <div class="small">Бастамашы — көпес Уәли Ахун Юлдашев</div>
@@ -71,63 +75,63 @@
     </div>
   </div>
 
-  <div class="ov" id="ispruce" style="top:300px">
+  <div class="ov" id="ispruce" style="top:150px">
     <div class="big" style="font-size:78px">ТЯНЬ-ШАНЬ<br>ШЫРШАСЫ</div>
     <div class="rule"></div>
     <div class="sub">Негізгі құрылыс материалы</div>
   </div>
 
-  <div class="ov" id="i122" style="top:300px">
+  <div class="ov" id="i122" style="top:150px">
     <div class="big" style="font-size:170px"><span id="n122">0</span></div>
     <div class="sub" style="font-size:52px; margin-top:4px">АҒАШ БАҒАНА</div>
     <div class="small">Тас тұғырларға орнатылған қаңқа</div>
   </div>
 
-  <div class="ov" id="inail" style="top:270px">
+  <div class="ov" id="inail" style="top:140px">
     <div class="big" style="font-size:190px">0</div>
     <div class="sub" style="font-size:50px; margin-top:0">МЕТАЛЛ ШЕГЕ</div>
     <div class="small">Ағаш қаңқаның дәстүрлі<br>біріктіру технологиясы</div>
   </div>
 
-  <div class="ov" id="idg" style="top:270px">
+  <div class="ov" id="idg" style="top:140px">
     <div class="big" style="font-size:92px">ДОУ-ГУН</div>
     <div class="rule"></div>
     <div class="sub">Күрделі ағаш тіреу жүйесі</div>
     <div class="small">Шатыр салмағы → иіндер → бағана</div>
   </div>
 
-  <div class="ov" id="iroof" style="top:300px">
+  <div class="ov" id="iroof" style="top:150px">
     <div class="big" style="font-size:66px">ҚЫТАЙ ЖӘНЕ<br>ОРТАЛЫҚ АЗИЯ</div>
     <div class="rule"></div>
     <div class="sub">Сәулет өнерінің үйлесімі</div>
   </div>
 
-  <div class="ov" id="istats" style="top:250px">
+  <div class="ov" id="istats" style="top:140px">
     <div class="stat" id="st1"><div class="n" id="sn1">0</div><div class="t">ағаш<br>бағана</div></div>
     <div class="stat" id="st2"><div class="n" id="sn2">0</div><div class="t">сыртқы галерея<br>бағанасы</div></div>
     <div class="stat" id="st3"><div class="n" style="font-size:72px" id="sn3">1892–1895</div><div class="t">негізгі<br>құрылыс</div></div>
   </div>
-  <div class="ov" id="inote" style="top:1180px; font-size:24px; color:#ddd">* Кейбір дереккөздерде: 54,5 × 29 м</div>
+  <div class="ov" id="inote" style="top:560px; font-size:24px; color:#ddd">* Кейбір дереккөздерде: 54,5 × 29 м</div>
 
-  <div class="ov" id="ihist" style="top:300px">
+  <div class="ov" id="ihist" style="top:150px">
     <div class="big" style="font-size:70px">БІР ҒАСЫРДАН<br>АСТАМ ТАРИХ</div>
     <div class="rule"></div>
     <div class="sub">Қазақстанның бірегей<br>сәулет мұрасы</div>
   </div>
 
-  <div class="ov" id="ifinal" style="top:300px">
+  <div class="ov" id="ifinal" style="top:150px">
     <div class="big" style="font-size:104px">ЖАРКЕНТ<br>МЕШІТІ</div>
     <div class="rule"></div>
     <div class="sub">Ғасырлардан жеткен<br>сәулет өнері</div>
     <div class="small" style="font-size:32px; margin-top:20px; color: var(--gold2)">Жетісу облысы, Қазақстан</div>
   </div>
 
-  <div id="cover" style="position:absolute;left:70px;right:70px;top:210px;opacity:0;text-align:center">
+  <div id="cover" style="position:absolute;left:70px;right:70px;top:170px;opacity:0;text-align:center">
     <div class="big" style="font-size:128px;text-shadow:0 4px 30px rgba(0,0,0,.6)">ЖАРКЕНТ<br>МЕШІТІ</div>
     <div style="height:5px;width:220px;margin:28px auto 0;background:linear-gradient(90deg,rgba(230,185,85,0),#e6b955,rgba(230,185,85,0))"></div>
     <div style="font-weight:800;font-size:66px;line-height:1.12;color:#fff;margin-top:26px;text-shadow:0 4px 24px rgba(0,0,0,.7)">БІР ШЕГЕСІЗ<br>ҚАЛАЙ САЛЫНҒАН?</div>
   </div>
-  <canvas id="grain" width="540" height="960"></canvas>
+  <canvas id="grain" width="540" height="720"></canvas>
   <div id="flash"></div>
   <div id="black"></div>
 </div>

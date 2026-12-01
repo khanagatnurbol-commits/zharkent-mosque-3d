@@ -1,4 +1,4 @@
-# Жаркент мешіті — 3D тарихи-деректі бейнеролик (78 с, 9:16)
+# Жаркент мешіті — 3D тарихи-деректі бейнеролик (78 с, 3:4)
 
 Жаркент мешітінің бос алаңнан толық ғимаратқа дейін құрастырылуын көрсететін 3D анимация (78 с). Соңында (53–73 с) аяқталған мешіт дрон кадрларындай жан-жақтан көрсетіледі: галерея бойымен төмен ұшу, мұнараны айнала көтерілу, жоғарыдан көрініс, 330° айналма ұшу; содан кейін алтын сағаттағы финал.
 Бүкіл ролик кодпен жасалған: 3D модель мен анимация — **three.js** (WebGL, headless Chromium арқылы кадрма-кадр рендер),
@@ -9,20 +9,20 @@
 
 | Файл | Сипаттама |
 |------|-----------|
-| `Zharkent_Mosque_3D_78sec.mp4` | Негізгі ролик: 78 с, 1080×1920, 30 fps, H.264 + AAC, субтитрмен |
+| `Zharkent_Mosque_3D_78sec.mp4` | Негізгі ролик: 78 с, 3:4 (1080×1440), 30 fps, H.264 + AAC, субтитрмен, NURBOL QANAGAT логотипімен |
 | `Zharkent_Mosque_3D_No_Subtitles.mp4` | Субтитрсіз нұсқа |
 | `Zharkent_Mosque_Voiceover_KZ.wav` | Диктор дауысы (78 с уақыт сызығына орналастырылған, 3–53 с, 48 кГц) |
 | `Zharkent_Mosque_KZ.srt` | Қазақша субтитр |
-| `Zharkent_Mosque_Cover.png` | Мұқаба 1080×1920 |
+| `Zharkent_Mosque_Cover.png` | Мұқаба 1080×1440 (3:4) |
 | `Zharkent_Mosque_3D.glb` | Аяқталған 3D модель (кез келген 3D бағдарламада ашылады) |
-| `Zharkent_Mosque_3D.blend` | Blender жобасы: GLB модель + күн, аспан, жер, 9:16 камера (Cycles) |
+| `Zharkent_Mosque_3D.blend` | Blender жобасы: GLB модель + күн, аспан, жер, 3:4 камера (Cycles) |
 | `Zharkent_Mosque_Project.zip` | Барлық бастапқы код, текстура генераторлары, аудио, субтитр PNG |
 
 ## Құрылымы
 
 ```
 web/            three.js сахнасы
-  index.html    кадр + инфографика қабаты (HTML/SVG, Montserrat қаріпі)
+  index.html    кадр + инфографика қабаты (HTML/SVG, Montserrat қаріпі), логотип (assets/logo.png)
   main.js       уақыт шкаласы, камера жолдары, инфографика анимациясы
   building.js   мешіт моделі (122 бағана, тұғырлар, арқалықтар, доу-гун, шатырлар, мұнара, қақпа) + құрастыру анимациясы
   roof.js       иілген шатыр генераторы (ойыс профиль, көтерілген бұрыштар, қаңқа, сәндік белдеу)
@@ -49,7 +49,7 @@ pip install piper-tts numpy scipy pillow bpy==5.3.0      # Python тәуелді
 python3 -m http.server 8123 --bind 127.0.0.1 &           # репозиторий түбірінен
 python3 tools/tts.py 0.88 && python3 tools/audio.py      # дауыс + музыка + микс
 python3 tools/subs.py && node tools/subs_render.js       # субтитр
-node tools/render.js build/frames2 0 2 & node tools/render.js build/frames2 1 2   # 2340 кадр (CPU-да ≈1,5 сағ)
+node tools/render.js build/frames3 0 2 & node tools/render.js build/frames3 1 2   # 2340 кадр (CPU-да ≈1,5 сағ)
 node tools/cover.js build/Zharkent_Mosque_Cover.png
 bash tools/assemble.sh                                    # dist/*.mp4
 ```
