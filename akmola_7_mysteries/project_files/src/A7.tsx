@@ -97,7 +97,9 @@ const camAt = (t: number): Cam => {
   const u = t1 > t0 ? ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0)))) : 1;
   // log-space zoom, position follows the zoom smoothly
   const ls = Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * u;
-  return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, s: Math.exp(ls)};
+  // zooming out: lift first, then travel; zooming in: travel first, then descend
+  const up = b.s < a.s * 0.8 ? u * u * u : b.s > a.s * 1.25 ? 1 - (1 - u) ** 3 : u;
+  return {x: a.x + (b.x - a.x) * up, y: a.y + (b.y - a.y) * up, s: Math.exp(ls)};
 };
 const toScreen = (c: Cam, p: {x: number; y: number}) => ({x: SAFE_CX + (p.x - c.x) * c.s, y: MAP_CY + (p.y - c.y) * c.s});
 
@@ -110,32 +112,32 @@ const MapLayer: React.FC<{t: number}> = ({t}) => {
   const borderDraw = lin(t, 10.6, 12.6, 0, 1);
   const activeSite = SITES.find((s) => t >= SEC[s.key][0] && t < SEC[s.key][1]);
   const curDistrict = activeSite ? DISTRICT_OF[activeSite.key] : undefined;
-  const showSiteMosaic = (k: SiteKey) => Math.abs(Math.log(c.s / CLOSE)) < 3.2 && Math.hypot(c.x - P(k).x, c.y - P(k).y) < 400;
+  const showSiteMosaic = (k: SiteKey) => c.s > 0.8 && Math.hypot(c.x - P(k).x, c.y - P(k).y) < 120 + 1100 / c.s;
   const sw = (px: number) => px / c.s;
   return (
     <AbsoluteFill style={{background: '#05080c', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: tr}}>
-        <Img src={img('kz.jpg')} style={box('kz')} />
-        <Img src={img('akm.jpg')} style={box('akm', {opacity: lin(c.s, 0.08, 0.16, 0, 1, Easing.linear)})} />
-        {SITES.map((s) => showSiteMosaic(s.key) ? <Img key={s.key} src={img(`site_${s.key}.jpg`)} style={box(s.key, {opacity: lin(c.s, 2, 5, 0, 1, Easing.linear)})} /> : null)}
+        {c.s < 1.2 ? <Img src={img('kz.jpg')} style={box('kz')} /> : null}
+        {c.s < 12 || !SITES.some((x) => showSiteMosaic(x.key)) ? <Img src={img('akm.jpg')} style={box('akm', {opacity: lin(c.s, 0.08, 0.16, 0, 1, Easing.linear)})} /> : null}
+        {SITES.map((s) => showSiteMosaic(s.key) ? <Img key={s.key} src={img(`site_${s.key}.jpg`)} style={box(s.key, {opacity: lin(c.s, 1.2, 3, 0, 1, Easing.linear)})} /> : null)}
         <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1} height={1}>
           <defs>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={sw(5)} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
           </defs>
           {/* darken outside of Akmola */}
-          <path d={'M0 0 H200000 V120000 H0Z ' + G.akmola} fill="rgba(3,6,10,0.55)" fillRule="evenodd" opacity={lin(t, 11.2, 12.6, 0, 1)} />
+          {c.s < 1.5 ? <path d={'M0 0 H200000 V120000 H0Z ' + G.akmola} fill="rgba(3,6,10,0.55)" fillRule="evenodd" opacity={lin(t, 11.2, 12.6, 0, 1)} /> : null}
           <path d={G.kz} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth={sw(2)} strokeLinejoin="round" />
           <path d={G.akm_districts} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth={sw(1.2)} opacity={lin(t, 12.4, 13.4, 0, 1)} />
           {curDistrict ? <path d={G.districts[curDistrict]} fill="rgba(245,196,81,0.10)" stroke="rgba(245,196,81,0.85)" strokeWidth={sw(2.5)} strokeDasharray={`${sw(10)} ${sw(7)}`} /> : null}
           <path d={G.astana} fill="rgba(255,255,255,0.18)" stroke="#fff" strokeWidth={sw(1.5)} opacity={lin(t, 12.0, 12.8, 0, 1)} />
-          <path d={G.akmola} fill="none" stroke={GOLD} strokeWidth={sw(4)} filter="url(#glow)" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - borderDraw} strokeLinejoin="round" />
+          <path d={G.akmola} fill="none" stroke={GOLD} strokeWidth={sw(4)} filter={c.s < 1 ? 'url(#glow)' : undefined} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - borderDraw} strokeLinejoin="round" />
           {/* route lines between sites */}
           {SITES.filter((s) => s.prev).map((s) => {
             const [S] = SEC[s.key];
             const p = lin(t, S + 0.9, S + 2.2, 0, 1);
             if (p <= 0) return null;
             const a = P(s.prev!), b = P(s.key);
-            return <line key={s.key} x1={a.x} y1={a.y} x2={a.x + (b.x - a.x) * p} y2={a.y + (b.y - a.y) * p} stroke={GOLD} strokeWidth={sw(4)} strokeLinecap="round" filter="url(#glow)" opacity={t > 94.5 ? lin(t, 94.5, 95.5, 1, 0.55) : 1} />;
+            return <line key={s.key} x1={a.x} y1={a.y} x2={a.x + (b.x - a.x) * p} y2={a.y + (b.y - a.y) * p} stroke={GOLD} strokeWidth={sw(4)} strokeLinecap="round" filter={c.s < 1 ? 'url(#glow)' : undefined} opacity={t > 94.5 ? lin(t, 94.5, 95.5, 1, 0.55) : 1} />;
           })}
         </svg>
       </div>
@@ -541,7 +543,7 @@ export const A7: React.FC = () => {
   const hookDark = t < 10.3;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      {!hookDark || t > 9.6 ? <MapLayer t={t} /> : null}
+      {(!hookDark || t > 9.6) && po < 0.999 ? <MapLayer t={t} /> : null}
       {SHOTS.map((s, i) => <PhotoShot key={i} s={s} t={t} />)}
       <HookTitle t={t} />
       {/* legibility gradients */}
