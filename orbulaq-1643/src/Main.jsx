@@ -44,8 +44,9 @@ const Hook = () => {
   const l = L(0, 0);
   return (
     <AbsoluteFill>
-      <Shot id="dawn" />
-      <Rays x={880} y={760} color="255,190,130" strength={0.4} />
+      <Shot id="hook" />
+      <Rays x={140} y={820} color="255,190,130" strength={0.4} />
+      <Badge text="ТАРИХИ РЕКОНСТРУКЦИЯ" sub="Әскер саны мен орналасуы шартты" at={0.3} top={1110} />
       <Dust count={70} seed="hook" />
       <BigStat at={l(0.15)} until={l(6.9)} top={360} sub="САРБАЗ" color={GOLD} size={170}>600</BigStat>
       <BigStat at={l(wt(/^елу$/))} until={l(6.9)} top={600} sub="ЖАУЫНГЕР" color="#fff" size={150}>
@@ -199,7 +200,7 @@ const Defence = ({a, b}) => {
     <AbsoluteFill>
       <Sequence durationInFrames={F(s2 - a + 0.8)} layout="none"><Shot id="gorge" /></Sequence>
       <Sequence from={F(l(s2) - 0.4)} durationInFrames={F(s3 - s2 + 0.8)} layout="none">
-        <AbsoluteFill style={{opacity: fadeIn(t, l(s2) - 0.4, 0.8)}}><Shot id="gorge2" /></AbsoluteFill>
+        <AbsoluteFill style={{opacity: fadeIn(t, l(s2) - 0.4, 0.8)}}><Shot id="volley" /></AbsoluteFill>
       </Sequence>
       <Sequence from={F(l(s3) - 0.4)} layout="none">
         <AbsoluteFill style={{opacity: fadeIn(t, l(s3) - 0.4, 0.8)}}><Shot id="tactic" /></AbsoluteFill>
@@ -236,8 +237,9 @@ const Smoke6 = ({a, b}) => {
   const tS = wt(/сасықтеке/, a), tN = wt(/^Дегенмен$/, a);
   return (
     <AbsoluteFill>
-      <Shot id="fog" />
-      <Smoke opacity={0.7} />
+      <Shot id="smoke" />
+      <Smoke opacity={0.35} />
+      <Badge text="ТАРИХИ РЕКОНСТРУКЦИЯ" sub="Аңыз бойынша көрініс · шартты" at={l(a + 0.3)} />
       <Title at={l(tS - 0.2)} until={l(b + 0.3)} top={430} size={72} spacing={4} text="САСЫҚТЕКЕ ТҮТІНІ" />
       <Chip at={l(tS + 0.6)} until={l(b + 0.3)} top={545} size={32}>АУЫЗША ТАРИХИ ДЕРЕК</Chip>
       <Chip at={l(tN)} until={l(b + 0.3)} top={680} border="rgba(224,83,63,.8)" size={30}>✗ XVII ғасырдағы жазбаша құжаттармен расталмаған</Chip>
@@ -287,12 +289,9 @@ const Victory = ({a, b}) => {
     <AbsoluteFill>
       <Shot id="victory" />
       <Rays x={140} y={760} color="255,200,130" strength={0.42} />
+      <Badge text="ТАРИХИ РЕКОНСТРУКЦИЯ" sub="Әскер саны мен бағыттары шартты" at={l(a + 0.3)} top={1110} />
       <Dust count={90} seed="vic" color="255,220,170" opacity={0.8} />
       <Title at={l(a + 1.2)} until={l(b + 0.3)} top={440} size={70} spacing={4} text={<>ЖОҢҒАР ЖОРЫҒЫНА<br />ТОЙТАРЫС БЕРІЛДІ</>} />
-      <div style={{position: 'absolute', top: 1050, left: 90, right: 200, display: 'flex', gap: 22, opacity: fadeIn(t, l(a + 1)), fontFamily: SANS, fontWeight: 700, fontSize: 22, color: '#fff', textShadow: shadow}}>
-        <span><span style={{color: GOLD}}>━━</span> Жалаңтөс әскері</span>
-        <span><span style={{color: RED}}>━━</span> жоңғарлардың шегінуі</span>
-      </div>
     </AbsoluteFill>
   );
 };
@@ -429,11 +428,11 @@ const musicVol = (f) => {
   return Math.max(0, v) * end * start;
 };
 const SFX = [
-  ['wind', 0, 0.3], ['echo', 0.4, 0.32], ['horse', 3.2, 0.35],
+  ['wind', 0, 0.3], ['charge', 0.2, 0.3], ['horse', 3.2, 0.35],
   ['whoosh', 6.7, 0.45], ['whoosh', 26.2, 0.4], ['whoosh', 34.3, 0.45], ['whoosh', 39.4, 0.4],
-  ['wind', 40, 0.18], ['armor', 48.3, 0.3], ['dig', 51.8, 0.42], ['musket', 55.6, 0.35],
-  ['hooves', 67.6, 0.3], ['whoosh', 75.1, 0.4], ['wind', 75.3, 0.35], ['whoosh', 87.4, 0.4],
-  ['whoosh', 97.3, 0.4], ['hooves', 97.6, 0.5], ['horse', 100.5, 0.28], ['echo', 101.5, 0.25],
+  ['wind', 40, 0.18], ['armor', 48.3, 0.3], ['dig', 51.8, 0.42], ['charge', 56.9, 0.42], ['volley', 59.3, 0.55], ['volley', 62.3, 0.45], ['volley', 65.1, 0.5],
+  ['hooves', 67.6, 0.3], ['whoosh', 75.1, 0.4], ['wind', 75.3, 0.2], ['smokefire', 75.4, 0.45], ['whoosh', 87.4, 0.4],
+  ['whoosh', 97.3, 0.4], ['victory', 97.5, 0.5], ['horse', 100.5, 0.28], ['echo', 101.5, 0.25],
   ['whoosh', 103.3, 0.35], ['whoosh', 111.7, 0.35], ['birds', 111.9, 0.32], ['whoosh', 120.7, 0.35],
   ['whoosh', 127.3, 0.35], ['wind', 127.6, 0.22],
 ];
