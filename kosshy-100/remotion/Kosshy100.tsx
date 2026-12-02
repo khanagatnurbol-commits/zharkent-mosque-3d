@@ -160,18 +160,44 @@ const SHOTS: Shot[] = [
   </AbsoluteFill>, 0.4),
 ];
 
+// ---------- 0. HOOK (global 0..HOOK) ----------
+export const HOOK = 5.4;           // hook voice length (padded)
+const CUT_A = 1.94, CUT_B = 5.34;   // removed inner voice span ("Бірақ ... білесіз бе?")
+const D = HOOK + CUT_A - CUT_B;     // inner -> global shift after the cut
+export const G_TOTAL = 180.0;
+const visT = (T: number) => T < HOOK + CUT_A ? (T - HOOK) * (CUT_B / CUT_A) : T - D;
+const subT = (T: number) => T < HOOK + CUT_A ? T - HOOK : T - D;
+
+const Hook: React.FC<{t: number}> = ({t}) => {
+  const out = clamp((t - (HOOK - 0.5)) / 0.5);
+  const half = (x: number, p: number) => <div style={{position: 'absolute', left: x, top: 0, width: 540, height: 1920, overflow: 'hidden'}}><div style={{position: 'absolute', left: -270}}><Village3D p={p} cam={0.62 + t * 0.03} showLRT={p > 0.5} /></div></div>;
+  const pop = (at: number) => ease(clamp((t - at) / 0.45));
+  return <AbsoluteFill style={{background: '#000', opacity: 1 - out}}>
+    {half(0, 0)}{half(540, 1)}
+    <div style={{position: 'absolute', left: 536, top: 0, width: 8, height: 1920, background: GOLD, boxShadow: `0 0 30px ${GOLD}`}} />
+    {[['1926', 0], ['2026', 540]].map(([y, x]) => <div key={y as string} style={{position: 'absolute', left: (x as number), width: 540, top: 245, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 96, color: 'white', textShadow: '0 6px 20px #000', opacity: pop(0.1)}}>{y}</div>)}
+    <div style={{position: 'absolute', left: 90, right: 180, top: 640, textAlign: 'center', opacity: pop(0.0), transform: `scale(${lerp(1.3, 1, pop(0.0))})`}}>
+      <div style={{background: 'rgba(0,0,0,.7)', borderRadius: 30, padding: '28px 10px', border: `4px solid ${GOLD}`}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: 'white'}}>«ҚОСШЫ» АТАУЫ</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 150, color: GOLD, lineHeight: 1.05, opacity: pop(1.9), transform: `scale(${lerp(1.5, 1, pop(1.9))})`}}>2 НҰСҚА</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 120, color: RED, lineHeight: 1, opacity: pop(3.3), transform: `rotate(${lerp(-25, 0, pop(3.3))}deg)`}}>?</div></div></div>
+    <Caption text="Сол — тарихи реконструкция (1926), оң — визуализация (2026)" />
+  </AbsoluteFill>;
+};
+
 export const Kosshy100: React.FC = () => {
-  const fr = useCurrentFrame(); const t = fr / FPS;
-  const active = SHOTS.filter((s) => t >= s.a - 0.001 && t < s.b + (s.fade ?? 0));
-  const musicVol = (f: number) => { const tt = f / FPS; return tt < 5.3 ? 0.55 : tt > 171.5 ? 0.6 * clamp((TOTAL - tt) / 3) + 0.0 : 0.17; };
+  const fr = useCurrentFrame(); const T = fr / FPS; const t = visT(T);
+  const active = T < HOOK ? [] : SHOTS.filter((s) => t >= s.a - 0.001 && t < s.b + (s.fade ?? 0));
+  const musicVol = (f: number) => { const tt = f / FPS; return tt < HOOK + 2 ? 0.3 : tt > G_TOTAL - 4.6 ? 0.6 * clamp((G_TOTAL - tt) / 3) : 0.17; };
   return (
     <AbsoluteFill style={{background: 'black'}}>
       {active.map((s, i) => { const lt = t - s.a; const fd = s.fade ?? 0.35; const op = i === 0 ? 1 : clamp(lt / fd);
         return <AbsoluteFill key={s.a + '-' + i} style={{opacity: op}}>{s.r(lt, s.b - s.a)}</AbsoluteFill>; })}
+      {T < HOOK && <Hook t={T} />}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.6) 0px, rgba(0,0,0,0) 230px)', pointerEvents: 'none'}} />
-      {t < 171.9 && <Logo t={t} />}
-      <Subtitles t={t} />
-      <Audio src={staticFile('k100/voice.mp3')} />
+      {t < 171.9 && <Logo t={T} />}
+      <Subtitles t={subT(T)} />
+      <Audio src={staticFile('k100/voice2.mp3')} />
       <Audio src={staticFile('k100/music.mp3')} volume={musicVol} />
     </AbsoluteFill>
   );

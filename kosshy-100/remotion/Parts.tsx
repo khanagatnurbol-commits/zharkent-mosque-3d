@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate, random} from 'remotion';
 import {FONT, GOLD, RED, clamp, ease, lerp, WORDS, SEGS, FPS} from './lib';
+import hookWords from './hook_words.json';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
@@ -61,9 +62,10 @@ export const BigYear: React.FC<{t: number; text: string; sub?: string; y?: numbe
 };
 
 // word-synced subtitles: chunked phrases
+const SUBSEGS = [{words: hookWords as typeof WORDS}, ...SEGS.map((s) => ({words: s.words.filter((w) => !(w.start >= 1.95 && w.start < 5.3))}))];
 const CHUNKS = (() => {
   const out: {words: typeof WORDS; start: number; end: number}[] = [];
-  for (const s of SEGS) {
+  for (const s of SUBSEGS) {
     let cur: typeof WORDS = []; let len = 0;
     s.words.forEach((w, i) => {
       cur.push(w); len += w.text.length + 1;
