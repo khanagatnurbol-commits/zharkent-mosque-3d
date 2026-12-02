@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, OffthreadVideo, Audio, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {getInputProps, AbsoluteFill, Sequence, OffthreadVideo, Audio, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import captions from '../../public/orb/audio/captions.json';
 import {F, FPS, GOLD, GOLD2, RED, BLUE, SANS, SERIF, shadow, useT, fadeIn, fadeOut, win, CountUp, BigStat, Title, Chip, NameCard, Badge, Logo, FilmLook, Dust, Rays, Smoke, Captions, ZONE} from './ui';
 import {META, MapView, Region, City, Arrow, GeoOutline, Globe, MapNote} from './maps';
@@ -416,25 +416,28 @@ const speech = (() => {
   if (s) seg.push(s);
   return seg;
 })();
+// ducking envelope: 1 in pauses, `low` while the narrator speaks (smooth 0.35 s ramps)
+const duck = (t, low) => {
+  const dist = Math.min(...speech.map(([a, b]) => (t < a ? a - t : t > b ? t - b : 0)));
+  if (dist <= 0.15) return low;
+  if (dist >= 0.6) return 1;
+  return low + (1 - low) * ((dist - 0.15) / 0.45);
+};
 const musicVol = (f) => {
   const t = f / FPS;
-  const near = speech.some(([a, b]) => t > a - 0.35 && t < b + 0.35);
-  let v = near ? 0.13 : 0.36;
-  // smooth: blend toward neighbours
-  const dist = Math.min(...speech.map(([a, b]) => (t < a ? a - t : t > b ? t - b : 0)));
-  if (!near && dist < 0.9) v = 0.13 + (0.36 - 0.13) * ((dist - 0.35) / 0.55);
+  const v = 0.85 * duck(t, 0.11); // music under speech ≈ -24 dB below pause level relative to voice
   const end = interpolate(t, [DURATION - 4.5, DURATION - 0.3], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const start = interpolate(t, [0, 0.8], [0.4, 1], {extrapolateRight: 'clamp'});
-  return Math.max(0, v) * end * start;
+  return v * end * start;
 };
 const SFX = [
-  ['wind', 0, 0.3], ['charge', 0.2, 0.3], ['horse', 3.2, 0.35],
-  ['whoosh', 6.7, 0.45], ['whoosh', 26.2, 0.4], ['whoosh', 34.3, 0.45], ['whoosh', 39.4, 0.4],
-  ['wind', 40, 0.18], ['armor', 48.3, 0.3], ['dig', 51.8, 0.42], ['charge', 56.9, 0.42], ['volley', 59.3, 0.55], ['volley', 62.3, 0.45], ['volley', 65.1, 0.5],
-  ['hooves', 67.6, 0.3], ['whoosh', 75.1, 0.4], ['wind', 75.3, 0.2], ['smokefire', 75.4, 0.45], ['whoosh', 87.4, 0.4],
-  ['whoosh', 97.3, 0.4], ['victory', 97.5, 0.5], ['horse', 100.5, 0.28], ['echo', 101.5, 0.25],
-  ['whoosh', 103.3, 0.35], ['whoosh', 111.7, 0.35], ['birds', 111.9, 0.32], ['whoosh', 120.7, 0.35],
-  ['whoosh', 127.3, 0.35], ['wind', 127.6, 0.22],
+  ['charge', 0.2, 0.22], ['horse', 3.2, 0.22],
+  ['whoosh', 6.7, 0.3], ['whoosh', 26.2, 0.28], ['whoosh', 34.3, 0.3], ['whoosh', 39.4, 0.28],
+  ['armor', 48.3, 0.2], ['dig', 51.8, 0.25], ['charge', 56.9, 0.2], ['volley', 59.3, 0.22], ['volley', 62.3, 0.18], ['volley', 65.1, 0.2],
+  ['whoosh', 75.1, 0.28], ['smokefire', 75.4, 0.25], ['whoosh', 87.4, 0.28],
+  ['whoosh', 97.3, 0.28], ['victory', 97.5, 0.3], ['horse', 100.5, 0.2],
+  ['whoosh', 103.3, 0.25], ['whoosh', 111.7, 0.25], ['birds', 111.9, 0.18], ['whoosh', 120.7, 0.25],
+  ['whoosh', 127.3, 0.25],
 ];
 
 export const Main = () => (
@@ -454,10 +457,10 @@ export const Main = () => (
     <FilmLook />
     <Logo />
     <Captions words={captions} />
-    <Audio src={staticFile('orb/audio/voice.mp3')} volume={1} />
-    <Audio src={staticFile('orb/audio/music.mp3')} volume={musicVol} />
+    <Audio src={staticFile('orb/audio/voice.mp3')} volume={getInputProps().novoice ? 0 : 1} />
+    <Audio src={staticFile('orb/audio/music_lvl.mp3')} volume={musicVol} />
     {SFX.map(([n, at, v], i) => (
-      <Sequence key={i} from={F(at)} layout="none"><Audio src={staticFile(`orb/audio/sfx/${n}.mp3`)} volume={(f) => v * interpolate(f, [0, 10], [0, 1], {extrapolateRight: 'clamp'})} /></Sequence>
+      <Sequence key={i} from={F(at)} layout="none"><Audio src={staticFile(`orb/audio/sfx/${n}.mp3`)} volume={(f) => v * duck(at + f / FPS, 0.09) * interpolate(f, [0, 10], [0, 1], {extrapolateRight: 'clamp'})} /></Sequence>
     ))}
   </AbsoluteFill>
 );
