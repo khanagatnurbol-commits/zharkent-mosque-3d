@@ -1,0 +1,553 @@
+{
+ "images": [
+  {
+   "file": "logo/qosshy_media_logo.png",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы (арна логотипі)",
+   "historical_relevance": "—",
+   "quality": "2172×724",
+   "rights": "Пайдаланушының өз логотипі",
+   "note": ""
+  },
+  {
+   "file": "maps/kosshy_official_boundary_2022.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз). Құжат: «Границы города Косшы Акмолинской области», ҚР Үкіметі қаулысына қосымша, 2022 (legalacts.egov.kz жобасы болуы ықтимал)",
+   "historical_relevance": "Жоғары — ресми шекара, 5 198 га",
+   "quality": "1671×959",
+   "rights": "Ресми құжат, қоғамдық ақпарат",
+   "note": ""
+  },
+  {
+   "file": "maps/kosshy_village_map_yandex.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (Яндекс картасының скриншоты)",
+   "historical_relevance": "Орташа — ескі «село Косшы» шекарасы",
+   "quality": "1200×800",
+   "rights": "© Яндекс — пайдаланылмады",
+   "note": ""
+  },
+  {
+   "file": "maps/kosshy_taitobe_nura_map.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (2ГИС/Яндекс скриншоты)",
+   "historical_relevance": "Тайтөбе, Нұра орнын тексеруге қолданылды",
+   "quality": "541×357",
+   "rights": "© карта провайдері — тек тексеру үшін",
+   "note": ""
+  },
+  {
+   "file": "maps/astana_boundary_google.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (Google Maps скриншоты)",
+   "historical_relevance": "Астана шекарасын салыстыру үшін",
+   "quality": "1001×735",
+   "rights": "© Google — тек тексеру үшін",
+   "note": ""
+  },
+  {
+   "file": "maps/taitobe_tile.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Тайтөбе орнын тексеру",
+   "quality": "512×512",
+   "rights": "тек тексеру үшін",
+   "note": ""
+  },
+  {
+   "file": "maps/kosshy_schools_scheme.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) («Схема размещения школ с.Косшы», ҚазГипроград-1)",
+   "historical_relevance": "Ескі жоспар",
+   "quality": "1268×2048",
+   "rights": "Пайдаланылмады",
+   "note": ""
+  },
+  {
+   "file": "history/akmolinsk_dom_gorodskogo_obshchestva_pastvu1149296.jpg",
+   "used_in_video": true,
+   "original_url": "https://pastvu.com/p/1149296",
+   "origin": "PastVu (су белгісінде: pastvu.com/1149296, uploaded by zabaikalec)",
+   "historical_relevance": "Ақмолинск, XX ғ. басы — Байкөп заманы",
+   "quality": "930×614",
+   "rights": "Ескі ашықхат (~1910 жж.), қоғамдық игілік болуы ықтимал; PastVu сілтемесімен",
+   "note": ""
+  },
+  {
+   "file": "history/akmolinsk_new_mosque_postcard.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (су белгісі inAstana.kz)",
+   "historical_relevance": "Ақмолинск жаңа мешіті",
+   "quality": "640×412",
+   "rights": "Су белгісі бар — пайдаланылмады",
+   "note": ""
+  },
+  {
+   "file": "history/akmolinsk_trade_rows_soviet.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Ақмоладағы сауда қатарлары (кеңес кезеңі) — «Ақ жапа» болуы ықтимал, расталмаған",
+   "quality": "1000×678",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "history/tg2017_soviet_era_houses_kosshy.jpg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34130.jpg",
+   "origin": "Tengrinews.kz фоторепортажы «Косшы. Как маленький аул близ Астаны превратился в 50-тысячный поселок», 18.04.2017 (Ренат Ташкинбаев, Тұрар Қазанғапов)",
+   "historical_relevance": "Қосшы, кеңестік үйлер",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz — редакциялық қолдану, дереккөз көрсетілді",
+   "note": ""
+  },
+  {
+   "file": "history/tg2017_old_building_kosshy.jpg",
+   "used_in_video": false,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34141.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Қосшы, ескі ғимарат",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "kosshygulov/baimukhamet_collage.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (коллаж: портрет + «КОЩЕГУЛОВЪ» маңдайшасы + қазіргі Halyk Bank ғимараты)",
+   "historical_relevance": "Жоғары",
+   "quality": "1200×1058",
+   "rights": "Құқығы белгісіз; портрет бөлігі ғана кесіп алынды",
+   "note": ""
+  },
+  {
+   "file": "kosshygulov/baimukhamet_portrait_crop.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Жоғарыдағы коллаждан кесілді (бет-әлпеті өзгертілмеген)",
+   "historical_relevance": "Баймұхамбет Қосшығұлов портреті",
+   "quality": "620×580",
+   "rights": "Архивтік фото (XX ғ. басы)",
+   "note": ""
+  },
+  {
+   "file": "kosshygulov/factory_staff_1915.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз). Фотодағы жазу: «Директора и Служащие Конфектно-пряничной Фабрики Баймухамета Кощегулова. г. Акмолинскъ. 1915 г.»",
+   "historical_relevance": "Өте жоғары — фабрика туралы тікелей дерек",
+   "quality": "740×483",
+   "rights": "1915 ж. фото — қоғамдық игілік болуы ықтимал",
+   "note": ""
+  },
+  {
+   "file": "kosshygulov/factory_3d_reconstruction.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (3D рендер)",
+   "historical_relevance": "Реконструкция — экранда «3D РЕКОНСТРУКЦИЯ» белгісімен",
+   "quality": "2033×948",
+   "rights": "Авторы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "kosshygulov/brick_building_archival.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Қандай ғимарат екені расталмады",
+   "quality": "634×444",
+   "rights": "Пайдаланылмады",
+   "note": ""
+  },
+  {
+   "file": "shaymerden/commons_Deputats_II_Duma_muslim_fraction.jpg",
+   "used_in_video": true,
+   "original_url": "https://commons.wikimedia.org/wiki/File:Deputats_II_Duma_muslim_fraction.jpg",
+   "origin": "Wikimedia Commons, автор: Карл Булла; сипаттамасы: «Сидят слева направо: 1. Кощегулов Шаймардан…»",
+   "historical_relevance": "Өте жоғары — II Дума, 1907",
+   "quality": "4430×3105 (түпнұсқа)",
+   "rights": "Public Domain",
+   "note": ""
+  },
+  {
+   "file": "shaymerden/shaymerden_portrait_from_bulla_1907.jpg",
+   "used_in_video": true,
+   "original_url": "https://commons.wikimedia.org/wiki/File:Deputats_II_Duma_muslim_fraction.jpg",
+   "origin": "Булла фотосынан кесілді (бет-әлпеті өзгертілмеген)",
+   "historical_relevance": "Шаймерден Қосшығұлұлы, 1907",
+   "quality": "1450×1855",
+   "rights": "Public Domain",
+   "note": ""
+  },
+  {
+   "file": "shaymerden/portrait_user.jpg",
+   "used_in_video": false,
+   "original_url": "https://commons.wikimedia.org/wiki/File:Koshegulov_Shaymardan.jpg (ұқсас нұсқа)",
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Шаймерден портреті",
+   "quality": "565×392",
+   "rights": "Төмен сапа — Булла нұсқасы таңдалды",
+   "note": ""
+  },
+  {
+   "file": "shaymerden/two_portraits_duma.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (коллаж: екі портрет + Таврия сарайы фоны)",
+   "historical_relevance": "I Дума тақырыбына иллюстрация; сол жақтағы тұлға анықталмаған",
+   "quality": "1200×675",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "shaymerden/duma2_muslim_faction_user.jpg",
+   "used_in_video": false,
+   "original_url": "https://commons.wikimedia.org/wiki/File:Deputats_II_Duma_muslim_fraction.jpg",
+   "origin": "Сол фотоның кішірейтілген көшірмесі",
+   "historical_relevance": "—",
+   "quality": "1920×1346",
+   "rights": "Түпнұсқасы жүктелді",
+   "note": ""
+  },
+  {
+   "file": "archive/horseman_steppe.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Дала өмірі, XIX–XX ғғ. — нақты орны белгісіз (иллюстрация)",
+   "quality": "1200×871",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "archive/yurt_sheep_gallica.jpg",
+   "used_in_video": true,
+   "original_url": "https://gallica.bnf.fr",
+   "origin": "Gallica / Bibliothèque nationale de France (су белгісінде)",
+   "historical_relevance": "Қазақ ауылы, XIX ғ. соңы (иллюстрация)",
+   "quality": "1150×1054",
+   "rights": "BnF Gallica — коммерциялық емес қолдану тегін, дереккөз көрсетілді",
+   "note": ""
+  },
+  {
+   "file": "archive/yurt_livestock.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Мал базары",
+   "quality": "1200×886",
+   "rights": "Пайдаланылмады",
+   "note": ""
+  },
+  {
+   "file": "archive/steppe_gathering.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Дала жиыны",
+   "quality": "500×499",
+   "rights": "Төмен ажыратымдылық",
+   "note": ""
+  },
+  {
+   "file": "archive/harvest_horses.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "1920 жж. ауыл шаруашылығы (иллюстрация, Қосшы емес)",
+   "quality": "1600×937",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "archive/peasants_crop.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Шаруалар, 1920–30 жж. (иллюстрация)",
+   "quality": "975×600",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "archive/sovkhoz_harvest_group.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Кеңшар кезеңі (иллюстрация)",
+   "quality": "688×600",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "archive/combine_field.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Тың игеру кезеңі (иллюстрация)",
+   "quality": "760×456",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "modern_city/courtyard_drone.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Қазіргі Қосшы (пайдаланушы растауымен)",
+   "quality": "1920×1080",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "modern_city/sunset_drone.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Қосшы, қызыл кірпішті үйлер (пайдаланушы растауымен)",
+   "quality": "800×450",
+   "rights": "Төмен ажыратымдылық; құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "modern_city/school.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Қосшыдағы мектеп (пайдаланушы растауымен)",
+   "quality": "1200×700",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  },
+  {
+   "file": "modern_city/street_plane.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Қосшы көшесі үстіндегі ұшақ",
+   "quality": "1920×1080",
+   "rights": "Tengrinews 2017 кадры қолданылды",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_kosshy_sign.jpg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34087.jpg",
+   "origin": "Tengrinews.kz, 18.04.2017",
+   "historical_relevance": "«ҚОСШЫ» жол белгісі — шынайы",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz — дереккөз көрсетілді",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_new_blocks.jpg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34126.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Қосшы көпқабатты үйлері",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_street.jpg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34093.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Қосшы көшесі",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_mosque_park.jpg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34175.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Қосшыдағы мешіт пен саябақ (жаңа мешіт емес — экранда жазылған)",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_plane_over_kosshy.jpg",
+   "used_in_video": false,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34078.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Қосшы үстіндегі ұшақ",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_microdistrict.jpg",
+   "used_in_video": false,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34157.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Шағын аудан",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2017_blocks_from_steppe.jpg",
+   "used_in_video": false,
+   "original_url": "https://tengrinews.kz/userdata/gallery/2017/gallery_945/photo_34163.jpg",
+   "origin": "Tengrinews.kz, 2017",
+   "historical_relevance": "Даладан көрінетін үйлер",
+   "quality": "1620×1080",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "modern_city/tg2020_kosshy_street.jpeg",
+   "used_in_video": true,
+   "original_url": "https://tengrinews.kz/userdata/u367/2020-02/d432efee51118b425688a26bf77712e4.jpeg",
+   "origin": "Tengrinews.kz «Аты қандай, заты қандай: Қосшы мен Бадам атаулары қайдан шыққан?», 25.02.2020, фото: Тұрар Қазанғапов",
+   "historical_relevance": "Қосшы көшесі, 2020",
+   "quality": "түпнұсқа",
+   "rights": "© Tengrinews.kz",
+   "note": ""
+  },
+  {
+   "file": "lrt/lrt_phase2_scheme.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) («Схема 2 очереди LRT» таныстырылым слайды)",
+   "historical_relevance": "Ресми жоспарлы сұлба (401–403, 8,1 км)",
+   "quality": "1200×787",
+   "rights": "Мемлекеттік таныстырылым — ақпараттық",
+   "note": ""
+  },
+  {
+   "file": "lrt/lrt_line1_map_train.jpg",
+   "used_in_video": true,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "LRT 1-кезегі пойызы мен желісі (Қосшы тармағы емес — экранда жазылған)",
+   "quality": "1193×671",
+   "rights": "Құқығы белгісіз",
+   "note": ""
+  }
+ ],
+ "excluded": [
+  {
+   "file": "excluded/lrt_pillars_suspected_ai.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "ЖАСАНДЫ ИНТЕЛЛЕКТ генерациясына күдікті (тіректердің тым біркелкі пішіні, ресейлік тас жол) — «тек шынайы кадр» талабына сай емес",
+   "quality": "1200×675",
+   "rights": "Алынып тасталды",
+   "note": ""
+  },
+  {
+   "file": "excluded/bazaar_street_turkestan.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Оңтүстік (Түркістан) өңірінің базары — Ақмола/Қосшыға қатысы жоқ",
+   "quality": "1000×783",
+   "rights": "Алынып тасталды",
+   "note": ""
+  },
+  {
+   "file": "excluded/mudbrick_house_central_asia.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Орта Азиядағы кірпіш үй — Қосшыға қатысы жоқ",
+   "quality": "884×600",
+   "rights": "Алынып тасталды",
+   "note": ""
+  },
+  {
+   "file": "excluded/city_panorama_ykkz_not_akmolinsk.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз) (су белгісі YK.KZ)",
+   "historical_relevance": "Фонда таулар бар — Ақмолинск емес, Өскемен болуы ықтимал",
+   "quality": "1200×800",
+   "rights": "Алынып тасталды",
+   "note": ""
+  },
+  {
+   "file": "excluded/couple_portrait_unidentified.jpg",
+   "used_in_video": false,
+   "original_url": null,
+   "origin": "Пайдаланушы чатқа жүктеген; түпнұсқа URL табылмады (кері іздеу құралы қолжетімсіз)",
+   "historical_relevance": "Тұлғалары анықталмаған жұп портрет",
+   "quality": "740×593",
+   "rights": "Алынып тасталды",
+   "note": ""
+  }
+ ],
+ "maps_and_gis": [
+  {
+   "name": "Sentinel-2 cloudless 2020 спутник тайлдары",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg",
+   "rights": "© EOX IT Services GmbH, Copernicus Sentinel деректері (CC BY-NC-SA 4.0) — коммерциялық емес"
+  },
+  {
+   "name": "OpenStreetMap растр тайлдары (жолдар, Тайтөбе, Нұра, шекаралар)",
+   "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "rights": "© OpenStreetMap contributors (ODbL)"
+  },
+  {
+   "name": "geoBoundaries KAZ ADM0/ADM1 (Қазақстан, Ақмола облысы, Астана)",
+   "url": "https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/KAZ",
+   "rights": "CC BY 4.0. Ескерту: ADM1 деректері 2018 жылғы облыс бөлінісіне дейінгі нұсқа болуы мүмкін"
+  },
+  {
+   "name": "Natural Earth 10m rivers (Есіл)",
+   "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+   "rights": "Public Domain"
+  }
+ ],
+ "facts": [
+  {
+   "fact": "1926 ж. артельдер қосылып ұжымшар ашылған; бір көше, ~25 үй; 1964 кеңшар; 1967 техникум; Тайтөбеге 4 км",
+   "source": "https://tengrinews.kz/story/atyi-kanday-zatyi-kanday-kosshyi-men-badam-ataularyi-kaydan-392620/",
+   "note": "Жергілікті тұрғынның ауызша айтуы — архивпен расталмаған"
+  },
+  {
+   "fact": "Байкөп: 1848 ж. туған, 1895 фабрика, 16 дүкен, 1906/1911 гильдия, Қосшы мен Қабанбай орнында жайлауы",
+   "source": "https://e-history.kz/kz/news/show/32482 ; https://e-history.kz/kz/news/show/399"
+  },
+  {
+   "fact": "Шаймерден Қосшығұлұлы 1874–1932, Көкшетау оязы; I Думаға сайланып тіркелмеген, II Дума депутаты, «Серке» газеті",
+   "source": "https://kk.wikipedia.org/wiki/Шаймерден_Қосшығұлұлы"
+  },
+  {
+   "fact": "1989: 2196; 1999: 1742; 2009: 4527; 2010 жылға дейін — Кощи; 27.07.2021 қала мәртебесі",
+   "source": "https://ru.wikipedia.org/wiki/Косшы ; https://akorda.kz/ru/ob-izmeneniyah-v-administrativno-territorialnom-ustroystve-akmolinskoy-oblasti-2662730"
+  },
+  {
+   "fact": "Халық: 71 097 (01.10.2026, ресми), ~120 мың (әкім бағасы)",
+   "source": "https://qazatlas.kz/ru/city/kosshy/naselenie ; https://24.kz/ru/news/social/782229-kosshy-otmechaet-pyatiletie-v-statuse-goroda"
+  },
+  {
+   "fact": "4 жаңа мектеп, 80+ км жол, жаңа мешіт",
+   "source": "https://www.gov.kz/memleket/entities/aqmola/press/news/details/1264006 ; https://www.gov.kz/memleket/entities/aqmola-kosshy/press/news/details/1040925"
+  },
+  {
+   "fact": "LRT Қосшы тармағы: құрылыс 2026, тіректердің ~97%-ы (қазан 2026), қозғалыс 2027 (жоспар)",
+   "source": "https://www.nur.kz/society/2372538-stroitelstvo-lrt-v-astane-nachalis-raboty-po-linii-v-napravlenii-kosshy/ ; https://qumash.kz/news/v-astane-ustanovili-pervuyu-balku-na-linii-lrt-v-storonu-kosshi/ ; https://www.zakon.kz/obshestvo/6538493-stroitelstvo-LRT-v-astane-kakie-ulitsy-zatronut-ogranicheniya.html"
+  }
+ ],
+ "audio": {
+  "voice": "ElevenLabs eleven_v4, kk, Nurik клон дауысы",
+  "music": "ElevenLabs Music (music_v1), домбыра + оркестр, 180 с"
+ }
+}
