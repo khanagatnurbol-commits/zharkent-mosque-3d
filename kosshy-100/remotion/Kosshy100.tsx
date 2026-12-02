@@ -188,7 +188,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
 export const Kosshy100: React.FC = () => {
   const fr = useCurrentFrame(); const T = fr / FPS; const t = visT(T);
   const active = T < HOOK ? [] : SHOTS.filter((s) => t >= s.a - 0.001 && t < s.b + (s.fade ?? 0));
-  const musicVol = (f: number) => { const tt = f / FPS; return tt < HOOK + 2 ? 0.3 : tt > 178.4 ? 0.17 * clamp((G_TOTAL - tt) / 1.6) : 0.17; };
+  const musicVol = (f: number) => { const tt = f / FPS; return tt < HOOK + 2 ? 0.1 : tt > 178.4 ? 0.06 * clamp((G_TOTAL - tt) / 1.6) : 0.06; };
   return (
     <AbsoluteFill style={{background: 'black'}}>
       {active.map((s, i) => { const lt = t - s.a; const fd = s.fade ?? 0.35; const op = i === 0 ? 1 : clamp(lt / fd);
