@@ -530,7 +530,7 @@ const Outro: React.FC<{t: number}> = ({t}) => {
 
 // ---------------- logo ----------------
 export const Logo: React.FC = () => (
-  <Img src={img('logo.png')} style={{position: 'absolute', left: (W - W * 0.16) / 2, top: H * 0.13, width: W * 0.16}} />
+  <Img src={img('logo.png')} style={{position: 'absolute', left: (W - W * 0.3) / 2, top: H * 0.125, width: W * 0.3}} />
 );
 
 // ---------------- main ----------------
