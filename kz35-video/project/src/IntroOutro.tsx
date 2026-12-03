@@ -5,6 +5,7 @@ import {kzProjection, MapView, Stars} from './MapView';
 import {WavingFlag} from './Gfx';
 import {C, FONT} from './theme';
 import {PHOTOS} from './photos';
+import {KBCanvas} from './KBCanvas';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const GlobeZoom: React.FC<{end: number}> = ({end}) => {
   const f = useCurrentFrame();
@@ -74,7 +75,7 @@ export const Outro: React.FC<{dur: number; amanatAt: number}> = ({dur, amanatAt}
     <AbsoluteFill style={{background: C.navy}}>
       {!flagPhase && ids[i] && (
         <AbsoluteFill style={{opacity: interpolate(local, [0, 6], [0.3, 1], cl)}}>
-          <Img src={staticFile('photos/' + PHOTOS[ids[i]].file)} style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.05 + local / seg * 0.12})`}} />
+          <KBCanvas file={'photos/' + PHOTOS[ids[i]].file} w={1080} h={1920} zoom={1.03 + Math.min(1, local / seg) * 0.1} />
           <div style={{position: 'absolute', bottom: 430, right: 40, fontFamily: FONT, fontSize: 18, color: 'rgba(255,255,255,0.7)'}}>Фото: {PHOTOS[ids[i]].credit}</div>
         </AbsoluteFill>
       )}

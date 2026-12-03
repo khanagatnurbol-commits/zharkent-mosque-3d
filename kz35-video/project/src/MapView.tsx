@@ -49,7 +49,7 @@ export const MapView: React.FC<{shot: MapShot; dur: number}> = ({shot, dur}) => 
   if (!geo || !proj) return null;
   const path = geoPath(proj as any);
   const kaz = asFeature(geo.kaz);
-  const zoom = interpolate(f, [0, dur], [1, 1.07]);
+  const zoom = 1;
   const drawT = interpolate(f, [0, 26], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const regs = (shot.regions || []).map((iso) => geo.regions.find((r: any) => r.iso === iso)).filter(Boolean);
   const xy = (p: LL) => proj(p) as [number, number];
@@ -66,7 +66,7 @@ export const MapView: React.FC<{shot: MapShot; dur: number}> = ({shot, dur}) => 
           </defs>
           {shot.view === 'globe' && (
             <>
-              <circle cx={proj.translate()[0]} cy={proj.translate()[1]} r={proj.scale() + 6} fill="none" stroke="rgba(90,180,255,0.45)" strokeWidth={14} filter="url(#glow)" />
+              <circle cx={proj.translate()[0]} cy={proj.translate()[1]} r={proj.scale() + 6} fill="none" stroke="rgba(90,180,255,0.45)" strokeWidth={14} />
               <path d={path({type: 'Sphere'} as any) || ''} fill="none" stroke="rgba(140,210,255,0.5)" strokeWidth={2} />
               {geo.world.map((c: any, i: number) => (
                 <path key={i} d={path(asFeature(c) as any) || ''} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth={1} />
@@ -86,12 +86,13 @@ export const MapView: React.FC<{shot: MapShot; dur: number}> = ({shot, dur}) => 
             const op = interpolate(f, [10 + i * 3, 24 + i * 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
             return <path key={i} d={path(asFeature(r) as any) || ''} fill={shot.neutral ? 'rgba(120,170,230,0.42)' : 'rgba(31,182,232,0.45)'} stroke={shot.neutral ? '#e6ecf5' : C.blue} strokeWidth={2.5} opacity={op} />;
           })}
+          <path d={path(kaz as any) || ''} fill="none" stroke={gold} strokeOpacity={0.25} strokeWidth={16} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawT} />
           <path d={path(kaz as any) || ''} fill={shot.view === 'globe' ? 'rgba(31,182,232,0.35)' : 'none'} stroke={gold} strokeWidth={shot.view === 'kz' ? 5 : 3}
-            pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawT} filter="url(#glow)" />
+            pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawT} />
           {shot.kzru && (() => {
             const t = interpolate(f, [8, Math.min(dur - 10, 70)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
             return geo.kzru.map((l: any, i: number) => (
-              <path key={i} d={path(asFeature(l) as any) || ''} fill="none" stroke="#ffffff" strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - t} filter="url(#glow)" />
+              <path key={i} d={path(asFeature(l) as any) || ''} fill="none" stroke="#ffffff" strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - t} />
             ));
           })()}
           {regs.map((r: any, i: number) => {
@@ -111,7 +112,7 @@ export const MapView: React.FC<{shot: MapShot; dur: number}> = ({shot, dur}) => 
             const t = interpolate(f, [6 + i * 4, 40 + i * 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
             return (
               <g key={i}>
-                <path d={`M${p0[0]},${p0[1]} Q${cx},${cy} ${p1[0]},${p1[1]}`} fill="none" stroke={C.gold} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - t} filter="url(#glow)" />
+                <path d={`M${p0[0]},${p0[1]} Q${cx},${cy} ${p1[0]},${p1[1]}`} fill="none" stroke={C.gold} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - t} />
                 <circle cx={p0[0]} cy={p0[1]} r={6} fill={C.gold2} opacity={t > 0 ? 1 : 0} />
               </g>
             );
@@ -125,7 +126,7 @@ export const MapView: React.FC<{shot: MapShot; dur: number}> = ({shot, dur}) => 
             const op = interpolate(f, [30, 50], [0, 0.9], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
             const r = 95;
             return (
-              <g opacity={op} transform={`translate(${c[0]},${c[1]})`} filter="url(#glow)">
+              <g opacity={op} transform={`translate(${c[0]},${c[1]})`}>
                 <circle r={r} fill="none" stroke="#fff" strokeWidth={14} />
                 <line x1={0} y1={-r} x2={0} y2={r} stroke="#fff" strokeWidth={14} />
                 <line x1={0} y1={0} x2={-r * 0.707} y2={r * 0.707} stroke="#fff" strokeWidth={14} />

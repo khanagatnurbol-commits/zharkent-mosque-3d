@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useLayoutEffect, useRef} from 'react';
+import {useImg} from './useImg';
 import {Img, interpolate, staticFile, useCurrentFrame, Easing} from 'remotion';
 import {C, FONT} from './theme';
 import {PHOTOS} from './photos';
@@ -12,22 +13,27 @@ const Bg: React.FC<{id?: string}> = ({id}) => (
 );
 export const WavingFlag: React.FC<{w: number; x: number; y: number; amp?: number}> = ({w, x, y, amp = 1}) => {
   const f = useCurrentFrame();
-  const h = w / 2, N = 48, sw = w / N;
-  return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: h + 60}}>
-      {Array.from({length: N}, (_, i) => {
-        const u = i / N;
-        const ph = u * 9 - f * 0.16;
-        const dy = Math.sin(ph) * 22 * u * amp;
-        const shade = 0.82 + 0.25 * Math.cos(ph);
-        return (
-          <div key={i} style={{position: 'absolute', left: i * sw, top: 30 + dy, width: sw + 1, height: h, overflow: 'hidden', filter: `brightness(${shade})`}}>
-            <Img src={staticFile('Flag_of_Kazakhstan.svg')} style={{position: 'absolute', left: -i * sw, top: 0, width: w, height: h}} />
-          </div>
-        );
-      })}
-    </div>
-  );
+  const img = useImg('flag.png');
+  const ref = useRef<HTMLCanvasElement>(null);
+  const h = w / 2, pad = 40, N = 120;
+  useLayoutEffect(() => {
+    const c = ref.current;
+    if (!c || !img || !img.naturalWidth) return;
+    const ctx = c.getContext('2d')!;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, c.width, c.height);
+    const sw = img.naturalWidth / N, dw = w / N;
+    for (let i = 0; i < N; i++) {
+      const u = i / N;
+      const ph = u * 9 - f * 0.16;
+      const dy = Math.sin(ph) * 22 * u * amp * (w / 860);
+      ctx.drawImage(img, i * sw, 0, sw + 0.5, img.naturalHeight, i * dw, pad + dy, dw + 0.6, h);
+      const shade = 0.25 * Math.cos(ph);
+      ctx.fillStyle = shade > 0 ? `rgba(255,255,255,${shade * 0.35})` : `rgba(0,0,0,${-shade * 0.7})`;
+      ctx.fillRect(i * dw, pad + dy, dw + 0.6, h);
+    }
+  });
+  return <canvas ref={ref} width={Math.round(w)} height={Math.round(h + 2 * pad)} style={{position: 'absolute', left: x, top: y - 10, width: Math.round(w), height: Math.round(h + 2 * pad)}} />;
 };
 export const FlagShot: React.FC<{dur: number; label?: string}> = ({label}) => {
   const f = useCurrentFrame();
