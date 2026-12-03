@@ -1,2 +1,4 @@
 # Preview videos contain third-party photos with unconfirmed rights
 *.mp4
+*.gif
+*_kadrlar.jpg
