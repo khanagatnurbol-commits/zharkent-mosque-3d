@@ -4,7 +4,7 @@
 
 Сәйкестік: A — бір нысан, ұқсас ракурс · B — бір нысан, басқа ракурс · C — бір қала/өңір, басқа нысан · D — тақырыптық жұп.
 
-Жиыны: Бір нысан, басқа ракурс: 2, Бір нысан, ұқсас ракурс: 6, Бір қала/өңір, басқа нысан: 16, Тақырыптық жұп: 11
+Жиыны: Бір нысан, ұқсас ракурс: 6, Бір нысан, басқа ракурс: 4, Бір қала/өңір, басқа нысан: 15, Тақырыптық жұп: 10
 
 
 ## 1. Жолымбет → Ақмола облысының әкімдігі — Ақмола облысы  
@@ -63,13 +63,13 @@
 - **2026**: 2026-03-08 · Yakiya Aibek · Wikimedia Commons · CC BY-SA 4.0 (атрибуция міндетті)  
   [сурет](https://upload.wikimedia.org/wikipedia/commons/6/6e/%D2%AE%D0%BB%D0%BA%D0%B5%D0%BD_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B_%D0%9A%D3%A9%D0%BB%D1%96%D0%BD%D0%B5_%D0%B1%D0%B0%D1%80%D0%B0%D1%80_%D0%B6%D0%BE%D0%BB.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:%D2%AE%D0%BB%D0%BA%D0%B5%D0%BD_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B_%D0%9A%D3%A9%D0%BB%D1%96%D0%BD%D0%B5_%D0%B1%D0%B0%D1%80%D0%B0%D1%80_%D0%B6%D0%BE%D0%BB.jpg)
 
-## 8. Бөгенбай батыр көшесі → Рысқұлов көшесі — Алматы  
-*Бір қала/өңір, басқа нысан*
+## 8. Бөгенбай батыр көшесі — Алматы  
+*Бір нысан, басқа ракурс*
 
 - **1991**: 1991 · Белгісіз (PastVu: Mau79 жүктеген) · PastVu ← https://www.facebook.com/nostalgiapoalmaty/posts/3485112334878703 · Авторлық құқық авторда/дереккөзде; PastVu еркін лицензия бермейді → пайдалануға рұқсат сұрау қажет  
   [сурет](https://pastvu.com/_p/a/2/r/b/2rbgm1vzgpsv5bumef.jpg) · [дереккөз беті](https://pastvu.com/p/1237867)
-- **2026**: 2026-11-28 09:11:54 · Almatrkh · Wikimedia Commons · CC0 (атрибуция міндетті)  
-  [сурет](https://upload.wikimedia.org/wikipedia/commons/c/cc/%D0%A0%D1%8B%D1%81%D2%9B%D2%B1%D0%BB%D0%BE%D0%B2_%D0%BA%D3%A9%D1%88%D0%B5%D1%81%D1%96_%28%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B_2026%29.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:%D0%A0%D1%8B%D1%81%D2%9B%D2%B1%D0%BB%D0%BE%D0%B2_%D0%BA%D3%A9%D1%88%D0%B5%D1%81%D1%96_(%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B_2026).jpg)
+- **2026**: 2026-07-26 13:38:57 · Nikolai Bulykin · Wikimedia Commons · CC BY-SA 4.0 (атрибуция міндетті)  
+  [сурет](https://upload.wikimedia.org/wikipedia/commons/d/d8/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%91%D0%BE%D0%B3%D0%B5%D0%BD%D0%B1%D0%B0%D0%B9_%D0%B1%D0%B0%D1%82%D1%8B%D1%80%D0%B0_%D0%BD%D0%B0_%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%91%D0%BE%D0%B3%D0%B5%D0%BD%D0%B1%D0%B0%D0%B9_%D0%B1%D0%B0%D1%82%D1%8B%D1%80%D0%B0_%D0%BD%D0%B0_%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg)
 
 ## 9. Гоголь–Сейфуллин қиылысы → Абай даңғылы — Алматы  
 *Бір қала/өңір, басқа нысан*
@@ -127,13 +127,13 @@
 - **2026**: 2026-05-14 02:56:42 · Tablet 572 · Wikimedia Commons · CC BY 4.0 (атрибуция міндетті)  
   [сурет](https://upload.wikimedia.org/wikipedia/commons/f/ff/Shymkent_airport_new_terminal.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:Shymkent_airport_new_terminal.jpg)
 
-## 16. Қалалық көлік → Алматы метросы — Алматы  
-*Тақырыптық жұп*
+## 16. Желтоқсан көшесі — Алматы  
+*Бір нысан, басқа ракурс*
 
 - **1991**: 1991 · Максим Гольбрайхт · PastVu · Авторлық құқық авторда/дереккөзде; PastVu еркін лицензия бермейді → пайдалануға рұқсат сұрау қажет  
   [сурет](https://pastvu.com/_p/a/g/j/t/gjtzlgsbxiaivjbvs2.jpg) · [дереккөз беті](https://pastvu.com/p/168740)
-- **2026**: 2026-07-01 11:56:28 · Sharon Hahn Darlin · Wikimedia Commons · CC BY 4.0 (атрибуция міндетті)  
-  [сурет](https://upload.wikimedia.org/wikipedia/commons/0/07/Almaty%2C_Kazakhstan_%28%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD%29_%F0%9F%87%B0%F0%9F%87%BF_-_Metro_2026_-_1.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:Almaty,_Kazakhstan_(%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD)_%F0%9F%87%B0%F0%9F%87%BF_-_Metro_2026_-_1.jpg)
+- **2026**: 2026-06-19 10:34:01 · Almatrkh · Wikimedia Commons · CC BY 4.0 (атрибуция міндетті)  
+  [сурет](https://upload.wikimedia.org/wikipedia/commons/f/f0/%D0%96%D0%B5%D0%BB%D1%82%D0%BE%D2%9B%D1%81%D0%B0%D0%BD_%D0%BA%D3%A9%D1%88%D0%B5%D1%81%D1%96_%28%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%29.jpg) · [дереккөз беті](https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D1%82%D0%BE%D2%9B%D1%81%D0%B0%D0%BD_%D0%BA%D3%A9%D1%88%D0%B5%D1%81%D1%96_(%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B).jpg)
 
 ## 17. Семей → Шәкәрім университеті — Семей  
 *Бір қала/өңір, басқа нысан*
