@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05080d;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.fill{position:absolute;inset:-8%;background-size:cover;background-position:center}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.7) 100%)}
+.gold{color:#ffd76a;text-shadow:0 0 12px rgba(255,190,60,.9),0 0 34px rgba(255,170,30,.6),0 0 70px rgba(255,150,0,.35)}
+.cyan{color:#c8f8ff;text-shadow:0 0 10px rgba(0,200,255,.95),0 0 30px rgba(0,175,202,.7),0 0 60px rgba(0,140,255,.4)}
+/* subtitles: bottom safe zone */
+#sub{position:absolute;left:60px;right:60px;bottom:96px;text-align:center;z-index:60}
+#sub span{display:inline-block;padding:10px 22px;border-radius:14px;background:rgba(4,10,18,.55);font-size:46px;font-weight:700;line-height:1.22;
+  text-shadow:0 2px 8px rgba(0,0,0,.95)}
+/* TV */
+.tv{position:absolute;left:90px;top:560px;width:900px;height:760px;border-radius:60px;
+  background:linear-gradient(160deg,#5b3a22,#2e1c10 60%,#1d120a);box-shadow:inset 0 0 0 10px #3c2616,inset 0 0 40px rgba(0,0,0,.8),0 40px 120px rgba(0,0,0,.9)}
+.tvscreen{position:absolute;left:50px;top:50px;width:640px;height:520px;border-radius:70px/60px;overflow:hidden;background:#111;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9),0 0 0 14px #1a1a1a,0 0 0 18px #555}
+.tvscreen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,rgba(255,255,255,.03) 2px 4px);mix-blend-mode:multiply}
+.glass{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.18),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+.noise{position:absolute;inset:0}
+.knob{position:absolute;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#999,#333 60%,#111);box-shadow:0 4px 10px rgba(0,0,0,.8)}
+.grill{position:absolute;left:730px;top:300px;width:130px;height:260px;border-radius:12px;background:repeating-linear-gradient(0deg,#1c120a 0 8px,#4a3020 8px 12px)}
+.osd{position:absolute;right:46px;top:28px;font:700 44px 'DejaVu Sans Mono',monospace;color:#7dff8a;text-shadow:0 0 8px #3f3}
+/* map */
+#map path{fill:rgba(0,175,202,.10);stroke:#8ff0ff;stroke-width:3;filter:drop-shadow(0 0 8px rgba(0,200,255,.9)) drop-shadow(0 0 24px rgba(0,150,255,.6))}
+.dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#ffd76a;box-shadow:0 0 14px 4px rgba(255,200,60,.9)}
+.thumb{position:absolute;width:150px;height:150px;margin:-170px 0 0 -75px;border-radius:50%;overflow:hidden;border:4px solid #ffd76a;box-shadow:0 0 22px rgba(255,200,60,.8)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.cityl{position:absolute;font-size:26px;font-weight:700;margin:16px 0 0 -100px;width:200px;text-align:center;text-shadow:0 2px 6px #000}
+/* B cards */
+.persp{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 48%}
+.card{position:absolute;left:60px;right:60px;height:600px;transform-style:preserve-3d;border-radius:22px;overflow:hidden;
+ box-shadow:0 0 0 3px rgba(150,240,255,.85),0 0 30px 8px rgba(0,175,202,.65),0 30px 80px rgba(0,0,0,.8)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tagY{position:absolute;left:28px;top:16px;font-size:92px;font-weight:900;letter-spacing:4px}
+.sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.25) 50%,transparent 65%);mix-blend-mode:screen}
+#div{position:absolute;left:60px;right:60px;height:4px;top:903px;background:linear-gradient(90deg,transparent,#ffd76a,transparent);box-shadow:0 0 18px 4px rgba(255,200,60,.8);z-index:35}
+#badge{position:absolute;left:50%;top:905px;transform:translate(-50%,-50%);padding:8px 28px;border-radius:40px;background:#0b1622;border:2px solid #ffd76a;font-weight:900;font-size:36px;letter-spacing:3px;z-index:36}
+.lab{position:absolute;left:40px;right:40px;text-align:center;z-index:40}
+.nm{font-weight:700;font-size:44px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.rg{font-size:27px;font-weight:600;letter-spacing:4px;opacity:.85;margin-bottom:6px;color:#9fe9ff;text-transform:uppercase}
+.cnt{position:absolute;right:66px;top:218px;font:700 28px 'Inter Display';letter-spacing:2px;color:rgba(255,255,255,.75);z-index:40}
+/* finale */
+.strip{position:absolute;top:0;height:100%;background-repeat:no-repeat}
+</style></head><body>
+<div id="stage"></div>
+<script src="data.js"></script>
+<script>
+const D=window.DATA, TL=D.tl, PAIRS=D.pairs, W=1080, H=1920;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const prog=(t,a,b)=>ease((t-a)/(b-a));
+const st=document.getElementById('stage');
+function el(tag,cls,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;(parent||st).appendChild(e);return e}
+function img(src,parent,style){const i=document.createElement('img');i.src=src;if(style)Object.assign(i.style,style);parent.appendChild(i);return i}
+function rnd(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)}
+
+const T_MAP=8.6, PS=TL.PS, DUR=TL.D, N=TL.N, T_FIN=PS+N*DUR;
+const INTRO=['imgc/pv_1013464.jpg','imgc/pv_338838.jpg','imgc/c_Egemen_Archive_Nazarbayev_Innaugration_jpg.jpg','imgc/pv_1237867.jpg','imgc/pv_2190759.jpg'];
+
+function intro(t){
+  const bg=el('div','fill');bg.style.background='radial-gradient(ellipse at 50% 45%,#23303f,#070a0f 70%)';
+  // camera push toward TV screen at the end
+  const push=prog(t,7.4,8.6);
+  const wrap=el('div','abs');Object.assign(wrap.style,{inset:0,transformOrigin:'410px 870px',transform:`scale(${1+t*0.012+push*2.4})`,opacity:1-prog(t,8.2,8.6)});
+  const tv=el('div','tv',null,wrap);
+  const sc=el('div','tvscreen',null,tv);
+  const seg=(8.0)/INTRO.length, k=Math.min(INTRO.length-1,Math.floor(Math.max(0,t-0.2)/seg)), lt=(t-0.2)-k*seg;
+  img(INTRO[k],sc,{transform:`scale(${1.08+lt*0.03})`});
+  el('div','scan',null,sc);
+  // channel-switch static at start of each photo
+  const nz=el('div','noise',null,sc); const sw=lt<0.18||t<0.25;
+  nz.style.background=`repeating-linear-gradient(${Math.floor(rnd(t*30)*180)}deg,rgba(255,255,255,${sw?.55:.05}) 0 1px,rgba(0,0,0,${sw?.5:0}) 1px 3px)`;
+  nz.style.opacity=sw?1:0.5; sc.style.filter=`brightness(${0.92+rnd(Math.floor(t*30))*0.12})`;
+  el('div','glass',null,sc);
+  el('div','osd','1991',sc);
+  const g=el('div','grill',null,tv);
+  const k1=el('div','knob',null,tv);Object.assign(k1.style,{left:747,top:70,left:'747px',top:'70px'});
+  const k2=el('div','knob',null,tv);Object.assign(k2.style,{left:'747px',top:'180px'});
+  // legs
+  // title text above TV
+  const tt=el('div','abs gold');Object.assign(tt.style,{left:0,right:0,top:'300px',textAlign:'center',fontSize:'78px',fontWeight:900,letterSpacing:'4px',opacity:prog(t,4.8,5.4)*(1-prog(t,8.0,8.5))});
+  tt.innerHTML=t<6.9?'БІР ЕЛ. ЕКІ ДӘУІР.':'35 ЖЫЛДЫҚ ТАРИХ';
+  el('div','vig');
+}
+
+const MAPPTS=[['Көкшетау',2],['Астана',-1],['Алматы',3],['Шымкент',10],['Маңғыстау',12],['Байқоңыр',27],['Қарағанды',21],['Семей',16],['Өскемен',18]];
+function map(t){
+  const lt=t-T_MAP, M=D.map;
+  const bg=el('div','fill');bg.style.background='radial-gradient(ellipse at 50% 45%,#0d2a3d,#05080d 75%)';
+  const out=prog(t,PS-0.35,PS);
+  const box=el('div','abs');Object.assign(box.style,{left:'60px',top:'720px',width:M.w+'px',height:M.h+'px',opacity:1-out,transform:`scale(${1+lt*0.012})`});
+  const svgNS='http://www.w3.org/2000/svg';const svg=document.createElementNS(svgNS,'svg');svg.id='map';svg.setAttribute('width',M.w);svg.setAttribute('height',M.h);svg.style.overflow='visible';
+  for(const d of M.paths){const p=document.createElementNS(svgNS,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1000');
+    p.style.strokeDasharray='1000';p.style.strokeDashoffset=String(1000*(1-prog(lt,0,1.6)));p.style.fillOpacity=prog(lt,1.0,2.0);svg.appendChild(p)}
+  box.appendChild(svg);
+  MAPPTS.forEach(([c,pi],i)=>{
+    const [x,y]=M.cities[c]; const t0=1.4+i*0.55, a=eo((lt-t0)/0.35);
+    if(a<=0)return;
+    const dot=el('div','dot',null,box);Object.assign(dot.style,{left:x+'px',top:y+'px',transform:`scale(${a})`});
+    const lab=el('div','cityl',c,box);Object.assign(lab.style,{left:x+'px',top:y+'px',opacity:a});
+    // thumbnail pops for ~1.1s, alternating 1991 / 2026
+    const th=clamp((lt-t0)/0.25)*(1-clamp((lt-t0-1.0)/0.3));
+    if(th>0){const tb=el('div','thumb',null,box);Object.assign(tb.style,{left:x+'px',top:y+'px',transform:`scale(${th})`,opacity:th});
+      const src=pi<0?D.astana:(i%2?PAIRS[pi].b:PAIRS[pi].a); img(src,tb,(pi>=0&&i%2==0)?{filter:'grayscale(.6) sepia(.3)'}:null)}
+  });
+  // date & label
+  const dt=el('div','abs gold');Object.assign(dt.style,{left:0,right:0,top:'330px',textAlign:'center',fontSize:'110px',fontWeight:900,letterSpacing:'4px',opacity:prog(lt,0.3,0.8)*(1-prog(t,15.0,15.4))});dt.textContent='16.12.1991';
+  const d2=el('div','abs cyan');Object.assign(d2.style,{left:0,right:0,top:'470px',textAlign:'center',fontSize:'50px',fontWeight:800,letterSpacing:'10px',opacity:prog(lt,0.8,1.3)*(1-prog(t,15.0,15.4))});d2.textContent='ТӘУЕЛСІЗДІК';
+  const y35=el('div','abs gold');Object.assign(y35.style,{left:0,right:0,top:'360px',textAlign:'center',fontSize:'130px',fontWeight:900,opacity:prog(t,15.1,15.5)*(1-out),transform:`scale(${0.8+0.2*prog(t,15.1,15.6)})`});y35.textContent='35 ЖЫЛ';
+  el('div','vig');
+}
+
+function pairs(t){
+  const i=Math.min(N-1,Math.floor((t-PS)/DUR)), lt=t-PS-i*DUR;
+  const bgp=PAIRS[i];
+  const bg=el('div','fill');bg.style.backgroundImage=`url("${bgp.b}")`;bg.style.filter='blur(50px) brightness(.28) saturate(1.3)';bg.style.transform=`scale(${1.2+lt*0.02})`;
+  const g=el('div','abs');Object.assign(g.style,{inset:0,background:'linear-gradient(180deg,rgba(0,90,120,.35),rgba(0,0,0,.2) 50%,rgba(0,90,120,.35))'});
+  if(i>0&&lt<0.32) pairLayer(t,i-1,lt+DUR,prog(lt,0,0.32));
+  pairLayer(t,i,lt,i==N-1?prog(t,T_FIN-0.3,T_FIN):0);
+  el('div','vig');
+}
+function pairLayer(t,i,lt,out){
+  const p=PAIRS[i];
+  const per=el('div','persp');
+  const inA=prog(lt,0,0.38), inB=prog(lt,0.16,0.56);
+  function card(src,top,dir,inp,yr,old){
+    const c=el('div','card',null,per);c.style.top=top+'px';
+    const rx=dir*(1-inp)*32+dir*(-2+lt*1.4), ry=(lt-DUR/2)*2.4*dir;
+    c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${-200*(1-inp)+lt*10}px)`;
+    c.style.opacity=inp*(1-out);
+    img(src,c,{transform:`scale(${1.06+lt*0.025}) translateX(${(lt-DUR/2)*-7*dir}px)`,filter:old?'sepia(.22) contrast(1.05)':''});
+    const sh=el('div','sheen',null,c);sh.style.transform=`translateX(${(prog(lt,0.4,1.7)*2-1)*120}%)`;
+    el('div','tagY '+(old?'gold':'cyan'),yr,c);
+  }
+  card(p.a,280,1,inA,'1991',true);
+  card(p.b,930,-1,inB,'2026',false);
+  const dv=el('div');dv.id='div';dv.style.opacity=inB*(1-out);dv.style.transform=`scaleX(${inB})`;
+  const bd=el('div','gold','35 ЖЫЛ');bd.id='badge';bd.style.opacity=inB*(1-out);
+  if(out===0||i==N-1){const cn=el('div','cnt',String(i+1).padStart(2,'0')+' / 35');cn.style.opacity=(1-out)*0.9;}
+  const lab=el('div','lab');lab.style.top='1556px';lab.style.opacity=inB*(1-out);
+  lab.innerHTML=`<div class="rg">${p.region}</div><div class="nm">${p.name}</div>`;
+}
+
+let FLAG=null;
+function finale(t){
+  const lt=t-T_FIN;
+  const bg=el('div','fill');bg.style.background='radial-gradient(ellipse at 50% 40%,#0a5f78,#03222e 55%,#020c12 100%)';
+  // waving flag made of vertical strips (image itself unchanged, only displaced)
+  const fw=960,fh=480,fx=60,fy=300,nS=48,a=prog(lt,0,0.8);
+  const wrap=el('div','abs');Object.assign(wrap.style,{left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px',opacity:a,transform:`translateY(${(1-a)*60}px)`,filter:'drop-shadow(0 0 30px rgba(0,200,255,.45))'});
+  for(let s=0;s<nS;s++){const x=s*fw/nS, ph=s/nS*Math.PI*2.2-lt*3.2, amp=10*(s/nS);
+    const d=el('div','strip',null,wrap);Object.assign(d.style,{left:x+'px',width:(fw/nS+1)+'px',backgroundImage:'url(img/flag.png)',backgroundSize:`${fw}px ${fh}px`,backgroundPosition:`${-x}px 0`,
+      transform:`translateY(${Math.sin(ph)*amp}px)`,filter:`brightness(${1+Math.cos(ph)*0.08*(s/nS)})`})}
+  const n35=el('div','abs gold');Object.assign(n35.style,{left:0,right:0,top:'800px',textAlign:'center',fontSize:'400px',fontWeight:900,lineHeight:'1',letterSpacing:'-6px',
+     opacity:prog(lt,0.5,1.2),transform:`scale(${0.7+0.3*eo((lt-0.5)/0.9)})`});n35.textContent='35';
+  const y=el('div','abs');Object.assign(y.style,{left:0,right:0,top:'1215px',textAlign:'center',fontSize:'76px',fontWeight:800,letterSpacing:'6px',opacity:prog(lt,1.2,1.7)});y.innerHTML='<span class="gold">1991–2026</span>';
+  const tt=el('div','abs');Object.assign(tt.style,{left:0,right:0,top:'1320px',textAlign:'center',fontSize:'62px',fontWeight:900,letterSpacing:'3px',opacity:prog(lt,1.6,2.1)});tt.innerHTML='<span class="cyan">ТӘУЕЛСІЗДІККЕ 35 ЖЫЛ</span>';
+  const h=el('div','abs');Object.assign(h.style,{left:0,right:0,top:'1430px',textAlign:'center',fontSize:'50px',fontWeight:700,opacity:prog(lt,2.2,2.7)});h.textContent='@qanagat_nurbol';
+  // gold sparkles
+  for(let s=0;s<40;s++){const sx=rnd(s+1)*W, sy=((rnd(s+7)*H)-lt*60*(0.5+rnd(s+3)))%H, sz=2+rnd(s+5)*5;
+    const d=el('div','abs');Object.assign(d.style,{left:sx+'px',top:((sy+H)%H)+'px',width:sz+'px',height:sz+'px',borderRadius:'50%',background:'#ffe9a8',boxShadow:'0 0 10px 3px rgba(255,200,80,.8)',opacity:0.35+0.5*rnd(s+Math.floor(lt*6))})}
+  el('div','vig');
+}
+
+function subs(t){
+  const s=TL.subs.find(s=>t>=s.s&&t<s.e); if(!s)return;
+  const a=clamp((t-s.s)/0.12)*clamp((s.e-t)/0.12);
+  const d=el('div');d.id='sub';d.style.opacity=a;d.innerHTML=`<span>${s.t}</span>`;
+}
+
+window.setT=t=>{st.innerHTML='';
+  if(t<T_MAP)intro(t); else if(t<PS)map(t); else if(t<T_FIN)pairs(t); else finale(t);
+  subs(t);
+  // global fade in/out
+  if(t<0.3){const f=el('div','abs');Object.assign(f.style,{inset:0,background:'#000',opacity:1-t/0.3})}
+};
+const all=[...new Set([...PAIRS.flatMap(p=>[p.a,p.b]),D.astana,'img/flag.png',...INTRO])];
+window.ready=Promise.all(all.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=()=>{console.log('ERR '+s);r()};i.src=s})));
+setT(0);
+</script></body></html>
