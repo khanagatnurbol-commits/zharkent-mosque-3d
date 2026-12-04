@@ -6,25 +6,40 @@ cs,ce=al['character_start_times_seconds'],al['character_end_times_seconds']
 L=json.load(open('data/lines.json'))
 raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','assets/audio/narration_raw.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32)
 PRE=1.2          # глобус, дауыссыз
-EXTRA={'intro':0,'p01':2.2}   # p01 алдында тақырып кадры ұсталады
+EXTRA={'intro':0,'p01':2.2,'p10':0.3,'p11':0.4}   # p01 алдында тақырып кадры ұсталады
 DEFAULT_GAP=0.06; OUTRO_GAP=1.2; TAIL=2.6
 # жол шекаралары
-spans=[];pos=0
-for l in L:
-    s=l.get('tts',l['text']); i=t.index(s,pos); j=i+len(s); spans.append((i,j)); pos=j
-bounds=[]
-for k,(i,j) in enumerate(spans):
-    st=cs[i]; en=ce[j-1]; bounds.append([st,en])
-cuts=[0]+[(bounds[k][1]+bounds[k+1][0])/2 for k in range(len(L)-1)]+[len(raw)/SR]
+# жеке озвучкаланған жолдар (l['audio']): өз аудиосы мен alignment-і
+def load_line(lid):
+    a=json.load(open(f'assets/audio/line_{lid}.json'))
+    r=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'assets/audio/line_{lid}.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32)
+    return a['text'],a['alignment']['character_start_times_seconds'],a['alignment']['character_end_times_seconds'],r
+SRC=[]   # әр жол үшін (text, cs, ce, raw, i, j, cutA, cutB)
+main=[];pos=0
+for k,l in enumerate(L):
+    if l.get('audio'): continue
+    s=l.get('tts',l['text']); i=t.index(s,pos); j=i+len(s); main.append((k,i,j)); pos=j
+mb=[(cs[i],ce[j-1]) for k,i,j in main]
+mcuts=[0]+[(mb[m][1]+mb[m+1][0])/2 for m in range(len(main)-1)]+[len(raw)/SR]
+# арасында алынып тасталған жол болса (мысалы, ауыстырылған тұлға) — тығыз кесеміз
+CUTL=[mcuts[m] for m in range(len(main))]; CUTR=[mcuts[m+1] for m in range(len(main))]
+for m in range(len(main)-1):
+    if main[m+1][1]-main[m][2]>6:
+        CUTR[m]=mb[m][1]+0.35; CUTL[m+1]=mb[m+1][0]-0.25
+        print('skip removed text between',L[main[m][0]]['id'],'and',L[main[m+1][0]]['id'])
+SRC=[None]*len(L)
+for m,(k,i,j) in enumerate(main): SRC[k]=(t,cs,ce,raw,i,j,CUTL[m],CUTR[m])
+for k,l in enumerate(L):
+    if l.get('audio'):
+        tt,c1,c2,r=load_line(l['audio']); SRC[k]=(tt,c1,c2,r,0,len(tt),max(0,c1[0]-0.05),min(len(r)/SR,c2[-1]+0.15))
 out=[np.zeros(int(PRE*SR),np.float32)]; cur=PRE; lines=[]; words=[]
 for k,l in enumerate(L):
     gap=EXTRA.get(l['id'], OUTRO_GAP if l['id'].startswith('outro') else DEFAULT_GAP)
     if k>0: out.append(np.zeros(int(gap*SR),np.float32)); cur+=gap
-    a,b=cuts[k],cuts[k+1]; seg=raw[int(a*SR):int(b*SR)]
+    t,cs,ce,raw,i,j,a,b=SRC[k]; seg=raw[int(a*SR):int(b*SR)]
     off=cur-a
-    i,j=spans[k]
     disp=l['text']; 
-    lines.append(dict(id=l['id'],text=disp,start=round(bounds[k][0]+off,3),end=round(bounds[k][1]+off,3),segStart=round(cur,3)))
+    lines.append(dict(id=l['id'],text=disp,start=round(cs[i]+off,3),end=round(ce[j-1]+off,3),segStart=round(cur,3)))
     # сөз уақыттары (tts мәтіні бойынша), көрсетілетін мәтін сөздерімен сәйкестендіру
     tw=[(m.start(),m.end()) for m in re.finditer(r'\S+',t[i:j])]
     dw=disp.split()

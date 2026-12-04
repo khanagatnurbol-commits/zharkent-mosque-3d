@@ -22,7 +22,7 @@ geoms=[outline] if outline.geom_type=='Polygon' else list(outline.geoms)
 opath=' '.join(ring(p.exterior) for p in geoms if p.area>3)
 json.dump(dict(regions=regions,outline=opath),open('assets/maps/regions_video.json','w'),ensure_ascii=False)
 T=json.load(open('data/timeline.json')); LN={l['id']:l for l in T['lines']}
-cats=[(1,11,'Мемлекет және рәміздер'),(12,19,'Ғарыш, ғылым, медицина'),(20,28,'Әдебиет, мәдениет, өнер'),(29,35,'Еңбек және спорт')]
+cats=[(1,12,'Мемлекет және рәміздер'),(13,20,'Ғарыш, ғылым, медицина'),(21,29,'Әдебиет, мәдениет, өнер'),(30,35,'Еңбек және спорт')]
 persons=[]; seen={}
 for i,(name,bp,pc,lon,lat,prec,info,ach) in enumerate(P,1):
     if lon is None:

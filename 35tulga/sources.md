@@ -56,119 +56,119 @@
 - Портрет: `photos/c_09_a.jpg` (кадрланған) — дереккөз: [21 жасында әнұран сөзін жазып берген ақын - Жұмекен Нәжімеденов: 29 ноября 2019 13:35 - новости на Tengrinews.kz](https://tengrinews.kz/story/21-zasynda-anuran-sozin-zazyp-bergen-aqyn-zumeken-385320/); сурет: https://tengrinews.kz/userdata/news/2019/news_385320/resize/photo_300890.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w09_c.jpg` — дереккөз: [Как появляются гимны](https://e-history.kz/ru/news/show/5826); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_0809704e225b87d879bd1e9a4e499a7f.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 10. Ғалым Байназаров
+### 10. Қадыр Мырза Әлі
+- Туған жері: Батыс Қазақстан облысы, Сырым ауданы (дәлдік: district; координат: 50.25, 52.58)
+- Портрет: `photos/w10q_c.jpg` — дереккөз: [Қадыр Мырза Әлінің туғанына 90 жыл толды](https://24.kz/kz/zha-aly-tar/m-denie/688621-adyr-myrza-lini-tu-anyna-90-zhyl-toldy); сурет: https://24.kz/media/k2/items/cache/a538948b683caedc2acbfc2b1ab5ecc4_XL.jpg?t=20250105_030337; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
+- Жетістік кадры: `photos/w10q_a.jpg` — дереккөз: [БҚО-да Қадыр Мырза Әлінің 90 жылдығы тойланды](https://24.kz/kz/zha-aly-tar/kogam/731177-bko-da-kadyr-myrza-alinin-90-zyldygy-tojlandy); сурет: https://24.kz/media/k2/items/cache/2c1e4c9d4d1df9ff592df13fd18ab601_XL.jpg?t=20250922_033850; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
+
+### 11. Ғалым Байназаров
 - Туған жері: Қостанай облысы, Жангелдин ауданы (дәлдік: district; координат: 49.63, 63.5)
 - Портрет: `photos/w10_q.jpg` — дереккөз: [Секретный "Проект тенге" — Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/sekretnyi-proekt-tenge-kak-sozdavalas-nacionalnaia-valiuta-357297/); сурет: https://tengrinews.kz/userdata/images/u342/resized/9c2c2f92d418082a715319892b2afa09.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w10_b.jpg` — дереккөз: [КАК ВВОДИЛИ НАЦИОНАЛЬНУЮ ВАЛЮТУ](https://e-history.kz/ru/news/show/3833); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_8e0059ff11d6ae1e06ea897f1a2822ba.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 11. Олжас Сүлейменов
+### 12. Олжас Сүлейменов
 - Туған жері: Алматы қаласы (дәлдік: city; координат: 43.25, 76.92)
 - Портрет: `photos/w11_d.jpg` — дереккөз: [Рожденные взрывом](https://e-history.kz/ru/news/show/4464); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_6725fbc020a52bcabfdbe815387cf606.JPG; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w11_c.jpg` — дереккөз: [Закрытие Семипалатинского полигона 35 лет назад и как об этом писала пресса](https://tengrinews.kz/article/togda-seychas-pressa-pisala-zakryitii-semipalatinskogo-4439/); сурет: https://tengrinews.kz/userdata/article/2026/article_4439/resize/photo_6013.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 12. Тоқтар Әубәкіров
+### 13. Тоқтар Әубәкіров
 - Туған жері: Қарағанды облысы, Қарқаралы ауданы (дәлдік: district; координат: 49.41, 75.47)
 - Портрет: `photos/w12_f.jpg` — дереккөз: [”Космонавт или браконьер”: Тохтар Аубакиров ответил на обвинения: 18 марта 2021 15:02 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/kosmonavt-brakoner-tohtar-aubakirov-otvetil-obvineniya-432067/); сурет: https://tengrinews.kz/userdata/news/2021/news_432067/resize/photo_355500.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w12_b.jpg` — дереккөз: [Токаев напомнил об историческом полете первого казаха-космонавта: 02 октября 2021 12:07 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/tokaev-napomnil-istoricheskom-polete-pervogo-kazaha-450174/); сурет: https://tengrinews.kz/userdata/news/2021/news_450174/resize/photo_375725.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 13. Талғат Мұсабаев
+### 14. Талғат Мұсабаев
 - Туған жері: Алматы облысы, Қарғалы ауылы (дәлдік: settlement; координат: 43.17, 76.37)
 - Портрет: `photos/c_13_b.jpg` (кадрланған) — дереккөз: [Звездный путь](https://e-history.kz/ru/news/show/4932); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_8eb389ea125121130f9fb6eaefb97c4a.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/c_13_c.jpg` (кадрланған) — дереккөз: [Мусабаев снова покорил космос](https://e-history.kz/ru/publications/view/3822); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_1ff62b19c9e90ba447801ba08905546c.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 14. Айдын Айымбетов
+### 15. Айдын Айымбетов
 - Туған жері: Жетісу облысы, Өтенай ауылы (дәлдік: settlement; координат: 45.02, 78.4)
 - Портрет: `photos/w14_d.jpg` — дереккөз: [Аимбетов озвучил первые результаты экспериментов в космосе: 09 октября 2015 18:42 - новости на Tengrinews.kz](https://tengrinews.kz/science/aimbetov-ozvucil-pervye-rezultaty-eksperimentov-v-kosmose-282144/); сурет: https://tengrinews.kz/userdata/news/2015/news_282144/resize/photo_168626.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w14_e.jpg` — дереккөз: [Снимки Астаны и Каспия из космоса опубликовали члены экипажа МКС: 07 сентября 2015 11:58 - новости на Tengrinews.kz](https://tengrinews.kz/story/snimki-astanyi-kaspiya-kosmosa-opublikovali-chlenyi-ekipaja-280409/); сурет: https://tengrinews.kz/userdata/news/2015/news_280409/resize/photo_166352.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 15. Төрегелді Шарманов
+### 16. Төрегелді Шарманов
 - Туған жері: Ұлытау облысы, Ұлытау өңірі (дәлдік: settlement; координат: 48.65, 67.0)
 - Портрет: `photos/w15_b.jpg` — дереккөз: [90 лет исполнилось академику Торегельды Шарманову: 19 октября 2020 18:14 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/90-let-ispolnilos-akademiku-toregeldyi-sharmanovu-417445/); сурет: https://tengrinews.kz/userdata/news/2020/news_417445/resize/photo_339076.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (doc).
 
-### 16. Юрий Пя
+### 17. Юрий Пя
 - Туған жері: Тараз қаласы (дәлдік: city; координат: 42.9, 71.37)
 - Портрет: `photos/c_16_d.jpg` (кадрланған) — дереккөз: [”Каждое утро этот великий человек, Юрий Пя, чистит снег около Кардиохирургического центра”: 09 ноября 2018 13:06 - новости на Tengrinews.kz](https://tengrinews.kz/story/kazdoe-utro-velikii-celovek-iurii-pia-cistit-sneg-okolo-357353/); сурет: https://tengrinews.kz/userdata/news/2018/news_357353/resize/photo_265136.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w16_f.jpg` — дереккөз: [Юрий Пя об операции Назарбаеву: Мне "страшно" перед каждым пациентом ᐈ новость от 15:46, 20 января 2023 на zakon.kz](https://www.zakon.kz/sobytiia/6382097-yuriy-pya-ob-operatsii-nazarbaevu-mne-strashno-pered-kazhdym-patsientom.html); сурет: https://www.zakon.kz/pbi/WEBP/2023-12-25/file-82927741-63a0-4a5b-8723-197eaf3ad819/800x450.webp; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 17. Күнсұлу Закарья
+### 18. Күнсұлу Закарья
 - Туған жері: Ұлытау облысы, Қарсақпай кенті (дәлдік: settlement; координат: 47.84, 66.74)
 - Портрет: `photos/w17_portrait.jpg` — дереккөз: [Разработчик QazVac Кунсулу Закарья стала президентом Национальной академии наук: 12 апреля 2023 12:35 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/razrabotchik-qazvac-kunsulu-zakarya-stala-prezidentom-496219/); сурет: https://tengrinews.kz/userdata/news/2023/news_496219/resize/photo_427386.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w17_c.jpg` — дереккөз: [Где производят казахстанскую вакцину QazVac: 31 марта 2021 19:55 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/gde-proizvodyat-kazahstanskuyu-vaktsinu-qazvac-433214/); сурет: https://tengrinews.kz/userdata/news/2021/news_433214/resize/photo_356746.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 18. Асқар Жұмаділдаев
+### 19. Асқар Жұмаділдаев
 - Туған жері: Қызылорда облысы, Шиелі (дәлдік: settlement; координат: 44.17, 66.75)
 - Портрет: `photos/c_18_a.jpg` (кадрланған) — дереккөз: [Впервые звание "Қазақстанның Еңбек Ері" присвоено ученому-математику ᐈ новость от 09:39, 23 октября 2024 на zakon.kz](https://www.zakon.kz/obshestvo/6453458-vpervye-zvanie-azastanny-ebek-er-prisvoeno-uchenomumatematiku.html); сурет: https://www.zakon.kz/pbi/WEBP/2024-10-23/file-dd3a7a6e-cd21-4903-84db-6c6fa19a5077/800x450.webp; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (math).
 
-### 19. Зейнолла Самашев
+### 20. Зейнолла Самашев
 - Туған жері: Шығыс Қазақстан облысы, Бестерек ауылы (тек облыс деңгейінде көрсетілді; нақты нүкте расталмаған)
 - Портрет: `photos/w19_a.jpg` — дереккөз: [The 70th anniversary of a scientist-archaeologist Zainolla Samashev](https://e-history.kz/en/news/show/7518); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_e3c15edb91a3a57f1140762b65078b6d.JPG; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w19_d.jpg` — дереккөз: [В Берельском кургане захоронена степная амазонка ᐈ новость от 12:46, 10 августа 2017 на zakon.kz](https://www.zakon.kz/redaktsiia-zakonkz/4872350-v-berelskom-kurgane-zahoronena-stepnaya.html); сурет: https://www.zakon.kz/pbi/WEBP/2024-01-30/file-13f8e188-c973-4697-819a-0e29375c5fb3/800x452.webp; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 20. Әбіш Кекілбаев
+### 21. Әбіш Кекілбаев
 - Туған жері: Маңғыстау облысы, Оңды ауылы (дәлдік: district; координат: 44.17, 52.12)
 - Портрет: `photos/w20_b.jpg` — дереккөз: [”Шіркін-ай, осындай қазақ көбірек болса екен”. Әбіш Кекілбаевты жұрты қалай бағалады?: 06 декабря 2019 14:33 - новости на Tengrinews.kz](https://tengrinews.kz/books/sirkin-ai-osyndai-qazaq-kobirek-bolsa-eken-abis-kekilbaevty-385873/); сурет: https://tengrinews.kz/userdata/news/2019/news_385873/resize/photo_301562.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w20_c.jpg` — дереккөз: [Касым-Жомарт Токаев открыл памятник Абишу Кекилбаеву в Актау: 10 октября 2019 19:50 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/kasyim-jomart-tokaev-otkryil-pamyatnik-abishu-kekilbaevu-381288); сурет: https://tengrinews.kz/userdata/news/2019/news_381288/resize/photo_295827.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 21. Шерхан Мұртаза
+### 22. Шерхан Мұртаза
 - Туған жері: Жамбыл облысы, Жуалы ауданы, Талапты ауылы (дәлдік: district; координат: 42.62, 70.76)
 - Портрет: `photos/w21_b.jpg` — дереккөз: [15 фактов о Шерхане Муртаза](https://e-history.kz/ru/news/show/4349); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_e23b791e7f9f0dec1758f1bdf35f5bb7.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w21_c.jpg` — дереккөз: [Прощай, Шер-ага!](https://e-history.kz/ru/news/show/5249); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_350b8057daefad65782faf8dcb4cba56.JPG; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 22. Мұхтар Шаханов
+### 23. Мұхтар Шаханов
 - Туған жері: Түркістан облысы (тек облыс деңгейінде көрсетілді; нақты нүкте расталмаған)
 - Портрет: `photos/w22_a.jpg` — дереккөз: [Ушел из жизни Мухтар Шаханов: 19 апреля 22:50 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/ushel-iz-jizni-muhtar-shahanov-597410/); сурет: https://tengrinews.kz/userdata/news/2026/news_597410/resize/photo_540977.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w22_b.jpg` — дереккөз: [Пять исторических подвигов Мухтара Шаханова](https://e-history.kz/ru/news/show/50001507); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_1ClskjKKWPRRxECiICuxZcaQtoEN8j3HjQfvRM1x.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 23. Ақселеу Сейдімбек
+### 24. Ақселеу Сейдімбек
 - Туған жері: Ұлытау облысы, Жаңаарқа ауданы (дәлдік: district; координат: 48.68, 71.64)
 - Портрет: `photos/w23_a.jpg` — дереккөз: [Ата  салтын жаңғыртушы – Ақселеу](https://e-history.kz/kz/history-of-kazakhstan/show/8873); сурет: https://e-history.kz/storage/tmp/resize/kazakhstan-history/1200_0_8997c0cc5c2dedbda8c58528873f3f97.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (doc).
 
-### 24. Өзбекәлі Жәнібеков
+### 25. Өзбекәлі Жәнібеков
 - Туған жері: Түркістан облысы, Отырар өңірі (дәлдік: district; координат: 42.78, 68.36)
 - Портрет: `photos/w24_c.jpg` — дереккөз: [Өзбекәлі Жәнібековтің туғанына 95 жыл](https://e-history.kz/kz/news/show/50001933); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_wGRfGUA079QhmSeCFPxYuWaSWx7oJMRMe1AZTphJ.png; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w24_d.jpg` — дереккөз: [Тайказан – символ единства тюркского народа](https://e-history.kz/ru/news/show/50001099); сурет: https://e-history.kz/storage/tmp/resize/news/1200_0_9VjZT8GYDarnTq8h0pKOzFy9Nb1lfP3GgTuas2hk.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 25. Бибігүл Төлегенова
+### 26. Бибігүл Төлегенова
 - Туған жері: Абай облысы, Семей қаласы (дәлдік: city; координат: 50.41, 80.23)
 - Портрет: `photos/w25_a.jpg` — дереккөз: [Легендарной Бибигуль Тулегеновой исполнилось 94 года: 16 декабря 2023 10:24 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/legendarnoy-bibigul-tulegenovoy-ispolnilos-94-goda-520446/); сурет: https://tengrinews.kz/userdata/news/2023/news_520446/resize/photo_455434.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (notes).
 
-### 26. Асанәлі Әшімов
+### 27. Асанәлі Әшімов
 - Туған жері: Жамбыл облысы, Сарысу ауданы (дәлдік: district; координат: 43.57, 69.75)
 - Портрет: `photos/w26_a.jpg` — дереккөз: [Умер актер Асанали Ашимов: 21 декабря 2025 13:08 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/umer-akter-asanali-ashimov-588566/); сурет: https://tengrinews.kz/userdata/news/2025/news_588566/resize/photo_531232.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (doc).
 
-### 27. Димаш Құдайберген
+### 28. Димаш Құдайберген
 - Туған жері: Ақтөбе қаласы (дәлдік: city; координат: 50.28, 57.17)
 - Портрет: `photos/w27_a.jpg` — дереккөз: [Димаш Кудайберген выступил перед полным стадионом поклонников в Алматы: 24 сентября 2022 03:25 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/dimash-kudaybergen-vyistupil-polnyim-stadionom-poklonnikov-478633/); сурет: https://tengrinews.kz/userdata/news/2022/news_478633/resize/photo_407778.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w27_b.jpg` — дереккөз: [“Я казах и буду нести культуру“ - Димаш исполнил гимн на легендарной арене в Нью-Йорке: 06 октября 2025 13:26 - новости на Tengri Life](https://tengrinews.kz/curious/ya-kazah-budu-nesti-kulturu-dimash-ispolnil-gimn-legendarnoy-582449/); сурет: https://tengrinews.kz/userdata/news/2025/news_582449/resize/photo_524551.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 28. Самал Еслямова
+### 29. Самал Еслямова
 - Туған жері: Солтүстік Қазақстан облысы (тек облыс деңгейінде көрсетілді; нақты нүкте расталмаған)
 - Портрет: `photos/w28_b.jpg` — дереккөз: [Что известно о Самал Еслямовой: 20 мая 2018 01:28 - новости на Tengrinews.kz](https://tengrinews.kz/cinema/cto-izvestno-o-samal-esliamovoi-344641/); сурет: https://tengrinews.kz/userdata/news/2018/news_344641/resize/photo_249304.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w28_a.jpg` — дереккөз: [Самал Еслямова названа лучшей актрисой в Каннах: 20 мая 2018 00:25 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/samal-eslyamova-nazvana-luchshey-aktrisoy-v-kannah-344640/); сурет: https://tengrinews.kz/userdata/news/2018/news_344640/resize/photo_249303.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 29. Жақсылық Үшкемпіров
+### 30. Жақсылық Үшкемпіров
 - Туған жері: Жамбыл облысы, Байзақ ауданы, Тегістік ауылы (дәлдік: district; координат: 42.99, 71.5)
 - Портрет: `photos/w29_a.jpg` — дереккөз: [Скончался олимпийский чемпион Жаксылык Ушкемпиров: 02 августа 2020 14:52 - новости на Tengrinews.kz](https://tengrinews.kz/allsports/skonchalsya-olimpiyskiy-chempion-jaksyilyik-ushkempirov-410114/); сурет: https://tengrinews.kz/userdata/news/2020/news_410114/resize/photo_329644.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: `photos/w29_c.jpg` — дереккөз: [В Нур-Султане открыли памятник Жаксылыку Ушкемпирову: 08 сентября 2021 12:04 - новости на Tengrinews.kz](https://tengrinews.kz/kazakhstan_news/v-nur-sultane-otkryili-pamyatnik-jaksyilyiku-ushkempirovu-447939/); сурет: https://tengrinews.kz/userdata/news/2021/news_447939/resize/photo_373232.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 
-### 30. Владимир Смирнов
+### 31. Владимир Смирнов
 - Туған жері: Ақмола облысы, Щучинск қаласы (дәлдік: city; координат: 52.94, 70.19)
 - Портрет: `photos/w30_r.jpg` — дереккөз: [Олимпийский чемпион Смирнов приехал в Пхёнчхан поддержать сборную Казахстана](https://rus.baq.kz/olimpiiskii_chempion_smirnov_priehal_v_phenchhan_podderzhat_sbornuu_kazahstana_31688/); сурет: https://rus.baq.kz/storage/cache_resize/news/2019/05/16/15ZMobl0Ol5RCInUSXRUqxXMsYt3CIDxUPRc1F1d.jpg_width=1200Xheight=700Xtype=1.jpg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (medal).
 
-### 31. Бекзат Саттарханов
+### 32. Бекзат Саттарханов
 - Туған жері: Түркістан қаласы (дәлдік: city; координат: 43.3, 68.25)
 - Портрет: `photos/w31_a.jpg` — дереккөз: [”Погиб за 15 минут до Нового года”. Российский портал посвятил статью Бекзату Саттарханову: 02 января 2019 04:16 - новости на Tengrinews.kz](https://tengrinews.kz/boxing/pogib-15-minut-novogo-goda-rossiiskii-portal-posviatil-360704/); сурет: https://tengrinews.kz/userdata/news/2019/news_360704/resize/photo_269401.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
-- Жетістік кадры: кодпен салынған ақпараттық графика (medal).
-
-### 32. Бақтияр Артаев
-- Туған жері: Жамбыл облысы, Тараз қаласы (дәлдік: city; координат: 42.9, 71.37)
-- Портрет: `photos/c_32_b.jpg` (кадрланған) — дереккөз: [Бахтияр Артаев о скандале с избиением и работе акимом. ”The Эфир” с Ляйлой Султанкызы: 08 февраля 2019 19:55 - новости на Tengrinews.kz](https://tengrinews.kz/show/bahtiyar-artaev-skandale-izbieniem-rabote-akimom-the-efir-362895/); сурет: https://tengrinews.kz/userdata/news/2019/news_362895/resize/photo_272173.jpeg; құқық: Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі
 - Жетістік кадры: кодпен салынған ақпараттық графика (medal).
 
 ### 33. Ольга Рыпакова

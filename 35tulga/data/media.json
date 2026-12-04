@@ -90,7 +90,7 @@
     "fit": "cover"
    }
   },
-  "10": {
+  "11": {
    "extra": {
     "src": "photos/w10_b.jpg",
     "caption": "15.11.1993 · Ұлттық теңге айналымға енді",
@@ -100,7 +100,7 @@
    "photo": "photos/w10_q.jpg",
    "pos": "46% 20%"
   },
-  "11": {
+  "12": {
    "photo": "photos/w11_d.jpg",
    "pos": "59% 25%",
    "extra": {
@@ -110,7 +110,7 @@
     "fit": "cover"
    }
   },
-  "12": {
+  "13": {
    "photo": "photos/w12_f.jpg",
    "pos": "45% 25%",
    "extra": {
@@ -120,7 +120,7 @@
     "fit": "cover"
    }
   },
-  "13": {
+  "14": {
    "photo": "photos/c_13_b.jpg",
    "pos": "50% 25%",
    "extra": {
@@ -130,7 +130,7 @@
     "fit": "cover"
    }
   },
-  "14": {
+  "15": {
    "photo": "photos/w14_d.jpg",
    "pos": "59% 25%",
    "extra": {
@@ -140,7 +140,7 @@
     "fit": "cover"
    }
   },
-  "15": {
+  "16": {
    "photo": "photos/w15_b.jpg",
    "pos": "55% 15%",
    "extra": {
@@ -150,7 +150,7 @@
     "big": null
    }
   },
-  "16": {
+  "17": {
    "photo": "photos/c_16_d.jpg",
    "pos": "50% 20%",
    "extra": {
@@ -160,7 +160,7 @@
     "fit": "cover"
    }
   },
-  "17": {
+  "18": {
    "photo": "photos/w17_portrait.jpg",
    "pos": "50% 22%",
    "extra": {
@@ -170,14 +170,14 @@
     "fit": "cover"
    }
   },
-  "18": {
+  "19": {
    "photo": "photos/c_18_a.jpg",
    "pos": "55% 22%",
    "extra": {
     "kind": "math"
    }
   },
-  "19": {
+  "20": {
    "photo": "photos/w19_a.jpg",
    "pos": "86% 25%",
    "extra": {
@@ -187,7 +187,7 @@
     "fit": "cover"
    }
   },
-  "20": {
+  "21": {
    "photo": "photos/w20_b.jpg",
    "pos": "47% 25%",
    "extra": {
@@ -197,7 +197,7 @@
     "fit": "cover"
    }
   },
-  "21": {
+  "22": {
    "photo": "photos/w21_b.jpg",
    "pos": "52% 22%",
    "extra": {
@@ -207,7 +207,7 @@
     "fit": "cover"
    }
   },
-  "22": {
+  "23": {
    "photo": "photos/w22_a.jpg",
    "pos": "58% 25%",
    "extra": {
@@ -217,7 +217,7 @@
     "fit": "cover"
    }
   },
-  "23": {
+  "24": {
    "photo": "photos/w23_a.jpg",
    "pos": "44% 22%",
    "extra": {
@@ -227,7 +227,7 @@
     "big": null
    }
   },
-  "24": {
+  "25": {
    "photo": "photos/w24_c.jpg",
    "pos": "58% 22%",
    "extra": {
@@ -237,7 +237,7 @@
     "fit": "cover"
    }
   },
-  "25": {
+  "26": {
    "photo": "photos/w25_a.jpg",
    "pos": "46% 22%",
    "extra": {
@@ -245,7 +245,7 @@
     "caption": "Опера өнері"
    }
   },
-  "26": {
+  "27": {
    "photo": "photos/w26_a.jpg",
    "pos": "62% 20%",
    "extra": {
@@ -255,7 +255,7 @@
     "big": null
    }
   },
-  "27": {
+  "28": {
    "photo": "photos/w27_a.jpg",
    "pos": "62% 30%",
    "extra": {
@@ -265,7 +265,7 @@
     "fit": "cover"
    }
   },
-  "28": {
+  "29": {
    "photo": "photos/w28_b.jpg",
    "pos": "53% 20%",
    "extra": {
@@ -275,7 +275,7 @@
     "fit": "cover"
    }
   },
-  "29": {
+  "30": {
    "photo": "photos/w29_a.jpg",
    "pos": "48% 22%",
    "extra": {
@@ -285,7 +285,7 @@
     "fit": "cover"
    }
   },
-  "30": {
+  "31": {
    "extra": {
     "kind": "medal",
     "label": "50 км · 1994",
@@ -294,22 +294,13 @@
    "photo": "photos/w30_r.jpg",
    "pos": "49% 22%"
   },
-  "31": {
+  "32": {
    "photo": "photos/w31_a.jpg",
    "pos": "45% 20%",
    "extra": {
     "kind": "medal",
     "label": "57 кг · 2000",
     "caption": "Сидней · Олимпиада алтыны"
-   }
-  },
-  "32": {
-   "photo": "photos/c_32_b.jpg",
-   "pos": "50% 22%",
-   "extra": {
-    "kind": "medal",
-    "label": "69 кг · 2004",
-    "caption": "Афины · Олимпиада алтыны"
    }
   },
   "33": {
@@ -338,6 +329,16 @@
     "kind": "medal",
     "label": "60 кг · 2024",
     "caption": "Париж · Олимпиада алтыны"
+   }
+  },
+  "10": {
+   "photo": "photos/w10q_c.jpg",
+   "pos": "44% 30%",
+   "extra": {
+    "src": "photos/w10q_a.jpg",
+    "caption": "Ескерткіш · Батыс Қазақстан облысы",
+    "pos": "50% 40%",
+    "fit": "cover"
    }
   }
  },
