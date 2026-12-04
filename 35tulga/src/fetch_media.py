@@ -2,12 +2,12 @@
 # python3 src/fetch_media.py plan.json  -> assets/photos/<key>.jpg + data/media_meta.json
 import json,sys,time,re,urllib.request,urllib.parse,urllib.error,os,html
 UA={'User-Agent':'doc-video-research/1.0 (educational documentary)'}
-def get(url,data=None,tries=8):
+def get(url,data=None,tries=60):
     for i in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url,data=data,headers=UA),timeout=90).read()
         except urllib.error.HTTPError as e:
-            print('  http',e.code,'retry',file=sys.stderr); time.sleep(20*(i+1))
+            print('  http',e.code,'retry',file=sys.stderr); time.sleep(min(120,20*(i+1)))
     raise SystemExit('failed '+url)
 plan=json.load(open(sys.argv[1]))      # [{key, file, wiki}]
 meta=json.load(open('data/media_meta.json')) if os.path.exists('data/media_meta.json') else {}
@@ -30,6 +30,7 @@ for wiki in sorted(set(p.get('wiki','commons') for p in todo)):
                 author=clean('Artist'),license=clean('LicenseShortName'),licenseUrl=clean('LicenseUrl'),credit=clean('Credit'),
                 usage=clean('UsageTerms'),size=[ii.get('width'),ii.get('height')])
         time.sleep(4)
+        json.dump(meta,open('data/media_meta.json','w'),ensure_ascii=False,indent=1)
 json.dump(meta,open('data/media_meta.json','w'),ensure_ascii=False,indent=1)
 os.makedirs('assets/photos',exist_ok=True)
 for k,m in meta.items():
