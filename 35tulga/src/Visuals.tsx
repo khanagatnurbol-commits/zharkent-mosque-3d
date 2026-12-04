@@ -3,20 +3,12 @@ import {Img, staticFile} from 'remotion';
 import {C, FONT, clamp} from './theme';
 
 // Желбіреген ту: суретті тік жолақтарға бөліп, синуспен толқыту
-export const WavingFlag: React.FC<{src: string; w: number; h: number; t: number; strips?: number}> = ({src, w, h, t, strips = 36}) => {
-  const sw = w / strips;
+export const WavingFlag: React.FC<{src: string; w: number; h: number; t: number; strips?: number}> = ({w, h, t}) => {
+  // src/flagwave.py дайындаған тегіс толқын кадрлары (45 кадр = 1.5 с цикл)
+  const n = ((Math.floor(t * 30) % 45) + 45) % 45;
   return (
-    <div style={{position: 'relative', width: w, height: h * 1.15}}>
-      {Array.from({length: strips}).map((_, i) => {
-        const ph = i / strips;
-        const dy = Math.sin(t * 4.2 - ph * 7) * 10 * ph;
-        const shade = 0.82 + 0.18 * Math.cos(t * 4.2 - ph * 7);
-        return (
-          <div key={i} style={{position: 'absolute', left: i * sw, top: h * 0.07 + dy, width: sw + 1, height: h, overflow: 'hidden', filter: `brightness(${shade})`}}>
-            <Img src={staticFile(src)} style={{position: 'absolute', left: -i * sw, top: 0, width: w, height: h}} />
-          </div>
-        );
-      })}
+    <div style={{position: 'relative', width: w, height: h * (362 / 310)}}>
+      <Img src={staticFile(`flagwave/f${String(n).padStart(2, '0')}.png`)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h * (362 / 310)}} />
     </div>
   );
 };

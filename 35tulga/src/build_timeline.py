@@ -21,11 +21,24 @@ for k,l in enumerate(L):
     s=l.get('tts',l['text']); i=t.index(s,pos); j=i+len(s); main.append((k,i,j)); pos=j
 mb=[(cs[i],ce[j-1]) for k,i,j in main]
 mcuts=[0]+[(mb[m][1]+mb[m+1][0])/2 for m in range(len(main)-1)]+[len(raw)/SR]
+def quiet(a,b):
+    # [a,b] ішіндегі ең ұзын тыныштықтың ортасы (alignment шекаралары дәл емес)
+    w=int(0.02*SR); xs=np.arange(a,b,0.02)
+    q=[np.sqrt((raw[int(x*SR):int(x*SR)+w]**2).mean())<0.008 for x in xs]
+    best=(0,0);k=0
+    while k<len(q):
+        if q[k]:
+            e=k
+            while e<len(q) and q[e]: e+=1
+            if e-k>best[1]-best[0]: best=(k,e)
+            k=e
+        else: k+=1
+    return float(xs[(best[0]+best[1])//2]) if best[1]>best[0] else (a+b)/2
 # арасында алынып тасталған жол болса (мысалы, ауыстырылған тұлға) — тығыз кесеміз
 CUTL=[mcuts[m] for m in range(len(main))]; CUTR=[mcuts[m+1] for m in range(len(main))]
 for m in range(len(main)-1):
     if main[m+1][1]-main[m][2]>6:
-        CUTR[m]=mb[m][1]+0.35; CUTL[m+1]=mb[m+1][0]-0.25
+        CUTR[m]=quiet(mb[m][1]-1.0,mb[m][1]+0.3); CUTL[m+1]=quiet(mb[m+1][0]-1.0,mb[m+1][0]+0.2)
         print('skip removed text between',L[main[m][0]]['id'],'and',L[main[m+1][0]]['id'])
 SRC=[None]*len(L)
 for m,(k,i,j) in enumerate(main): SRC[k]=(t,cs,ce,raw,i,j,CUTL[m],CUTR[m])
@@ -52,6 +65,8 @@ for k,l in enumerate(L):
     if len(tw)!=len(dw): print('WARN word mismatch',l['id'])
     for n,(p,q) in enumerate(tw):
         words.append(dict(line=l['id'],text=dw[n] if n<len(dw) else t[i+p:i+q],start=round(cs[i+p]+off,3),end=round(ce[i+q-1]+off,3)))
+    seg=seg.copy(); f=min(len(seg)//4,int(0.012*SR))
+    if f>0: seg[:f]*=np.linspace(0,1,f); seg[-f:]*=np.linspace(1,0,f)
     out.append(seg); cur+=len(seg)/SR
 out.append(np.zeros(int(TAIL*SR),np.float32)); cur+=TAIL
 audio=np.concatenate(out)
