@@ -1,1 +1,373 @@
-{"persons":{},"intro":[],"flag":"photos/flag.png"}
+{
+ "persons": {
+  "1": {
+   "photo": "photos/w01_a.jpg",
+   "pos": "50% 20%",
+   "extra": {
+    "src": "photos/w01_e.jpg",
+    "caption": "16.12.1991 · Тәуелсіздік жарияланды",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "2": {
+   "photo": "photos/w02_a.jpg",
+   "pos": "50% 18%",
+   "extra": {
+    "src": "photos/w02_b.jpg",
+    "caption": "12.06.2019 · Ұлықтау рәсімі",
+    "pos": "50% 25%",
+    "fit": "cover"
+   }
+  },
+  "3": {
+   "photo": "photos/w03_b.jpg",
+   "pos": "61% 25%",
+   "extra": {
+    "kind": "doc",
+    "title": "Конституциялық заң",
+    "sub": "«Қазақстан Республикасының мемлекеттік тәуелсіздігі туралы»",
+    "big": "16.12.1991"
+   }
+  },
+  "4": {
+   "photo": "photos/w04_a.jpg",
+   "pos": "51% 20%",
+   "extra": {
+    "kind": "doc",
+    "title": "Қарулы Күштер",
+    "sub": "Қазақстан Республикасының Қарулы Күштері құрылды",
+    "big": "07.05.1992"
+   }
+  },
+  "5": {
+   "photo": "photos/w05_a.jpg",
+   "pos": "45% 25%",
+   "extra": {
+    "src": "photos/w05_b.jpg",
+    "caption": "Мемлекеттік Ту · 1992",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "6": {
+   "photo": "photos/w06_b.jpg",
+   "pos": "47% 25%",
+   "extra": {
+    "src": "photos/w06_a.jpg",
+    "caption": "Мемлекеттік Ту · 1992",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "7": {
+   "photo": "photos/w07_b.jpg",
+   "pos": "50% 25%",
+   "extra": {
+    "src": "photos/w06_emblem.jpg",
+    "caption": "Мемлекеттік Елтаңба · 1992",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "8": {
+   "photo": "photos/w08_a.jpg",
+   "pos": "66% 30%",
+   "extra": {
+    "src": "photos/w08_b.jpg",
+    "caption": "Алматыдағы ескерткіш",
+    "pos": "50% 30%",
+    "fit": "cover"
+   }
+  },
+  "9": {
+   "photo": "photos/c_09_a.jpg",
+   "pos": "50% 22%",
+   "extra": {
+    "src": "photos/w09_c.jpg",
+    "caption": "«Менің Қазақстаным» · Әнұран",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "10": {
+   "extra": {
+    "src": "photos/w10_b.jpg",
+    "caption": "15.11.1993 · Ұлттық теңге айналымға енді",
+    "pos": "50% 30%",
+    "fit": "cover"
+   }
+  },
+  "11": {
+   "photo": "photos/w11_d.jpg",
+   "pos": "59% 25%",
+   "extra": {
+    "src": "photos/w11_c.jpg",
+    "caption": "«Невада – Семей» қозғалысы",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "12": {
+   "photo": "photos/w12_f.jpg",
+   "pos": "45% 25%",
+   "extra": {
+    "src": "photos/w12_b.jpg",
+    "caption": "1991 · Байқоңыр, ғарышқа ұшу",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "13": {
+   "photo": "photos/c_13_b.jpg",
+   "pos": "50% 25%",
+   "extra": {
+    "src": "photos/c_13_c.jpg",
+    "caption": "Байқоңыр ғарыш айлағы",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "14": {
+   "photo": "photos/w14_d.jpg",
+   "pos": "59% 25%",
+   "extra": {
+    "src": "photos/w14_e.jpg",
+    "caption": "2015 · Халықаралық ғарыш станциясы",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "15": {
+   "photo": "photos/w15_b.jpg",
+   "pos": "55% 15%",
+   "extra": {
+    "kind": "doc",
+    "title": "Тамақтану ғылымы",
+    "sub": "Қазақ тағамтану академиясының негізін қалаушы",
+    "big": null
+   }
+  },
+  "16": {
+   "photo": "photos/c_16_d.jpg",
+   "pos": "50% 20%",
+   "extra": {
+    "src": "photos/w16_f.jpg",
+    "caption": "Жүрек трансплантациясы",
+    "pos": "78% 40%",
+    "fit": "cover"
+   }
+  },
+  "17": {
+   "photo": "photos/w17_portrait.jpg",
+   "pos": "50% 22%",
+   "extra": {
+    "src": "photos/w17_c.jpg",
+    "caption": "2021 · QazVac вакцинасы",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "18": {
+   "photo": "photos/c_18_a.jpg",
+   "pos": "55% 22%",
+   "extra": {
+    "kind": "math"
+   }
+  },
+  "19": {
+   "photo": "photos/w19_a.jpg",
+   "pos": "86% 25%",
+   "extra": {
+    "src": "photos/w19_d.jpg",
+    "caption": "Берел қорғандарының алтыны",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "20": {
+   "photo": "photos/w20_b.jpg",
+   "pos": "47% 25%",
+   "extra": {
+    "src": "photos/w20_c.jpg",
+    "caption": "Ақтаудағы ескерткіш",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "21": {
+   "photo": "photos/w21_b.jpg",
+   "pos": "52% 22%",
+   "extra": {
+    "src": "photos/w21_c.jpg",
+    "caption": "Парламент мінберінде",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "22": {
+   "photo": "photos/w22_a.jpg",
+   "pos": "58% 25%",
+   "extra": {
+    "src": "photos/w22_b.jpg",
+    "caption": "Қоғамдық қозғалыс, архив",
+    "pos": "30% 30%",
+    "fit": "cover"
+   }
+  },
+  "23": {
+   "photo": "photos/w23_a.jpg",
+   "pos": "44% 22%",
+   "extra": {
+    "kind": "doc",
+    "title": "Рухани мұра",
+    "sub": "Қазақ этнографиясы мен фольклорын зерттеу",
+    "big": null
+   }
+  },
+  "24": {
+   "photo": "photos/w24_c.jpg",
+   "pos": "58% 22%",
+   "extra": {
+    "src": "photos/w24_d.jpg",
+    "caption": "Әзірет Сұлтан кесенесі · Тайқазан",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "25": {
+   "photo": "photos/w25_a.jpg",
+   "pos": "46% 22%",
+   "extra": {
+    "kind": "notes",
+    "caption": "Опера өнері"
+   }
+  },
+  "26": {
+   "photo": "photos/w26_a.jpg",
+   "pos": "62% 20%",
+   "extra": {
+    "kind": "doc",
+    "title": "Кино және театр",
+    "sub": "«Қыз Жібек» · «Атаманның ақыры»",
+    "big": null
+   }
+  },
+  "27": {
+   "photo": "photos/w27_a.jpg",
+   "pos": "62% 30%",
+   "extra": {
+    "src": "photos/w27_b.jpg",
+    "caption": "2025 · Madison Square Garden, Нью-Йорк",
+    "pos": "50% 30%",
+    "fit": "cover"
+   }
+  },
+  "28": {
+   "photo": "photos/w28_b.jpg",
+   "pos": "53% 20%",
+   "extra": {
+    "src": "photos/w28_a.jpg",
+    "caption": "2018 · Канн кинофестивалі",
+    "pos": "50% 40%",
+    "fit": "cover"
+   }
+  },
+  "29": {
+   "photo": "photos/w29_a.jpg",
+   "pos": "48% 22%",
+   "extra": {
+    "src": "photos/w29_c.jpg",
+    "caption": "Ескерткіш",
+    "pos": "50% 30%",
+    "fit": "cover"
+   }
+  },
+  "30": {
+   "extra": {
+    "kind": "medal",
+    "label": "50 км · 1994",
+    "caption": "Лиллехаммер · Олимпиада алтыны"
+   }
+  },
+  "31": {
+   "photo": "photos/w31_a.jpg",
+   "pos": "45% 20%",
+   "extra": {
+    "kind": "medal",
+    "label": "57 кг · 2000",
+    "caption": "Сидней · Олимпиада алтыны"
+   }
+  },
+  "32": {
+   "photo": "photos/c_32_b.jpg",
+   "pos": "50% 22%",
+   "extra": {
+    "kind": "medal",
+    "label": "69 кг · 2004",
+    "caption": "Афины · Олимпиада алтыны"
+   }
+  },
+  "33": {
+   "photo": "photos/w33_d.jpg",
+   "pos": "61% 25%",
+   "extra": {
+    "kind": "medal",
+    "label": "14,98 м · 2012",
+    "caption": "Лондон · Олимпиада алтыны"
+   }
+  },
+  "34": {
+   "photo": "photos/w34_b.jpg",
+   "pos": "63% 25%",
+   "extra": {
+    "src": "photos/w34_a.jpg",
+    "caption": "Чемпиондық белбеулер",
+    "pos": "55% 40%",
+    "fit": "cover"
+   }
+  },
+  "35": {
+   "photo": "photos/w35_b.jpg",
+   "pos": "44% 25%",
+   "extra": {
+    "kind": "medal",
+    "label": "60 кг · 2024",
+    "caption": "Париж · Олимпиада алтыны"
+   }
+  }
+ },
+ "intro": [
+  {
+   "src": "photos/w01_d.jpg",
+   "caption": "Тәуелсіздік жарияланған ғимарат, Алматы",
+   "pos": "50% 40%",
+   "fit": "cover"
+  },
+  {
+   "src": "photos/w10_d.jpg",
+   "caption": "Ұлттық валюта – теңге",
+   "pos": "50% 40%",
+   "fit": "cover"
+  },
+  {
+   "src": "photos/w30_l.jpg",
+   "caption": "Олимпиадада – Қазақстан туы",
+   "pos": "50% 40%",
+   "fit": "cover"
+  },
+  {
+   "src": "photos/c_13_c.jpg",
+   "caption": "Байқоңыр",
+   "pos": "50% 45%",
+   "fit": "cover"
+  },
+  {
+   "src": "photos/w19_d.jpg",
+   "caption": "Берел · Ұлы дала мұрасы",
+   "pos": "50% 40%",
+   "fit": "cover"
+  }
+ ],
+ "flag": "photos/flag.png"
+}

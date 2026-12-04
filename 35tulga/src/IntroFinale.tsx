@@ -5,6 +5,7 @@ import {Cam, P, project, LINES, FIN0, P1} from './camera';
 import {Gold3D} from './ui';
 import {WavingFlag} from './Visuals';
 import media from '../data/media.json';
+import {Monogram} from './Person';
 
 const MD: any = media;
 export const TITLE0 = LINES.intro.end - 2.6;
@@ -87,7 +88,8 @@ export const FinaleOverlay: React.FC<{t: number; cam: Cam; dur: number}> = ({t, 
             {land > 0 && <Dot x={q.x} y={q.y} r={8 + Math.sin(t * 3 + j) * 1} o={land} glow={1.6} />}
             {land < 1 && size > 1 && <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: '50%', overflow: 'hidden',
               border: `${Math.max(1, 3 * (1 - fly))}px solid ${C.gold2}`, boxShadow: '0 6px 16px rgba(0,0,0,0.6)', opacity: 1 - land, background: '#0a2452'}}>
-              {m.photo && <Img src={staticFile(m.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.pos || '50% 25%'}} />}
+              {m.photo ? <Img src={staticFile(m.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.pos || '50% 25%'}} />
+                : <div style={{position: 'relative', width: '100%', height: '100%'}}><Monogram name={p.name} size={size} /></div>}
             </div>}
           </React.Fragment>
         );

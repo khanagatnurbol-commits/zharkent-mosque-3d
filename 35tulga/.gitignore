@@ -4,3 +4,4 @@ output/*.mp4
 public/
 *.wav
 __pycache__
+assets/photos/_candidates/

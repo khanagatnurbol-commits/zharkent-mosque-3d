@@ -1,0 +1,782 @@
+{
+ "w03_portrait": {
+  "source": "https://e-history.kz/kz/news/show/50000076",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_AioX9gDGs37pWfyR8ICHQUv4JV8FsXFXueCZQCeB.jpg",
+  "title": "Заңғар заңгер – Салық Зиманов",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w17_portrait": {
+  "source": "https://tengrinews.kz/kazakhstan_news/razrabotchik-qazvac-kunsulu-zakarya-stala-prezidentom-496219/",
+  "image": "https://tengrinews.kz/userdata/news/2023/news_496219/resize/photo_427386.jpeg",
+  "title": "Разработчик QazVac Кунсулу Закарья стала президентом Национальной академии наук: 12 апреля 2023 12:35 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w06_emblem": {
+  "source": "https://e-history.kz/ru/publications/view/1189",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_502b3b99b092310c5dd3868f34f6fcf3.jpg",
+  "title": "История Герба Казахстана",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w05_a": {
+  "source": "https://e-history.kz/kz/news/show/213",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_88a37a6a41e162609a217941d080b318.jpg",
+  "title": "ШЕБЕРЛІК ШЫҢЫНА ШЫҚҚАН",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w06_a": {
+  "source": "https://e-history.kz/ru/news/show/6669",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_65464ca17bae68cfd54a2d3fa1334a34.JPG",
+  "title": "Жизненный путь автора Герба Республики Казахстан",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w06_b": {
+  "source": "https://e-history.kz/ru/news/show/5391",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_117f2835fa908dbf87767ff44a727efc.jpg",
+  "title": "Ж. Малибеков: Надо развивать национальную культуру",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w06_c": {
+  "source": "https://e-history.kz/ru/news/show/6217",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_90cc00de7947a74a9f27bd109ec75b94.jpg",
+  "title": "Ж.М. Малибеков: «Пятиконечную звезду добавил на герб сам Президент»",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w06_d": {
+  "source": "https://e-history.kz/ru/publications/view/3246",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_a0c569e391956588f4269d84da644914.jpg",
+  "title": "ЖАНДАРБЕК МАЛИБЕКОВ: ОБНОВЛЕННЫЙ ГЕРБ ПЕРЕШЕЛ НА НОВЫЕ СТАНДАРТЫ",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w07_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/umer-avtor-gerba-kazahstana-shot-aman-valihanov-433174/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_433174/resize/photo_356707.jpeg",
+  "title": "Умер автор герба Казахстана Шот-Аман Валиханов: 31 марта 2021 16:05 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w07_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/nazarbaev-napravil-soboleznovanie-rodnyim-shot-amana-433213/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_433213/resize/photo_356744.jpeg",
+  "title": "Назарбаев направил соболезнование родным Шот-Амана Валиханова: 31 марта 2021 19:29 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w07_c": {
+  "source": "https://e-history.kz/ru/news/show/3690",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_502b3b99b092310c5dd3868f34f6fcf3.jpg",
+  "title": "История Герба Казахстана",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/sekretnyi-proekt-tenge-kak-sozdavalas-nacionalnaia-valiuta-357297/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_357297/resize/photo_265063.jpg",
+  "title": "Секретный ”Проект тенге” - как создавалась национальная валюта: 08 ноября 2018 17:49 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_b": {
+  "source": "https://e-history.kz/ru/news/show/3833",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_8e0059ff11d6ae1e06ea897f1a2822ba.jpg",
+  "title": "КАК ВВОДИЛИ НАЦИОНАЛЬНУЮ ВАЛЮТУ",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/kto-vozglavlial-nacbank-kazaxstana-283469/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_283469/resize/photo_170372.jpg",
+  "title": "Кто возглавлял Нацбанк Казахстана: 03 ноября 2015 13:10 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w16_c": {
+  "source": "https://tengrinews.kz/medicine/pervyiy-besprovodnoy-serdechnyiy-implant-vjivili-patsientu-362713/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_362713/resize/photo_271927.png",
+  "title": "Первый беспроводной сердечный имплант вживили пациенту в Астане: 06 февраля 2019 11:13 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w17_b": {
+  "source": "https://www.zakon.kz/nauka/6423374-kunsulu-zakarya-voshla-v-mirovoy-top-vydayushchikhsyazhenshchinuchenykh.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2024-02-06/file-0b80002c-0d2e-478b-a2b1-53595cfe1c5a/800x450.webp",
+  "title": "Кунсулу Закарья вошла в мировой топ выдающихся женщин-ученых ᐈ новость от 12:50, 06 февраля 2024 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w17_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/gde-proizvodyat-kazahstanskuyu-vaktsinu-qazvac-433214/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_433214/resize/photo_356746.jpeg",
+  "title": "Где производят казахстанскую вакцину QazVac: 31 марта 2021 19:55 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w18_a": {
+  "source": "https://www.zakon.kz/obshestvo/6453458-vpervye-zvanie-azastanny-ebek-er-prisvoeno-uchenomumatematiku.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2024-10-23/file-dd3a7a6e-cd21-4903-84db-6c6fa19a5077/800x450.webp",
+  "title": "Впервые звание \"Қазақстанның Еңбек Ері\" присвоено ученому-математику ᐈ новость от 09:39, 23 октября 2024 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w19_a": {
+  "source": "https://e-history.kz/en/news/show/7518",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_e3c15edb91a3a57f1140762b65078b6d.JPG",
+  "title": "The 70th anniversary of a scientist-archaeologist Zainolla Samashev",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w19_c": {
+  "source": "https://e-history.kz/ru/publications/view/768",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_9cd5de72286c153720104d60b34bae59.jpg",
+  "title": "Берельские курганы превратятся в музей",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w19_d": {
+  "source": "https://www.zakon.kz/redaktsiia-zakonkz/4872350-v-berelskom-kurgane-zahoronena-stepnaya.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2024-01-30/file-13f8e188-c973-4697-819a-0e29375c5fb3/800x452.webp",
+  "title": "В Берельском кургане захоронена степная амазонка ᐈ новость от 12:46, 10 августа 2017 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w28_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/samal-eslyamova-nazvana-luchshey-aktrisoy-v-kannah-344640/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_344640/resize/photo_249303.jpeg",
+  "title": "Самал Еслямова названа лучшей актрисой в Каннах: 20 мая 2018 00:25 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w28_b": {
+  "source": "https://tengrinews.kz/cinema/cto-izvestno-o-samal-esliamovoi-344641/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_344641/resize/photo_249304.jpg",
+  "title": "Что известно о Самал Еслямовой: 20 мая 2018 01:28 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w28_c": {
+  "source": "https://tengrinews.kz/cinema/aike-aplodirovali-stoia-tronul-film-samal-esliamovoi-kanny-344642/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_344642/resize/photo_249308.jpg",
+  "title": "”Айке” аплодировали стоя: чем тронул фильм с Самал Еслямовой Канны: 20 мая 2018 08:13 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w29_a": {
+  "source": "https://tengrinews.kz/allsports/skonchalsya-olimpiyskiy-chempion-jaksyilyik-ushkempirov-410114/",
+  "image": "https://tengrinews.kz/userdata/news/2020/news_410114/resize/photo_329644.jpeg",
+  "title": "Скончался олимпийский чемпион Жаксылык Ушкемпиров: 02 августа 2020 14:52 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w29_b": {
+  "source": "https://www.zakon.kz/redaktsiia-zakonkz/5034441-skonchalsya-kazahstanskiy-olimpiyskiy.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2023-12-25/file-eb942bdf-5176-49b5-8596-e1702d492653/800x452.webp",
+  "title": "Скончался казахстанский олимпийский чемпион Жаксылык Ушкемпиров ᐈ новость от 15:23, 02 августа 2020 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w29_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/v-nur-sultane-otkryili-pamyatnik-jaksyilyiku-ushkempirovu-447939/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_447939/resize/photo_373232.jpeg",
+  "title": "В Нур-Султане открыли памятник Жаксылыку Ушкемпирову: 08 сентября 2021 12:04 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w03_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/tokaev-opublikoval-post-o-100-letii-akademika-zimanova-429506/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_429506/resize/photo_352555.jpeg",
+  "title": "Токаев опубликовал пост о 100-летии академика Зиманова: 19 февраля 2021 13:20 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w05_b": {
+  "source": "https://e-history.kz/kz/news/show/729",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_5c2c05a7309cceb95384b5255f80a332.jpeg",
+  "title": "Мемлекеттік ту туралы 12 дерек",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w16_d": {
+  "source": "https://tengrinews.kz/story/kazdoe-utro-velikii-celovek-iurii-pia-cistit-sneg-okolo-357353/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_357353/resize/photo_265136.png",
+  "title": "”Каждое утро этот великий человек, Юрий Пя, чистит снег около Кардиохирургического центра”: 09 ноября 2018 13:06 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w16_e": {
+  "source": "https://tengrinews.kz/kazakhstan_news/mejdunarodnyiy-kongress-kardiohirurgov-proshel-v-shyimkente-580597/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_580597/resize/photo_522516.jpg",
+  "title": "Международный конгресс кардиохирургов в Шымкенте",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w16_f": {
+  "source": "https://www.zakon.kz/sobytiia/6382097-yuriy-pya-ob-operatsii-nazarbaevu-mne-strashno-pered-kazhdym-patsientom.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2023-12-25/file-82927741-63a0-4a5b-8723-197eaf3ad819/800x450.webp",
+  "title": "Юрий Пя об операции Назарбаеву: Мне \"страшно\" перед каждым пациентом ᐈ новость от 15:46, 20 января 2023 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w16_h": {
+  "source": "https://tengrinews.kz/medicine/slysite-zvuk-tak-rabotaet-iskusstvennoe-serdce-351056/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_351056/resize/photo_257347.jpg",
+  "title": "Слышите звук? Так работает искусственное сердце: 08 августа 2018 11:51 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_d": {
+  "source": "https://e-history.kz/ru/news/show/5356",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_feccf568120ee172c7cfa1513c50761c.jpg",
+  "title": "В Казахстане отмечают День финансиста",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w04_a": {
+  "source": "https://tengrinews.kz/curious/sagadat-nurmagambetov-100-letie-legendyi-534315/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_534315/resize/photo_471140.jpeg",
+  "title": "Сагадат Нурмагамбетов: 100-летие легенды: 09 мая 2024 09:00 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w04_b": {
+  "source": "https://e-history.kz/ru/calendar/show/26575",
+  "image": "https://e-history.kz/media/images/history_default.png",
+  "title": "В 1992 г. подписан Указ «О создании Вооруженных Сил Республики Казахстан»",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w08_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/prezident-tokaev-prisvoil-shamshi-kaldayakovu-vyisshuyu-471018/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_471018/resize/photo_399037.jpeg",
+  "title": "Президент Токаев присвоил Шамши Калдаякову высшую степень отличия: 15 июня 2022 12:47 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w08_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/pamyatnik-shamshi-kaldayakovu-otkryili-v-almatyi-383488/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_383488/resize/photo_298566.jpeg",
+  "title": "Памятник Шамши Калдаякову открыли в Алматы: 07 ноября 2019 11:59 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w08_c": {
+  "source": "https://e-history.kz/ru/news/show/31899",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_5d1ccfb59a73a9a01e7c636333903c48.jpg",
+  "title": "90 лет со дня рождения Шамши Калдаякова",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w09_a": {
+  "source": "https://tengrinews.kz/story/21-zasynda-anuran-sozin-zazyp-bergen-aqyn-zumeken-385320/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_385320/resize/photo_300890.jpg",
+  "title": "21 жасында әнұран сөзін жазып берген ақын - Жұмекен Нәжімеденов: 29 ноября 2019 13:35 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w09_b": {
+  "source": "https://e-history.kz/ru/calendar/show/27014",
+  "image": "https://e-history.kz/media/images/history_default.png",
+  "title": "День рождения известного поэта Жумекена Нажимеденова",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w09_c": {
+  "source": "https://e-history.kz/ru/news/show/5826",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_0809704e225b87d879bd1e9a4e499a7f.jpg",
+  "title": "Как появляются гимны",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w11_a": {
+  "source": "https://tengrinews.kz/curious/oljasu-suleymenovu-ispolnilos-90-let-599499/",
+  "image": "https://tengrinews.kz/userdata/news/2026/news_599499/resize/photo_543269.png",
+  "title": "Олжасу Сулейменову исполнилось 90 лет: 18 мая 15:58 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w11_b": {
+  "source": "https://e-history.kz/ru/calendar/show/26675",
+  "image": "https://e-history.kz/media/images/history_default.png",
+  "title": "Образовано антиядерное движение \"Невада-Семей\"",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w11_c": {
+  "source": "https://tengrinews.kz/article/togda-seychas-pressa-pisala-zakryitii-semipalatinskogo-4439/",
+  "image": "https://tengrinews.kz/userdata/article/2026/article_4439/resize/photo_6013.png",
+  "title": "Закрытие Семипалатинского полигона 35 лет назад и как об этом писала пресса",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w11_d": {
+  "source": "https://e-history.kz/ru/news/show/4464",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_6725fbc020a52bcabfdbe815387cf606.JPG",
+  "title": "Рожденные взрывом",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w12_a": {
+  "source": "https://www.zakon.kz/redaktsiia-zakonkz/5085049-kak-proshel-polet-pervogo-kazahskogo.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2023-12-25/file-f3fbf5de-44a2-4e33-90e1-1d1d77f92b9a/800x452.webp",
+  "title": "Как прошел полет первого казахского космонавта Токтара Аубакирова ᐈ новость от 14:05, 02 октября 2021 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w12_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/tokaev-napomnil-istoricheskom-polete-pervogo-kazaha-450174/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_450174/resize/photo_375725.jpeg",
+  "title": "Токаев напомнил об историческом полете первого казаха-космонавта: 02 октября 2021 12:07 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w12_c": {
+  "source": "https://tengrinews.kz/mixnews/pogrom-korable-nlo-liubov-zizni-otkroveniia-toktara-374975/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_374975/resize/photo_287900.jpg",
+  "title": "”Погром” на корабле, НЛО и любовь всей жизни: откровения Токтара Аубакирова: 29 июля 2019 08:20 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w13_a": {
+  "source": "https://e-history.kz/ru/news/show/50001080",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_46mPO2JHBmfwKi6to6jLzON5CWzmCJEpGFy0rCk4.webp",
+  "title": "К 75-летию со дня рождения Талгата Мусабаева",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w13_b": {
+  "source": "https://e-history.kz/ru/news/show/4932",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_8eb389ea125121130f9fb6eaefb97c4a.png",
+  "title": "Звездный путь",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w13_c": {
+  "source": "https://e-history.kz/ru/publications/view/3822",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_1ff62b19c9e90ba447801ba08905546c.jpg",
+  "title": "Мусабаев снова покорил космос",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w13_d": {
+  "source": "https://e-history.kz/ru/news/show/32593",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_f760098e5aefb4be1c7936a430cb7cf7.jpg",
+  "title": "Космонавты Казахстана",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w14_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/kosmonavt-aidyn-aimbetov-blagopolucno-prizemlilsia-280671/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_280671/resize/photo_166808.jpeg",
+  "title": "Космонавт Айдын Аимбетов благополучно приземлился в Карагандинской области: 12 сентября 2015 06:55 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w14_b": {
+  "source": "https://e-history.kz/ru/news/show/4747",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_9e6a5d843463df4f153e83cdb7884539.jpg",
+  "title": "Айдын Аимбетов передает \"космический\" опыт молодежи",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w14_c": {
+  "source": "https://tengrinews.kz/curious/zemlya-hrupkaya-jemchujina-aydyin-aimbetov-pervom-polete-567581/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_567581/resize/photo_508056.jpeg",
+  "title": "“Земля как хрупкая жемчужина“: Айдын Аимбетов о первом полете, невесомости и космической мечте: 12 апреля 2025 12:00 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w14_d": {
+  "source": "https://tengrinews.kz/science/aimbetov-ozvucil-pervye-rezultaty-eksperimentov-v-kosmose-282144/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_282144/resize/photo_168626.jpg",
+  "title": "Аимбетов озвучил первые результаты экспериментов в космосе: 09 октября 2015 18:42 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w15_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/umer-toregeldyi-sharmanov-legenda-kazahstanskogo-536298/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_536298/resize/photo_473301.jpeg",
+  "title": "Умер Торегельды Шарманов - легенда казахстанского здравоохранения: 25 мая 2024 07:40 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w15_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/90-let-ispolnilos-akademiku-toregeldyi-sharmanovu-417445/",
+  "image": "https://tengrinews.kz/userdata/news/2020/news_417445/resize/photo_339076.jpeg",
+  "title": "90 лет исполнилось академику Торегельды Шарманову: 19 октября 2020 18:14 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w20_a": {
+  "source": "https://tengrinews.kz/books/byl-pisatelem-optimistom-filosof-garifolla-esim-abise-285638/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_285638/resize/photo_173194.jpg",
+  "title": "Он был писателем-оптимистом. Философ Гарифолла Есим об Абише Кекилбаеве: 11 декабря 2015 17:12 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w20_b": {
+  "source": "https://tengrinews.kz/books/sirkin-ai-osyndai-qazaq-kobirek-bolsa-eken-abis-kekilbaevty-385873/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_385873/resize/photo_301562.jpg",
+  "title": "”Шіркін-ай, осындай қазақ көбірек болса екен”. Әбіш Кекілбаевты жұрты қалай бағалады?: 06 декабря 2019 14:33 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w20_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/kasyim-jomart-tokaev-otkryil-pamyatnik-abishu-kekilbaevu-381288",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_381288/resize/photo_295827.png",
+  "title": "Касым-Жомарт Токаев открыл памятник Абишу Кекилбаеву в Актау: 10 октября 2019 19:50 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w21_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/umer-pisatel-serxan-murtaza-355247/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_355247/resize/photo_262549.png",
+  "title": "Умер писатель Шерхан Муртаза: 09 октября 2018 19:38 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w21_b": {
+  "source": "https://e-history.kz/ru/news/show/4349",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_e23b791e7f9f0dec1758f1bdf35f5bb7.jpg",
+  "title": "15 фактов о Шерхане Муртаза",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w21_c": {
+  "source": "https://e-history.kz/ru/news/show/5249",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_350b8057daefad65782faf8dcb4cba56.JPG",
+  "title": "Прощай, Шер-ага!",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w22_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/ushel-iz-jizni-muhtar-shahanov-597410/",
+  "image": "https://tengrinews.kz/userdata/news/2026/news_597410/resize/photo_540977.png",
+  "title": "Ушел из жизни Мухтар Шаханов: 19 апреля 22:50 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w22_b": {
+  "source": "https://e-history.kz/ru/news/show/50001507",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_1ClskjKKWPRRxECiICuxZcaQtoEN8j3HjQfvRM1x.jpg",
+  "title": "Пять исторических подвигов Мухтара Шаханова",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w22_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/prezident-prisvoil-muhtaru-shahanovu-vyisshuyu-stepen-471137/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_471137/resize/photo_399171.jpeg",
+  "title": "Президент присвоил Мухтару Шаханову высшую степень отличия: 16 июня 2022 17:45 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w23_a": {
+  "source": "https://e-history.kz/kz/history-of-kazakhstan/show/8873",
+  "image": "https://e-history.kz/storage/tmp/resize/kazakhstan-history/1200_0_8997c0cc5c2dedbda8c58528873f3f97.jpg",
+  "title": "Ата  салтын жаңғыртушы – Ақселеу",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w23_b": {
+  "source": "https://e-history.kz/kz/history-of-kazakhstan/show/9025",
+  "image": "https://e-history.kz/media/images/history_default.png",
+  "title": "Ақселеу және ауызша тарих арқауы",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w24_a": {
+  "source": "https://e-history.kz/ru/news/show/32960",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_ee75bce7d42b21719badd76dd0e19c90.JPG",
+  "title": "Узбекали Жанибеков любил свой народ",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w24_b": {
+  "source": "https://e-history.kz/ru/news/show/32968/",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_cf6b0872e5a9331cf533c0963be6aa47.JPG",
+  "title": "Воскресивший дух нации",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w24_c": {
+  "source": "https://e-history.kz/kz/news/show/50001933",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_wGRfGUA079QhmSeCFPxYuWaSWx7oJMRMe1AZTphJ.png",
+  "title": "Өзбекәлі Жәнібековтің туғанына 95 жыл",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w24_d": {
+  "source": "https://e-history.kz/ru/news/show/50001099",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_9VjZT8GYDarnTq8h0pKOzFy9Nb1lfP3GgTuas2hk.jpg",
+  "title": "Тайказан – символ единства тюркского народа",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w25_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/legendarnoy-bibigul-tulegenovoy-ispolnilos-94-goda-520446/",
+  "image": "https://tengrinews.kz/userdata/news/2023/news_520446/resize/photo_455434.jpeg",
+  "title": "Легендарной Бибигуль Тулегеновой исполнилось 94 года: 16 декабря 2023 10:24 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w25_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/95-let-bibigul-tulegenovoy-akim-almatyi-zachital-557083/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_557083/resize/photo_496412.jpeg",
+  "title": "95 лет Бибигуль Тулегеновой: аким Алматы зачитал поздравление от Токаева: 17 декабря 2024 11:29 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w12_e": {
+  "source": "https://e-history.kz/ru/news/show/32593",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_f760098e5aefb4be1c7936a430cb7cf7.jpg",
+  "title": "Космонавты Казахстана",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w12_f": {
+  "source": "https://tengrinews.kz/kazakhstan_news/kosmonavt-brakoner-tohtar-aubakirov-otvetil-obvineniya-432067/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_432067/resize/photo_355500.jpeg",
+  "title": "”Космонавт или браконьер”: Тохтар Аубакиров ответил на обвинения: 18 марта 2021 15:02 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w04_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/pamyatnik-sagadatu-nurmagambetovu-otkryili-v-akkole-536314/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_536314/resize/photo_473315.jpeg",
+  "title": "Памятник Сагадату Нурмагамбетову открыли в Акколе: 25 мая 2024 14:29 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w14_e": {
+  "source": "https://tengrinews.kz/story/snimki-astanyi-kaspiya-kosmosa-opublikovali-chlenyi-ekipaja-280409/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_280409/resize/photo_166352.jpg",
+  "title": "Снимки Астаны и Каспия из космоса опубликовали члены экипажа МКС: 07 сентября 2015 11:58 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w26_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/umer-akter-asanali-ashimov-588566/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_588566/resize/photo_531232.jpg",
+  "title": "Умер актер Асанали Ашимов: 21 декабря 2025 13:08 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w26_b": {
+  "source": "https://e-history.kz/ru/news/show/50001026",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_m2ZVGsBhE3FiojECHucFPt4F4kxhANr5Jhm99hPI.jpg",
+  "title": "Ушел человек-эпоха: Асанәлі Әшімов",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w26_c": {
+  "source": "https://tengrinews.kz/curious/budete-jit-iskusstve-vechno-izvestnyie-kazahstantsyi-588646/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_588646/resize/photo_531368.jpg",
+  "title": "“Будете жить в искусстве вечно“ – известные казахстанцы об Асанали Ашимове: 22 декабря 2025 21:05 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w27_a": {
+  "source": "https://tengrinews.kz/kazakhstan_news/dimash-kudaybergen-vyistupil-polnyim-stadionom-poklonnikov-478633/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_478633/resize/photo_407778.jpeg",
+  "title": "Димаш Кудайберген выступил перед полным стадионом поклонников в Алматы: 24 сентября 2022 03:25 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w27_b": {
+  "source": "https://tengrinews.kz/curious/ya-kazah-budu-nesti-kulturu-dimash-ispolnil-gimn-legendarnoy-582449/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_582449/resize/photo_524551.jpg",
+  "title": "“Я казах и буду нести культуру“ - Димаш исполнил гимн на легендарной арене в Нью-Йорке: 06 октября 2025 13:26 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w27_c": {
+  "source": "https://tengrinews.kz/music/lunnaia-poxodka-kiui-adai-sos-dun-terrien-dimas-kudaibergen-357990/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_357990/resize/photo_265935.JPG",
+  "title": "Лунная походка, кюй ”Адай” и SOS d'un terrien. Димаш Кудайберген выступил в Лондоне: 20 ноября 2018 05:45 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w27_d": {
+  "source": "https://tengrinews.kz/kazakhstan_news/vas-dimas-koncert-kudaibergena-astane-sobral-30-tysiac-321189/",
+  "image": "https://tengrinews.kz/userdata/news/2017/news_321189/resize/photo_219199.jpeg",
+  "title": "”Ваш Димаш”: Концерт Кудайбергена в Астане собрал почти 30 тысяч зрителей: 28 июня 2017 00:15 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_a": {
+  "source": "https://e-history.kz/ru/news/show/32761",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_6167803ac3f1136af0c150c2305c1f56.jpg",
+  "title": "Олимпийские традиции и новые победы",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_b": {
+  "source": "https://e-history.kz/ru/news/show/4851",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_85da31899166e81f8d0f8c7b24781933.jpg",
+  "title": "яркие моменты казахстанского спорта (1991-2004 гг.)",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_c": {
+  "source": "https://e-history.kz/ru/news/show/4147/",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_809882833ca8e0497f0240e242bd0258.jpg",
+  "title": "История Белой Олимпиады: прошлое и настоящее",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w31_a": {
+  "source": "https://tengrinews.kz/boxing/pogib-15-minut-novogo-goda-rossiiskii-portal-posviatil-360704/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_360704/resize/photo_269401.jpeg",
+  "title": "”Погиб за 15 минут до Нового года”. Российский портал посвятил статью Бекзату Саттарханову: 02 января 2019 04:16 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w31_b": {
+  "source": "https://tengrinews.kz/mixnews/vecno-molodoi-tragiceski-usedsie-zizni-kazaxstanskie-349766/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_349766/resize/photo_255732.jpg",
+  "title": "”Вечно молодой”. Трагически ушедшие из жизни казахстанские спортсмены: 21 июля 2018 11:34 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w31_c": {
+  "source": "https://tengrinews.kz/cinema/seti-poiavilsia-tizer-filma-olimpiiskom-cempione-bekzate-259850/",
+  "image": "https://tengrinews.kz/userdata/news/2014/news_259850/resize/photo_132505.jpg",
+  "title": "В Сети появился тизер фильма об олимпийском чемпионе Бекзате Саттарханове: 07 августа 2014 05:02 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w32_a": {
+  "source": "https://tengrinews.kz/boxing/olimpiyskiy-chempion-bahtiyar-artaev-poluchil-novuyu-439797/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_439797/resize/photo_364071.jpeg",
+  "title": "Олимпийский чемпион Бахтияр Артаев получил новую должность: 09 июня 2021 08:34 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w32_b": {
+  "source": "https://tengrinews.kz/show/bahtiyar-artaev-skandale-izbieniem-rabote-akimom-the-efir-362895/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_362895/resize/photo_272173.jpeg",
+  "title": "Бахтияр Артаев о скандале с избиением и работе акимом. ”The Эфир” с Ляйлой Султанкызы: 08 февраля 2019 19:55 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w32_c": {
+  "source": "https://e-history.kz/ru/publications/view/eyes_on_the_champions__2896",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_65ace2ac0d214442259fafc02e494678.JPG",
+  "title": "Равнение на чемпионов",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w33_a": {
+  "source": "https://tengrinews.kz/local_sport/olga-ryipakova-prinesla-kazahstanu-shestoe-zoloto-olimpiadyi-218386/",
+  "image": "https://tengrinews.kz/userdata/news/2012/news_218386/stub_218386.png",
+  "title": "Ольга Рыпакова принесла Казахстану шестое золото Олимпиады: 06 августа 2012 02:02 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w33_b": {
+  "source": "https://tengrinews.kz/allsports/ryipakova-kazahskom-plate-pokorila-yaponskih-polzovateley-443928/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_443928/resize/photo_368757.jpg",
+  "title": "Рыпакова в казахском платье покорила японских пользователей Twitter: 23 июля 2021 23:05 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w33_c": {
+  "source": "https://tengrinews.kz/article/2012-god-olimpiada-arkankergen-i-besoba-1699/",
+  "image": "https://tengrinews.kz/userdata/article/2021/article_1699/resize/photo_2398.jpeg",
+  "title": "2012 год: Олимпиада, ”Арканкерген” и ”Бесоба”: 12 декабря 2021 21:43 - статьи на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w33_d": {
+  "source": "https://tengrinews.kz/allsports/olimpiiskaia-cempionka-olga-rypakova-rodila-syna-236158/",
+  "image": "https://tengrinews.kz/userdata/news/2013/news_236158/resize/photo_92787.jpg",
+  "title": "Олимпийская чемпионка Ольга Рыпакова родила сына: 14 июня 2013 13:12 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w35_a": {
+  "source": "https://tengrinews.kz/curious/zolotoy-asfalt-dlya-smetova-vdohnovil-kazahstantsev-na-memyi-543792/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_543792/resize/photo_481684.png",
+  "title": "”Золотой” асфальт для Сметова вдохновил казахстанцев на мемы: 06 августа 2024 12:16 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w34_a": {
+  "source": "https://tengrinews.kz/boxing/40-let-gennadiyu-golovkinu-istoriya-glavnoy-zvezdyi-466012/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_466012/resize/photo_393435.jpeg",
+  "title": "40 лет Геннадию Головкину. История главной звезды казахстанского спорта: 08 апреля 2022 15:45 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w34_b": {
+  "source": "https://tengrinews.kz/boxing/golovkin-nokautiroval-superchempiona-v-boyu-za-tri-titula-466069/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_466069/resize/photo_393498.jpeg",
+  "title": "Головкин нокаутировал ”суперчемпиона” в бою за три титула: 09 апреля 2022 18:35 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w34_c": {
+  "source": "https://tengrinews.kz/sports/golovkin-podaril-svoy-chapan-vernul-chempionskiy-poyas-466081/",
+  "image": "https://tengrinews.kz/userdata/news/2022/news_466081/resize/photo_393509.png",
+  "title": "Головкин подарил свой чапан и вернул чемпионский пояс нокаутированному японцу: 09 апреля 2022 21:04 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w01_a": {
+  "source": "https://e-history.kz/ru/prominent-figures/show/12621",
+  "image": "https://e-history.kz/storage/tmp/resize/prominent-figures/1200_0_157534b22c98d6b0c79dc2e31c9d2c12.jpg",
+  "title": "Нурсултан Абишевич Назарбаев",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w01_b": {
+  "source": "https://e-history.kz/ru/first-president/show/12363",
+  "image": "https://e-history.kz/upload/iblock/515/5156ea46755c7d5f3ad1fb08dd0f9626.jpg",
+  "title": "Первый Президент",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w01_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/nursultanu-nazarbaevu-ispolnilos-80-let-407344/",
+  "image": "https://tengrinews.kz/userdata/news/2020/news_407344/resize/photo_326487.jpeg",
+  "title": "Нурсултану Назарбаеву исполнилось 80 лет: 06 июля 2020 00:00 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w01_d": {
+  "source": "https://tengrinews.kz/kazakhstan_news/obieiavili-nezavisimost-istoriia-znakovogo-zdaniia-almaty-333270/",
+  "image": "https://tengrinews.kz/userdata/news/2017/news_333270/resize/photo_235038.jpg",
+  "title": "Здесь объявили Независимость. История знакового здания в Алматы: 16 декабря 2017 09:59 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w01_e": {
+  "source": "https://e-history.kz/ru/history-of-kazakhstan/show/9319",
+  "image": "https://e-history.kz/storage/tmp/resize/kazakhstan-history/1200_0_9a97ed2629e8734df898a16ba6fcb3b9.jpg",
+  "title": "Провозглашение государственной независимости",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w02_a": {
+  "source": "https://www.akorda.kz/ru/president/president",
+  "image": "https://akorda.kz/assets/media/president_mediumThumb.jpg",
+  "title": "Токаев Касым-Жомарт Кемелевич — Официальный сайт Президента Республики Казахстан",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w02_b": {
+  "source": "https://tengrinews.kz/kazakhstan_news/tokaev-vstupil-v-doljnost-prezidenta-kak-eto-byilo-371155/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_371155/resize/photo_283024.jpg",
+  "title": "Токаев вступил в должность Президента. Как это было: 12 июня 2019 10:45 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w02_c": {
+  "source": "https://www.akorda.kz/ru/sostoyalas-ceremoniya-inauguracii-prezidenta-respubliki-kazahstan-kasym-zhomarta-tokaeva-26104730",
+  "image": "https://akorda.kz/assets/media/kz1-7213-2_mediumThumb.jpg",
+  "title": "Состоялась церемония инаугурации Президента Республики Казахстан Касым-Жомарта Токаева — Официальный сайт Президента Республики Казахстан",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w08_d": {
+  "source": "https://tengrinews.kz/handsomely/7-let-velis-peregovoryi-pesni-kaldayakova-na-mirovyih-565017/",
+  "image": "https://tengrinews.kz/userdata/news/2025/news_565017/resize/photo_505179.jpeg",
+  "title": "7 лет велись переговоры: песни Калдаякова теперь на мировых музыкальных площадках: 14 марта 2025 11:07 - новости на Tengri Life",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_e": {
+  "source": "https://tengrinews.kz/kazakhstan_news/kto-vozglavlial-nacbank-kazaxstana-283469/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_283469/resize/photo_170372.jpg",
+  "title": "Кто возглавлял Нацбанк Казахстана: 03 ноября 2015 13:10 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_f": {
+  "source": "https://e-history.kz/ru/news/show/3833",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_8e0059ff11d6ae1e06ea897f1a2822ba.jpg",
+  "title": "КАК ВВОДИЛИ НАЦИОНАЛЬНУЮ ВАЛЮТУ",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_g": {
+  "source": "https://tengrinews.kz/kazakhstan_news/sekretnyi-proekt-tenge-kak-sozdavalas-nacionalnaia-valiuta-357297/",
+  "image": "https://tengrinews.kz/userdata/news/2018/news_357297/resize/photo_265063.jpg",
+  "title": "Секретный ”Проект тенге” - как создавалась национальная валюта: 08 ноября 2018 17:49 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w35_b": {
+  "source": "https://tengrinews.kz/allsports/eldos-smetov-zavoeval-zoloto-cempionata-mira-dziudo-astane-279727/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_279727/resize/photo_165382.jpg",
+  "title": "Елдос Сметов завоевал ”золото” чемпионата мира по дзюдо в Астане: 24 августа 2015 18:47 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w35_c": {
+  "source": "https://tengrinews.kz/kazakhstan_news/saba-group-kz-podarila-kvartiru-olimpiyskomu-chempionu-546032/",
+  "image": "https://tengrinews.kz/userdata/news/2024/news_546032/resize/photo_484107.jpeg",
+  "title": "SABA GROUP KZ подарила квартиру олимпийскому чемпиону Елдосу Сметову: 27 августа 2024 13:30 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w35_d": {
+  "source": "https://tengrinews.kz/allsports/eldos-smetov-voshel-v-top-5-luchshih-dzyudoistov-mira-373967/",
+  "image": "https://tengrinews.kz/userdata/news/2019/news_373967/resize/photo_286585.png",
+  "title": "Елдос Сметов вошел в топ-5 лучших дзюдоистов мира: 16 июля 2019 11:24 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w35_e": {
+  "source": "https://tengrinews.kz/local_sport/dzyudoist-eldos-smetov-vozglavil-mirovoy-reyting-280094/",
+  "image": "https://tengrinews.kz/userdata/news/2015/news_280094/stub_280094.png",
+  "title": "Дзюдоист Елдос Сметов возглавил мировой рейтинг: 01 сентября 2015 16:13 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_j": {
+  "source": "https://www.zakon.kz/redaktsiia-zakonkz/4777456-vladimir-smirnov-ochen-rad-naznacheniju.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2024-01-30/file-d68efc89-e95d-4734-a069-d24e534c46c3/800x452.webp",
+  "title": "Владимир Смирнов: очень рад назначению в координационную комиссию Олимпиады-2022 ᐈ новость от 22:10, 26 февраля 2016 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_k": {
+  "source": "https://www.zakon.kz/redaktsiia-zakonkz/4460974-vladimir-smirnov-glavnoe-chtoby-pri.html",
+  "image": "https://www.zakon.kz/pbi/WEBP/2023-12-25/file-447f3209-a96e-4c48-8065-4730af895245/195x223.webp",
+  "title": "Владимир Смирнов: «Главное, чтобы при подготовке к Универсиаде-2017 каждый тенге был использован по назначению» ᐈ новость от 17:46, 02 декабря 2011 на zakon.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_l": {
+  "source": "https://e-history.kz/ru/news/show/33357",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_926c29f88f22e8d787618da4908321be.jpg",
+  "title": "Казахстан на зимних Олимпийских играх",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_m": {
+  "source": "https://e-history.kz/kz/news/show/33368",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_c6f970ad094b70f192af4ef03dc1239a.jpg",
+  "title": "Қысқы Олимпиада ойындарындағы Қазақстан",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_n": {
+  "source": "https://e-history.kz/kz/news/show/340049",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_oRQKBiy2mHlGbLO2GbnZfhplkydVaV59q1mEttVq.jpg",
+  "title": "Олимпиада ойындары: Қазақстан құрамасы",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_o": {
+  "source": "https://e-history.kz/kz/news/show/32762",
+  "image": "https://e-history.kz/storage/tmp/resize/news/1200_0_0f3b2d11aa011d698cd066af6b5b93c4.jpg",
+  "title": "Олимпиада дәстүрлері және жаңа жеңістер",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_p": {
+  "source": "https://e-history.kz/kz/history-of-kazakhstan/show/31967",
+  "image": "https://e-history.kz/storage/tmp/resize/kazakhstan-history/1200_0_380eb55038a626f04f407447741876c2.jpg",
+  "title": "Тәуелсіз Қазақстанның спорттық жетістіктері мен туризмі",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_k": {
+  "source": "https://e-history.kz/kz/history-of-kazakhstan/show/8869",
+  "image": "https://e-history.kz/media/images/history_default.png",
+  "title": "Ұлттық валюта – осы заманның нысаны",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w30_q": {
+  "source": "https://tengrinews.kz/tag/%D1%81%D0%BC%D0%B8%D1%80%D0%BD%D0%BE%D0%B2-%D0%B2%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80/",
+  "image": "https://tengrinews.kz/icon/new_logo.png",
+  "title": "Теги на букву с | Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ },
+ "w10_l": {
+  "source": "https://tengrinews.kz/kazakhstan_news/prezident-tokaev-nagradil-ryad-kazahstantsev-456435/",
+  "image": "https://tengrinews.kz/userdata/news/2021/news_456435/resize/photo_382766.jpeg",
+  "title": "Президент Токаев наградил ряд казахстанцев: 13 декабря 2021 07:36 - новости на Tengrinews.kz",
+  "license": "Редакциялық пайдалану; құқық дереккөз сайтқа тиесілі"
+ }
+}

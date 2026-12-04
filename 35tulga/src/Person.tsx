@@ -9,6 +9,16 @@ import media from '../data/media.json';
 const M: Record<string, any> = (media as any).persons;
 export const CARD = {w: 400, h: 500, y: 330};
 
+// Фото табылмаған жағдайда: ойдан сурет жасамай, алтын монограмма көрсетеміз
+export const Monogram: React.FC<{name: string; size: number}> = ({name, size}) => {
+  const ini = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  return <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: 'radial-gradient(circle at 50% 40%, #1d4f9e, #071a3d 70%)'}}>
+    <div style={{fontFamily: FONT, fontWeight: 900, fontSize: size * 0.36, letterSpacing: 4, background: 'linear-gradient(180deg,#fff3c4,#f5c542 50%,#a8700c)',
+      WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))'}}>{ini}</div>
+  </div>;
+};
+
 const Extra: React.FC<{e: any; w: number; h: number; t: number}> = ({e, w, h, t}) => {
   if (e.kind === 'flag') return <div style={{width: w, height: h, background: '#0a2452', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><WavingFlag src={e.src} w={w * 0.86} h={w * 0.43} t={t} strips={24} /></div>;
   if (e.kind === 'doc') return <DocCard w={w} h={h} t={t} title={e.title} sub={e.sub} big={e.big} />;
@@ -81,6 +91,7 @@ export const PersonOverlay: React.FC<{i: number; t: number; cam: Cam}> = ({i, t,
       <div style={{position: 'absolute', left: cardX, top: CARD.y, width: CARD.w, height: CARD.h, perspective: 900, opacity: cardIn}}>
         <div style={{width: '100%', height: '100%', borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `rotateY(${rotY}deg) scale(${0.86 + 0.14 * cardIn})`,
           boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 0 0 3px rgba(255,214,110,0.9), 0 0 40px rgba(255,200,80,0.35)', background: '#041027'}}>
+          {!m.photo && <Monogram name={p.name} size={CARD.w} />}
           {m.photo && <Img src={staticFile(m.photo)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.pos || '50% 25%',
             transform: `scale(${1.1 + 0.05 * clamp(pl / dur)}) translateX(${(side === 'right' ? 1 : -1) * lerp(-10, 10, clamp(pl / dur))}px)`, filter: m.filter || 'contrast(1.05) saturate(1.05)'}} />}
           <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${100 + 40 * clamp(pl / dur)}deg, rgba(255,255,255,0) 30%, rgba(255,240,200,0.22) 48%, rgba(255,255,255,0) 62%)`}} />
