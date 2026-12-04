@@ -1,0 +1,7 @@
+kz-sun/data/*.geojson
+kz-sun/data/dem/
+kz-sun/data/*.npy
+kz-sun/vendor/
+kz-sun/frames/
+kz-sun/build/
+node_modules/
