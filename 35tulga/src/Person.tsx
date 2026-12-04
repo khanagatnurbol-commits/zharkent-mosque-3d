@@ -25,8 +25,8 @@ const Extra: React.FC<{e: any; w: number; h: number; t: number}> = ({e, w, h, t}
   if (e.kind === 'math') return <Formula w={w} h={h} t={t} />;
   if (e.kind === 'notes') return <Notes w={w} h={h} t={t} />;
   if (e.kind === 'medal') return <div style={{width: w, height: h, background: 'radial-gradient(circle,#123a7a,#041027)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Medal size={h * 0.72} t={t} label={e.label} /></div>;
-  if (e.kind === 'emblem') return <div style={{width: w, height: h, background: 'radial-gradient(circle,#123a7a,#041027)', display: 'flex', alignItems: 'center', justifyContent: 'center', perspective: 800}}>
-    <Img src={staticFile(e.src)} style={{height: h * 0.86, transform: `rotateY(${Math.sin(t * 1.2) * 18}deg)`, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.6))'}} /></div>;
+  if (e.kind === 'emblem') return <div style={{width: w, height: h, background: 'radial-gradient(circle,#123a7a,#041027)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <Img src={staticFile(e.src)} style={{height: h * 0.86, transform: `scaleX(${Math.cos((Math.sin(t * 1.2) * 18 * Math.PI) / 180)})`, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.6))'}} /></div>;
   return <Img src={staticFile(e.src)} style={{width: w, height: h, objectFit: e.fit || 'cover', objectPosition: e.pos || '50% 50%', background: '#041027',
     transform: `scale(${1.06 + 0.04 * t})`}} />;
 };
@@ -48,7 +48,6 @@ export const PersonOverlay: React.FC<{i: number; t: number; cam: Cam}> = ({i, t,
   const short = p.birthplace.split(',').slice(-1)[0].trim();
   // parallax
   const pl = lt - arrive;
-  const rotY = (side === 'right' ? -1 : 1) * lerp(9, -3, clamp(pl / dur));
   const extraIn = easeOut(prog(lt, Math.min(dur * 0.42, 2.6), 0.5)) * out;
   const EW = 330, EH = 220;
   const ex = side === 'right' ? cardX - 150 : cardX + CARD.w - EW + 150, ey = CARD.y + CARD.h - 90;
@@ -88,8 +87,8 @@ export const PersonOverlay: React.FC<{i: number; t: number; cam: Cam}> = ({i, t,
       <div style={{position: 'absolute', left: dot.x, top: dot.y + 30, transform: `translate(-50%,0) scale(${0.8 + 0.2 * pin})`, opacity: pin * out, whiteSpace: 'nowrap',
         fontFamily: FONT, fontWeight: 800, fontSize: 30, color: C.gold2, textShadow: '0 2px 8px #000, 0 0 3px #000', letterSpacing: 0.5}}>{short}</div>
       {/* портрет */}
-      <div style={{position: 'absolute', left: cardX, top: CARD.y, width: CARD.w, height: CARD.h, perspective: 900, opacity: cardIn}}>
-        <div style={{width: '100%', height: '100%', borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `rotateY(${rotY}deg) scale(${0.86 + 0.14 * cardIn})`,
+      <div style={{position: 'absolute', left: cardX, top: CARD.y, width: CARD.w, height: CARD.h, opacity: cardIn}}>
+        <div style={{width: '100%', height: '100%', borderRadius: 22, overflow: 'hidden', position: 'relative', transform: `scale(${0.86 + 0.14 * cardIn})`,
           boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 0 0 3px rgba(255,214,110,0.9), 0 0 40px rgba(255,200,80,0.35)', background: '#041027'}}>
           {!m.photo && <Monogram name={p.name} size={CARD.w} />}
           {m.photo && <Img src={staticFile(m.photo)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: m.pos || '50% 25%',
@@ -123,7 +122,7 @@ export const PersonOverlay: React.FC<{i: number; t: number; cam: Cam}> = ({i, t,
           {info.map((s, k) => {
             const a = tin(0.45 + k * 0.15);
             const big = k === 0;
-            return <div key={k} style={{opacity: a, transform: `perspective(600px) rotateX(${(1 - a) * 70}deg) translateY(${(1 - a) * 16}px)`, transformOrigin: '50% 100%'}}>
+            return <div key={k} style={{opacity: a, transform: `translateY(${(1 - a) * 16}px) scaleY(${0.3 + 0.7 * a})`, transformOrigin: '50% 100%'}}>
               {big ? <Gold3D text={s} size={info.join('').length > 40 ? 34 : 42} depth={6} /> :
                 <span style={{fontFamily: FONT, fontWeight: 700, fontSize: 29, color: '#e8f4ff', textShadow: '0 2px 8px #000'}}>{s}</span>}
             </div>;

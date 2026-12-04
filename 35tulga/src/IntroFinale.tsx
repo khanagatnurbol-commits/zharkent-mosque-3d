@@ -37,7 +37,7 @@ export const IntroOverlay: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
         const fromLeft = k % 2 === 0;
         return (
           <div key={k} style={{position: 'absolute', left: 130, top: 470, width: 820, height: 560, opacity: a,
-            transform: `perspective(1200px) translateX(${(1 - a) * (fromLeft ? -80 : 80)}px) rotateY(${(fromLeft ? 1 : -1) * lerp(8, -4, clamp(lt / per))}deg)`}}>
+            transform: `translateX(${(1 - a) * (fromLeft ? -80 : 80)}px) scale(${0.96 + 0.04 * a})`}}>
             <div style={{width: 820, height: 500, borderRadius: 22, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,214,110,0.85)', background: '#041027'}}>
               <Img src={staticFile(im.src)} style={{width: '100%', height: '100%', objectFit: im.fit || 'cover', objectPosition: im.pos || '50% 50%', transform: `scale(${1.05 + 0.06 * clamp(lt / per)})`}} />
             </div>
@@ -47,7 +47,7 @@ export const IntroOverlay: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
       })}
       {titleK > 0 && (
         <div style={{position: 'absolute', left: 0, width: 1080, top: 520, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: titleK}}>
-          <div style={{transform: `scale(${0.85 + 0.15 * titleK}) perspective(900px) rotateX(${(1 - titleK) * 40}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <div style={{transform: `scale(${0.85 + 0.15 * titleK}) scaleY(${0.6 + 0.4 * titleK})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <Gold3D text="35 ЖЫЛ –" size={118} depth={12} />
             <Gold3D text="35 ТҰЛҒА" size={118} depth={12} style={{marginTop: 6}} />
           </div>

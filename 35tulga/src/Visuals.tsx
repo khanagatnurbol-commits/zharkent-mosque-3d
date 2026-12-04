@@ -36,9 +36,9 @@ export const Notes: React.FC<{w: number; h: number; t: number}> = ({w, h, t}) =>
 
 // Алтын медаль (3D)
 export const Medal: React.FC<{size: number; t: number; label: string}> = ({size, t, label}) => (
-  <div style={{width: size, height: size * 1.3, display: 'flex', flexDirection: 'column', alignItems: 'center', perspective: 600}}>
+  <div style={{width: size, height: size * 1.3, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
     <div style={{width: size * 0.36, height: size * 0.42, background: 'linear-gradient(90deg,#00afca 0 33%,#ffd23f 33% 66%,#00afca 66%)', clipPath: 'polygon(0 0,100% 0,70% 100%,30% 100%)'}} />
-    <div style={{width: size * 0.82, height: size * 0.82, marginTop: -6, borderRadius: '50%', transform: `rotateY(${Math.sin(t * 1.4) * 28}deg)`,
+    <div style={{width: size * 0.82, height: size * 0.82, marginTop: -6, borderRadius: '50%', transform: `scaleX(${Math.cos((Math.sin(t * 1.4) * 28 * Math.PI) / 180)})`,
       background: 'radial-gradient(circle at 35% 30%,#fff6c9,#f5c542 35%,#b9800f 75%,#7a4f05)', boxShadow: '0 10px 30px rgba(0,0,0,0.5), inset 0 0 0 6px rgba(255,240,180,0.5)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: FONT, fontWeight: 900, color: '#6b4300', fontSize: size * 0.1, padding: 12, lineHeight: 1.1}}>{label}</div>
   </div>
