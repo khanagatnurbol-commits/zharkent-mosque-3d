@@ -7,6 +7,7 @@ import {AbsoluteFill, Composition, registerRoot} from 'remotion';
 import {Globe} from './Globe';
 import {KzBanner, Banners, Calendar, Cards, Grade, Hud, Legend, Logo, MapLabels, Stats, Subtitles, UsInset, clamp, useT} from './Overlays';
 import {EndCard, FinalStats, Hook, Home} from './Scenes';
+import {Cover} from './Cover';
 
 const Main: React.FC = () => {
   const t = useT();
@@ -38,7 +39,10 @@ const Main: React.FC = () => {
 };
 
 const Root: React.FC = () => (
-  <Composition id="Main" component={Main} durationInFrames={2700} fps={30} width={1080} height={1920} />
+  <>
+    <Composition id="Main" component={Main} durationInFrames={2700} fps={30} width={1080} height={1920} />
+    <Composition id="Cover" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  </>
 );
 
 registerRoot(Root);

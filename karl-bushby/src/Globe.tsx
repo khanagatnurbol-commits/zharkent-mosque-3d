@@ -285,10 +285,10 @@ const routeUpTo = (S: Scene, km: number, alpha: number, t: number) => {
   return {tip, tipMode};
 };
 
-export const Globe: React.FC<{opacity?: number}> = ({opacity = 1}) => {
+export const Globe: React.FC<{opacity?: number; time?: number}> = ({opacity = 1, time}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = time ?? frame / fps;
   const ref = useRef<HTMLCanvasElement>(null);
   const [S, setS] = useState<Scene | null>(null);
   const [handle] = useState(() => delayRender('globe'));
