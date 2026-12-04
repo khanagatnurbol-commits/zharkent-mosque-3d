@@ -319,7 +319,7 @@ function labels(t, st) {
   }
 }
 function clockCard(name, time, x, y, a, flip, col) {
-  if (a <= 0) return; const sq = Math.abs(Math.cos(flip * Math.PI));
+  if (a <= 0) return; x = cl(x, 175, W - 175); const sq = Math.abs(Math.cos(flip * Math.PI));
   g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(1, Math.max(0.05, sq));
   g.fillStyle = 'rgba(8,12,20,0.82)'; g.beginPath(); g.roundRect(-130, -60, 260, 120, 18); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 2; g.stroke();
   g.font = '800 56px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(time, 0, 10); g.restore();
