@@ -96,7 +96,9 @@
     "caption": "15.11.1993 · Ұлттық теңге айналымға енді",
     "pos": "50% 30%",
     "fit": "cover"
-   }
+   },
+   "photo": "photos/w10_q.jpg",
+   "pos": "46% 20%"
   },
   "11": {
    "photo": "photos/w11_d.jpg",
@@ -288,7 +290,9 @@
     "kind": "medal",
     "label": "50 км · 1994",
     "caption": "Лиллехаммер · Олимпиада алтыны"
-   }
+   },
+   "photo": "photos/w30_r.jpg",
+   "pos": "49% 22%"
   },
   "31": {
    "photo": "photos/w31_a.jpg",
