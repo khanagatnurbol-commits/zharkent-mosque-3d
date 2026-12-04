@@ -28,7 +28,7 @@ export const Cover: React.FC = () => (
       <div style={{display: 'inline-block', background: GOLD, color: '#111', fontWeight: 900, fontSize: 34, letterSpacing: 4, padding: '8px 22px', borderRadius: 8}}>1998 → 2026</div>
       <div style={{fontWeight: 900, fontSize: 210, lineHeight: 0.95, color: GOLD, textShadow: sh, marginTop: 18, letterSpacing: -2, whiteSpace: 'nowrap'}}>28 ЖЫЛ</div>
       <div style={{fontWeight: 900, fontSize: 82, lineHeight: 1.02, color: 'white', textShadow: sh, letterSpacing: 1}}>БОЙЫ ҮЙІНЕ</div>
-      <div style={{fontWeight: 900, fontSize: 82, lineHeight: 1.02, color: 'white', textShadow: sh, letterSpacing: 1}}>ҚАЙТҚАН АДАМ</div>
+      <div style={{fontWeight: 900, fontSize: 82, lineHeight: 1.02, color: 'white', textShadow: sh, letterSpacing: 1}}>ҚАЙТПАҒАН АДАМ</div>
     </div>
 
     {/* stats strip */}
