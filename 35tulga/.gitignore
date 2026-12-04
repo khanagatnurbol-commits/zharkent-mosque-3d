@@ -1,0 +1,6 @@
+node_modules
+output/*.mp4
+!output/35_JYL_35_TULGA_2026.mp4
+public/
+*.wav
+__pycache__

@@ -1,0 +1,2 @@
+{ "name": "35-jyl-35-tulga", "private": true,
+  "scripts": { "studio": "remotion studio src/index.ts", "render": "remotion render src/index.ts Main output/video_noaudio.mp4" } }
