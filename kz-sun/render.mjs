@@ -5,7 +5,7 @@ const require=createRequire('/opt/node-tools/node_modules/');
 let pw;try{pw=require('playwright')}catch{pw=await import('playwright')}
 const ROOT=path.dirname(new URL(import.meta.url).pathname);
 const [scene,query,durS,outdir,fpsS='30',fromS='0',toS]=process.argv.slice(2);
-const dur=+durS,fps=+fpsS,N=Math.round(dur*fps),from=+fromS,to=toS?+toS:N;
+const Q=/comp=1/.test(query)?0.96:0.93;const T0=+(/(?:^|&)t0=([\d.]+)/.exec(query)?.[1]||0);const dur=+durS,fps=+fpsS,N=Math.round(dur*fps),from=+fromS,to=toS?+toS:N;
 const T={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));
  fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0);
@@ -20,8 +20,8 @@ const err=await pg.evaluate(()=>window.__err);if(err){console.error(err);process
 fs.mkdirSync(outdir,{recursive:true});
 const t0=Date.now();
 for(let i=from;i<to;i++){
- const t=i/fps;
- const url=await pg.evaluate(([t,d])=>{window.renderAt(t,d);return document.querySelector('canvas').toDataURL('image/jpeg',0.93)},[t,dur]);
+ const t=T0+i/fps;
+ const url=await pg.evaluate(async([t,d,Q])=>{await window.renderAt(t,d);return (window.__out||document.querySelector('canvas')).toDataURL('image/jpeg',Q)},[t,dur,Q]);
  fs.writeFileSync(path.join(outdir,String(i).padStart(5,'0')+'.jpg'),Buffer.from(url.split(',')[1],'base64'));
  if(i%15===0)console.log(`${scene} ${i}/${to} ${((Date.now()-t0)/(i-from+1)/1000).toFixed(2)}s/кадр`);
 }

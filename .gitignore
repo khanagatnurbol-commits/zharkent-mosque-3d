@@ -5,3 +5,5 @@ kz-sun/vendor/
 kz-sun/frames/
 kz-sun/build/
 node_modules/
+kz-sun/audio/*.wav
+kz-sun/render.log

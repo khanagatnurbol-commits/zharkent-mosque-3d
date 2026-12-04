@@ -1,0 +1,14 @@
+[
+ {"id":"hook_arshaty","scene":"village","q":"w=1080&h=960&p=arshaty","dur":9.2},
+ {"id":"hook_saykyn","scene":"village","q":"w=1080&h=960&p=saykyn","dur":9.2},
+ {"id":"map","scene":"map","q":"x=1","ranges":[[7.6,11.7],[24.1,55.3],[59.0,63.9]]},
+ {"id":"vino","scene":"village","q":"p=vino","dur":3.6},
+ {"id":"zhenis","scene":"village","q":"p=zhenis","dur":3.6},
+ {"id":"arshaty_v","scene":"village","q":"p=arshaty&sunAlt0=0.8&sunAlt1=0.2","dur":3.6},
+ {"id":"saykyn_v","scene":"village","q":"p=saykyn_wide","dur":3.6},
+ {"id":"astana","scene":"village","q":"p=astana","dur":4.5},
+ {"id":"aktau","scene":"village","q":"p=aktau","dur":3.1},
+ {"id":"split_saykyn","scene":"village","q":"w=1080&h=960&p=saykyn_dusk&sunAlt0=0.9&sunAlt1=-0.6","dur":4.5},
+ {"id":"arshaty_dusk","scene":"village","q":"p=arshaty_dusk","dur":4.4},
+ {"id":"saykyn_dusk","scene":"village","q":"p=saykyn_dusk&w=1080&h=1920","dur":5.9}
+]
