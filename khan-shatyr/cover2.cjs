@@ -1,0 +1,12 @@
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const ROOTS={'/khan/':__dirname,'/three/':path.join(process.env.HOME,'claude-animation-skills/kit/node_modules/three')};
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const p=Object.keys(ROOTS).find(k=>u.startsWith(k));const f=path.join(ROOTS[p],u.slice(p.length));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':f.endsWith('.png')?'image/png':'application/json'});r.end(d);});}).listen(0,'127.0.0.1');
+srv.on('listening',async()=>{const br=await chromium.launch({args:['--use-angle=swiftshader','--use-gl=angle','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const port=srv.address().port;
+ const pg=await br.newPage({viewport:{width:1080,height:1920}}); await pg.goto(`http://127.0.0.1:${port}/khan/scene.html`); await pg.waitForFunction('window.ready===true');
+ const cam=[235,18,160],tg=[-15,88,0];
+ await pg.evaluate(c=>{window.OV={cam:c[0],tg:c[1],skin:1,cab:0.12};window.renderAt(3)},[cam,tg]); await pg.screenshot({path:'cv_a.png'});
+ await pg.evaluate(c=>{window.OV={cam:c[0],tg:c[1],skin:0,cab:1,tens:0.75,leg:1.3};window.renderAt(3)},[cam,tg]); await pg.screenshot({path:'cv_b.png'});
+ const p2=await br.newPage({viewport:{width:1080,height:1920}}); await p2.goto(`http://127.0.0.1:${port}/khan/cover.html`); await p2.evaluate(()=>document.fonts.ready); await p2.waitForTimeout(300);
+ await p2.screenshot({path:'cover_1080x1920.png'});
+ await br.close(); srv.close();});

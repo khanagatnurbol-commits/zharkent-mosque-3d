@@ -393,7 +393,7 @@ window.renderAt=function(t){
   updSnow(t,camera.position.clone().lerp(V(0,0,0),0.4),snowAmt);
   updWarm(t,warmAmt);
   updSub(t);
-  if(window.OV){ const o=window.OV; look(V(...o.cam),V(-10,62,0)); skinMat.opacity=o.skin; skin.visible=o.skin>0; skinMat.depthWrite=o.skin>0.95; [cableMat,ringMat].forEach(m=>{m.uniforms.op.value=o.cab;m.uniforms.grow.value=1;m.uniforms.tens.value=o.tens||0;}); radials.visible=circs.visible=true;
+  if(window.OV){ const o=window.OV; look(V(...o.cam),o.tg?V(...o.tg):V(-10,62,0)); skinMat.opacity=o.skin; skin.visible=o.skin>0; skinMat.depthWrite=o.skin>0.95; [cableMat,ringMat].forEach(m=>{m.uniforms.op.value=o.cab;m.uniforms.grow.value=1;m.uniforms.tens.value=o.tens||0;}); radials.visible=circs.visible=true;
     legMats.forEach(m=>m.emissive.setRGB(o.leg||0,(o.leg||0)*0.45,0)); updSnow(t,camera.position.clone().lerp(V(0,0,0),0.4),0.6); subEl.innerHTML=''; document.getElementById('title').style.opacity=0; cta.style.opacity=0; ['h150','h90'].forEach(k=>LAB[k].style.opacity=0); document.getElementById('handle').style.opacity=0; }
   if(useScene2) renderer.render(scene2,cam2); else renderer.render(scene,camera);
 };
