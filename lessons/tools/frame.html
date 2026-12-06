@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@500;600;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a1622 0%,#141016 62%);font-family:Inter,sans-serif;color:#fff;position:relative}
+.st{position:absolute;border-radius:50%;background:#fff}
+.rec{position:absolute;left:44px;top:38px;display:flex;align-items:center;gap:10px;font:700 18px Rubik;color:#ffb3ab}
+.rec i{width:14px;height:14px;border-radius:50%;background:#ff3d2e;box-shadow:0 0 14px #ff3d2e}
+.brand{position:absolute;right:44px;top:38px;font:700 18px Rubik;color:#c9c0c7}
+.pill{position:absolute;left:50%;top:92px;transform:translateX(-50%);border:2px solid #ffe14d66;color:#ffe14d;border-radius:999px;padding:6px 18px;font:700 17px Rubik;white-space:nowrap}
+h1{position:absolute;left:0;right:0;top:140px;text-align:center;font:800 52px/1.05 Rubik;letter-spacing:-.02em}
+h1 u{text-decoration:none;color:#ffe14d}
+.grid{position:absolute;left:90px;right:90px;top:262px;display:grid;gap:18px}
+.c{height:112px;border-radius:18px;background:#211b25;border:2px solid #2f2733;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:0 14px;transition:none}
+.c .k{width:44px;height:44px;border-radius:12px;background:#2f2733;display:grid;place-items:center;font:800 18px Rubik;color:#8a8090}
+.c b{font:700 19px/1.15 Rubik;color:#9a909f}
+.c small{display:block;font:700 12px Rubik;color:#6f6575;margin-bottom:3px}
+.c.on{border-color:#ffe14d;background:#2b2230}
+.c.on b{color:#fff}
+.c.ok .k{background:#ff3d2e;color:#fff}
+.c.ok b{color:#fff}
+.sub{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.72);border-radius:14px;padding:10px 22px;font:700 28px Rubik;white-space:nowrap}
+.sub span{color:#fff}.sub em{font-style:normal;color:#ffe14d}
+</style></head><body>
+<div id="stars"></div>
+<div class="rec"><i></i><span id="tc">REC 00:00</span></div><div class="brand">Claude-қа тапсыр</div>
+<div class="pill" id="pill"></div><h1 id="h1"></h1><div class="grid" id="grid"></div><div class="sub" id="sub"></div>
+<script>
+let D;
+function setup(d){D=d;let s='';let r=7;for(let i=0;i<60;i++){r=r*16807%2147483647;const x=r%1280;r=r*16807%2147483647;const y=r%720;r=r*16807%2147483647;const z=1+r%2;s+=`<i class="st" style="left:${x}px;top:${y}px;width:${z}px;height:${z}px;opacity:${.2+(r%50)/100}"></i>`}
+ document.getElementById('stars').innerHTML=s;
+ document.getElementById('pill').textContent=d.n+'-сабақ · бұл сабақта';
+ const w=d.title.split(' ');document.getElementById('h1').innerHTML=w.slice(0,-1).join(' ')+' <u>'+w[w.length-1]+'</u>';
+ const n=d.cards.length,cols=n<=3?n:n===4?2:n<=6?3:4;const g=document.getElementById('grid');g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+ g.style.left=g.style.right=(n<=2?'220px':'90px');
+ g.innerHTML=d.cards.map((c,i)=>`<div class="c" id="c${i}"><span class="k">${String(i+1).padStart(2,'0')}</span><div><b>${c}</b></div></div>`).join('');
+ // chunk subtitles
+ const ch=[];let cur=[];d.words.forEach(w=>{cur.push(w);if(cur.length>=4||/[.,:!?]$/.test(w.w)){ch.push(cur);cur=[]}});if(cur.length)ch.push(cur);D.ch=ch;}
+function draw(t){
+ document.getElementById('tc').textContent='REC 00:'+String(Math.floor(t)).padStart(2,'0');
+ const h=document.getElementById('h1'),gr=document.getElementById('grid');
+ const a=Math.min(1,t/.5);h.style.opacity=a;h.style.transform=`translateY(${(1-a)*20}px)`;
+ D.cards.forEach((c,i)=>{const el=document.getElementById('c'+i);const st=D.segt[i+1],en=D.segt[i+2]??D.dur;
+  const app=Math.min(1,Math.max(0,(t-.3-i*.08)/.4));el.style.opacity=.25+.75*app;el.style.transform=`translateY(${(1-app)*16}px)`;
+  el.classList.toggle('on',t>=st&&t<en);el.classList.toggle('ok',t>=st+.25);
+  el.querySelector('.k').textContent=t>=st+.25?'✓':String(i+1).padStart(2,'0');
+  if(t>=st&&t<st+.3){const s=1+.06*Math.sin((t-st)/.3*Math.PI);el.style.transform=`scale(${s})`}});
+ const sub=document.getElementById('sub');const c=D.ch.find((c,i)=>t>=c[0].s-.05&&(i===D.ch.length-1?t<=D.dur+.6:t<D.ch[i+1][0].s));
+ if(c){sub.style.display='block';sub.innerHTML=c.map(w=>t>=w.s?`<em>${w.w}</em>`:`<span>${w.w}</span>`).join(' ')}else sub.style.display='none';
+}
+</script></body></html>

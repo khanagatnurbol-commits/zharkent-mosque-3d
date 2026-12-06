@@ -144,6 +144,9 @@ h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
 .pv h5{margin:0;font:800 14px/1.1 Rubik,sans-serif;color:#1f2a5c}
 .pv h5 u{text-decoration:none;color:#e8b54a}
 .pv svg{height:110px;width:100%}
+.iv{margin:18px 0 0;background:var(--dark);border-radius:22px;padding:8px;box-shadow:0 10px 30px rgba(20,16,22,.18)}
+.iv video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#141016}
+.iv figcaption{color:#c9c0c7;font-size:14px;padding:8px 8px 4px}
 .done{margin-top:26px;border-radius:26px;background:var(--dark);color:#fff;padding:clamp(20px,3vw,30px)}
 .done h2{font-size:34px}
 .done ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
@@ -241,6 +244,28 @@ const L=[
   sl:[[scr('',`${me('ортаны дайында',1)}${th('Remotion, қаріптер, ffmpeg орнатылып жатыр…')}${cl('Орта дайын ✓ Енді видео тақырыбын жазыңыз.')}`),'«ортаны дайында» деп жіберіңіз.']]}
  ],done:['Zip файлдар жүктелді','Плагиндер қосулы','Орта дайын']},
 
+{id:'gh',tab:'GitHub репозиторий',t:'GitHub репозиторийін қосу',lead:'Репозиторий — видеоларыңыз бен шаблондарыңыз сақталатын бұлттағы папка. Claude онымен өзі жұмыс істейді: файлдарды жасап, сақтап, GitHub-қа жібереді.',time:'15 минут',a:'l7',
+ steps:[
+ {h:'Неге GitHub керек',p:'Claude Code бұлттағы уақытша компьютерде жұмыс істейді. Сессия жабылған соң ол компьютер өшіріледі. GitHub-қа жіберілген файлдар ғана сақталып қалады.',tips:[['warn','Видео, сценарий, стиль файлдарын әр сессия соңында GitHub-қа жіберуді сұраңыз. Әйтпесе олар жоғалады.']],
+  sl:[[scr('Қалай жұмыс істейді',`${row('☁','Claude бұлт компьютері',{em:'уақытша'})}${row('⇅','git push → GitHub',{em:'жіберу',tap:1})}${row('▣','Репозиторий',{em:'тұрақты'})}`),'Claude файлдарды жасайды, сосын оларды репозиторийге жібереді.']]},
+ {h:'GitHub аккаунтын ашыңыз',p:'<b>github.com</b> сайтына кіріп, email арқылы тегін тіркеліңіз. Пайдаланушы атыңызды (username) есте сақтаңыз.',
+  sl:[[scr('github.com',`${fld('Email','siz@mail.kz')}${fld('Password','••••••••')}${fld('Username','nurik-video',1)}${btn('Create account')}`),'Email, құпиясөз, пайдаланушы атын енгізіп, <b>Create account</b> басыңыз.']]},
+ {h:'Репозиторий жасаңыз',p:'Видеоларыңызға бір жеке (Private) репозиторий жасаңыз. Оны GitHub-та өзіңіз жасай аласыз немесе Claude-тан сұрай аласыз.',copy:'GitHub-та «menin-videolarym» деген жеке (private) репозиторий жаса да, осы сессияға қос.',
+  sl:[[scr('New repository',`${fld('Repository name','menin-videolarym')}${plan('Private','Тек сіз көресіз',1)}${plan('Public','Бәрі көреді')}${btn('Create repository',1)}`),'Атау беріп, <b>Private</b> таңдап, <b>Create repository</b> басыңыз.']]},
+ {h:'Claude-ты GitHub-қа қосыңыз',p:'Claude репозиторийге кіре алуы үшін GitHub-ты бір рет байлайсыз және Claude GitHub App-ты орнатасыз.',tips:[['','App орнатқанда «Only select repositories» таңдап, тек видео репозиторийіңізді белгілесеңіз, қауіпсізірек.']],
+  sl:[[scr('Code',`${cl('Репозиторийлермен жұмыс істеу үшін GitHub-ты қосыңыз.')}${btn('Connect GitHub',1)}`),'Claude → <b>Code</b> бөлімінде <b>Connect GitHub</b> басыңыз.'],
+      [scr('GitHub',`${row('🔐','Claude рұқсат сұрайды')}${btn('Authorize',1)}`),'GitHub бетінде <b>Authorize</b> басыңыз.'],
+      [scr('Install Claude',`${plan('Only select repositories','menin-videolarym',1,1)}${plan('All repositories','Барлығы')}${btn('Install')}`),'Видео репозиторийін белгілеп, <b>Install</b> басыңыз.']]},
+ {h:'Репозиториймен сессия ашыңыз',p:'Code бөлімінде жаңа тапсырма бастағанда репозиторийді таңдайсыз. Claude оны бұлт компьютеріне көшіріп, ішінде жұмыс істейді.',
+  sl:[[scr('Code',`${row('▣','nurik-video/menin-videolarym',{em:'main',tap:1})}${row('▣','nurik-video/shablondar',{em:'main'})}`,inp('ортаны дайында')),'Тізімнен репозиторийді таңдап, тапсырманы жазыңыз.'],
+      [scr('',`${me('ортаны дайында')}${th('Репозиторий көшірілді · claude/... бұтағы')}${cl('Орта дайын ✓ Видео файлдары осы репозиторийге сақталады.')}`),'Claude жұмысты өз бұтағында (branch) жүргізеді.']]},
+ {h:'Сақтап, GitHub-қа жіберіңіз',p:'Видео дайын болған соң Claude-тан файлдарды сақтап жіберуді сұраңыз. Ол коммит жасап, оны GitHub-қа «push» етеді.',copy:'Видеоны, сценарийді және стиль файлдарын осы репозиторийге сақтап, GitHub-қа жібер.',tips:[['warn','API кілттері репозиторийге ешқашан жазылмайды: олар тек орта баптауларында тұрады. Claude-тан кілтті файлға жазуды сұрамаңыз.']],
+  sl:[[scr('',`${me('Видеоны сақтап, GitHub-қа жібер',1)}${th('git commit · git push')}${cl('Жіберілді ✓ claude/... бұтағында 4 файл: reels.mp4, script.md, style.md, voice.mp3')}`),'Claude қай бұтаққа, қандай файлдар жібергенін айтады.'],
+      [scr('GitHub',`${row('⑂','claude/... бұтағы',{em:'жаңа',tap:1})}${row('🎬','reels.mp4',{em:'3,3 МБ'})}${row('📄','script.md')}${row('🎨','style.md')}`),'GitHub-та бұтақты ашып, файлдарды көріңіз.']]},
+ {h:'Шаблон репозиторийлерін қосыңыз',p:'Курстың дайын шаблондары бөлек репозиторийде тұрады. Оны сессияға қосып, Claude-қа сол шаблонмен видео жасауды айтасыз.',copy:'«nurik-video/shablondar» репозиторийін осы сессияға қос. Ондағы Reels шаблонымен жаңа видео жаса.',
+  sl:[[scr('',`${me('shablondar репозиторийін қос',1)}${th('Репозиторий қосылды')}${cl('Шаблондар: reels-intro, subtitle-gold, final-card. Қайсысымен бастаймыз?')}`),'Claude шаблондар тізімін көрсетіп, таңдауды сұрайды.']]}
+ ],done:['GitHub аккаунты','Жеке репозиторий','Claude қосылды','Файлдар сақталды']},
+
 {id:'s4',tab:'4. ElevenLabs дауыс',t:'Өз дауысыңызды қосу',lead:'Видеодағы диктор — сіздің өз дауысыңыз. Оны ElevenLabs сервисінде бір рет клондайсыз, кілтті Claude-қа қауіпсіз байлайсыз.',time:'10 минут',a:'l4',
  steps:[
  {h:'ElevenLabs-қа тіркеліңіз',p:'<b>elevenlabs.io</b> сайтына кіріп тіркеліңіз. Дауысты клондау үшін ең кемі Starter тарифі керек (шамамен айына 5 доллар; бағасы өзгеруі мүмкін).',
@@ -303,13 +328,14 @@ const L=[
 const main=document.getElementById('main'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
 let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem('ls-done')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ls-done',JSON.stringify([...doneSet]))}catch(e){}};
-const HERO={s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4',s6:'char'};
+const HERO={gh:'git',s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4',s6:'char'};
 const heroSVG=k=>{
   const ph='<rect x="-46" y="-80" width="92" height="160" rx="16" fill="#141016"/><rect x="-38" y="-70" width="76" height="140" rx="10" fill="#fff"/>';
   const art={phone:ph+'<rect x="-30" y="-58" width="44" height="12" rx="6" fill="#ece6e2"/><rect x="-14" y="-40" width="44" height="12" rx="6" fill="#ff3d2e"/><rect x="-30" y="-22" width="52" height="12" rx="6" fill="#ece6e2"/>',
     card:'<rect x="-80" y="-50" width="160" height="100" rx="14" fill="#141016"/><rect x="-62" y="-28" width="30" height="22" rx="4" fill="#ffe14d"/><rect x="-62" y="18" width="90" height="10" rx="5" fill="#fff"/><text x="40" y="-12" fill="#ff3d2e" font-family="Rubik" font-weight="800" font-size="22">PRO</text>',
     zip:'<rect x="-50" y="-60" width="100" height="120" rx="12" fill="#141016"/><path d="M-6 -60v14h12v-14M-6 -42h12v10h-12zM-6 -28h12v10h-12z" fill="#ffe14d"/><rect x="-30" y="20" width="60" height="22" rx="6" fill="#ff3d2e"/><text x="0" y="36" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="700" font-size="13">ZIP</text>',
     mic:'<rect x="-22" y="-70" width="44" height="80" rx="22" fill="#141016"/><path d="M-40 -10a40 40 0 0080 0" stroke="#141016" stroke-width="8" fill="none"/><rect x="-4" y="30" width="8" height="30" fill="#141016"/>'+Array.from({length:9},(_,i)=>`<rect x="${70+i*12}" y="${-6-((i*37)%5)*8}" width="6" height="${12+((i*37)%5)*16}" rx="3" fill="#ff3d2e"/><rect x="${-124+i*12}" y="${-6-((i*53)%5)*8}" width="6" height="${12+((i*53)%5)*16}" rx="3" fill="#ff3d2e"/>`).join(''),
+    git:'<circle cx="-60" cy="-50" r="16" fill="#141016"/><circle cx="-60" cy="50" r="16" fill="#141016"/><circle cx="60" cy="0" r="16" fill="#ff3d2e"/><path d="M-60 -34V34M-60 -20 Q-60 0 44 0" stroke="#141016" stroke-width="8" fill="none"/><rect x="80" y="-70" width="80" height="56" rx="10" fill="#141016"/><path d="M96 -50h48M96 -36h30" stroke="#ffe14d" stroke-width="6"/>',
     char:'<g transform="translate(-110,-80) scale(1.05)">'+fig({pose:'joy',gl:1}).replace('<svg ','<svg width="100" height="150" ')+'</g><g transform="translate(20,-40)"><path d="M10 40 Q0 0 40 0 Q90 0 90 40 Q90 70 60 66 Q48 64 44 76 Q36 92 20 80 Q10 70 10 40Z" fill="#fff"/><circle cx="34" cy="22" r="8" fill="#ff3d2e"/><circle cx="58" cy="16" r="8" fill="#1f2a5c"/><circle cx="74" cy="34" r="8" fill="#e8b54a"/><circle cx="30" cy="46" r="8" fill="#2f9e6b"/></g>',
     mp4:ph+'<path d="M-38 30 L-10 0 L12 22 L24 10 L38 26 V70 H-38Z" fill="#7fc79a"/><circle cx="20" cy="-30" r="10" fill="#ffb84d"/><circle cx="0" cy="-6" r="16" fill="#141016"/><path d="M-5 -14 L9 -6 L-5 2Z" fill="#fff"/><rect x="40" y="30" width="56" height="26" rx="13" fill="#ff3d2e"/><text x="68" y="48" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="800" font-size="14">MP4</text>'};
   return `<svg viewBox="-200 -105 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle r="96" fill="#fff6c9"/><path d="M-150 -60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff3d2e"/><g transform="translate(0,4)">${art[k]}</g></svg>`;
@@ -318,14 +344,15 @@ const heroSVG=k=>{
 const render=id=>{
   const i=Math.max(0,L.findIndex(l=>l.id===id)),l=L[i];
   au.pause();
-  tabs.innerHTML=L.map(x=>`<a href="#${x.id}" class="${x.id===l.id?'on':''} ${doneSet.has(x.id)?'done':''}">${esc(x.tab)}</a>`).join('');
+  tabs.innerHTML=L.map(x=>`<a href="#${x.id}" class="${x.id===l.id?'on':''} ${doneSet.has(x.id)?'done':''}">${L.indexOf(x)+1}. ${esc(x.tab.replace(/^\d+\.\s*/,''))}</a>`).join('');
   document.getElementById('ttl').textContent=`${i+1}-сабақ`;
   document.getElementById('prog').textContent=`${doneSet.size} / ${L.length} сабақ өтілді`;
   main.innerHTML=`<span class="badge">${i+1}-сабақ</span>
   <div class="hero">${heroSVG(HERO[l.id])}</div>
   <h1>${l.t}</h1><p class="lead">${l.lead}</p>
   <div class="meta"><span>⏱ ${l.time}</span><span>${l.steps.length} қадам</span></div>
-  <div class="aud"><button class="play" id="pb" aria-label="Аудио түсіндірмені ойнату"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l13 8-13 8z" fill="#fff"/></svg></button><div><b>Аудио түсіндірме · тыңдаңыз</b><div class="bar" id="bar"><i id="bf"></i></div><div class="tm" id="tm">0:00</div></div></div>
+  <figure class="iv"><video src="video/${l.id}.mp4" poster="video/${l.id}.jpg" controls playsinline preload="none" aria-label="Сабаққа кіріспе видео"></video><figcaption>Кіріспе видео · бұл сабақта не істейміз</figcaption></figure>
+  <div class="aud"><button class="play" id="pb" aria-label="Аудио түсіндірмені ойнату"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l13 8-13 8z" fill="#fff"/></svg></button><div><b>Толық аудио түсіндірме · тыңдаңыз</b><div class="bar" id="bar"><i id="bf"></i></div><div class="tm" id="tm">0:00</div></div></div>
   ${l.steps.map((s,j)=>`<section class="step"><div class="sn">${String(j+1).padStart(2,'0')}</div><h2>${s.h}</h2><p>${s.p}</p>
     ${(s.tips||[]).map(t=>`<div class="tip ${t[0]}"><span>${t[1]}</span></div>`).join('')}
     ${s.copy?`<div class="copy"><p>${esc(s.copy)}</p><button class="cp" data-t="${esc(s.copy)}">⧉ Көшіру</button></div>`:''}
