@@ -119,6 +119,8 @@ h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
 @keyframes pulse{from{transform:scale(.5);opacity:.8}to{transform:scale(1.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dot::after{animation:none}}
 .g6{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.sub3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sub3>div{position:relative;height:150px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px 26px;overflow:hidden}.sub3>div:before{content:"";position:absolute;left:50%;top:34px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 46px 0 14px rgba(255,255,255,.28)}.sub3 b{position:relative;font:800 10px Inter,sans-serif;text-align:center;line-height:1.15}.sub3 small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:700 9px Inter,sans-serif;color:#fff}.sub3 .on{outline:3px solid #ffe14d}
+.cl s{color:#d23b2e;background:#fde4e0;text-decoration:line-through;border-radius:4px;padding:0 2px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .fc{position:relative;border-radius:10px;padding:5px 4px 4px;display:grid;justify-items:center;gap:2px;font:700 9.5px Inter,sans-serif;text-align:center}
 .fc b{justify-self:start;font:800 8px/1.1 Rubik,sans-serif;text-align:left}
@@ -227,6 +229,7 @@ const poses=(tap,gl)=>`<div class="g3">${[['#fdecd2','Тұрған','stand'],['#
 const sw=(tap)=>`<div class="swc"><small>Менің стилім</small><div class="sw">${['#e8b54a','#1f2a5c','#fbf3e0'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><p><b>Қаріп:</b> Rubik 800 / Inter</p><p><b>Фон:</b> кілегей, жұмсақ градиент</p><p><b>Қозғалыс:</b> баяу, жұмсақ</p>${tap?D:''}</div>`;
 const hk=(n,k,t,on)=>`<div class="hk${on?' on':''}"><small>${n} · ${k}</small>${t}${on?D:''}</div>`;
 const dlc=(f,t,d)=>`<div class="dlc"><div><b>${t}</b><small>${d}</small></div><button class="dl" data-f="${f}" type="button">⤓ Жүктеу</button></div>`;
+const sub3=tap=>`<div class="sub3">${[['#2b4a7a','<b style="color:#fff;text-shadow:0 0 3px #000">бүгін<br>бауырсақ</b>','1-нұсқа'],['#a8643a','<b style="background:#141016;color:#fff;padding:3px 5px;border-radius:4px">бүгін <span style="color:#ffd23a">бауырсақ</span></b>','2-нұсқа'],['#2f7a58','<b style="color:#ffe14d;font-size:13px;text-shadow:0 0 3px #000,0 0 3px #000">БАУЫРСАҚ</b>','3-нұсқа']].map((c,i)=>`<div class="${tap===i?'on':''}" style="background:${c[0]}">${c[1]}<small>${c[2]}</small>${tap===i?D:''}</div>`).join('')}</div>`;
 const vid=(t,tap)=>`<div class="ph"><div class="sc"><div class="vid"><h4>${t}</h4><div class="pl">▶${tap?D:''}</div><div class="vb">▶<i></i>0:05 / 0:15</div></div></div></div>`;
 
 const L=[
@@ -364,13 +367,36 @@ const L=[
   sl:[[scr('',`${me('ортаны дайында, сосын монтаж старт',1)}${th('Құралдар орнатылып жатыр…')}`),'Хабарламаны жіберіңіз.']]},
  {h:'Чек-листті тексеріңіз',p:'Claude не дайын екенін ✓ белгісімен көрсетеді, сосын 6 секундтық тест видеоны кесіп, қазақша субтитр қосады. Кадрда <b>Қ Ә Ғ Ң Ө Ұ Ү І Һ</b> әріптері дұрыс шықса, бәрі дайын.',pre:'✓ ffmpeg\n✓ faster-whisper — қазақша транскрипция\n✓ auto-editor — үнсіз жерлерді кесу\n✓ Субтитр шрифті\n✓ Тест: 6,0 с → 4,6 с, субтитр дайын',tips:[['','Бірдеңе ✗ болса, Claude себебін және не істеу керегін жазады. Плагин ✗ болса, 1-қадамға оралыңыз.']],
   sl:[[`<div class="ph"><div class="sc" style="background:#1f3a5c"><video src="video/montage-test.mp4" poster="video/montage-test.jpg" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div></div>`,'Тест кадры: қазақша субтитр. Осы бетте нақты тест нәтижесі тұр.']]}
- ],done:['montage-start скиллі','Монтаж құралдары','Плагиндер','Тест видео'],next:'өз видеоңызды монтаждап, субтитр қосамыз.'}
+ ],done:['montage-start скиллі','Монтаж құралдары','Плагиндер','Тест видео'],next:'өз видеоңызды монтаждап, субтитр қосамыз.'},
+{id:'vm',tab:'Өз видеоңды монтаждау',t:'Өз видеоңды монтаждау',lead:'Телефонға түсірген видеоңызды Claude-қа жібересіз. Ол үзілістер мен артық сөздерді кесіп, қазақша субтитр қосады да, Reels форматында қайтарады. Алдымен файл өлшемінің шектеулерін білейік. 8 қадам, шамамен 15 минут.',time:'15 минут',a:'l9',
+ steps:[
+ {h:'Алдымен шектеулерді біліңіз',p:'Claude қолданбасында чатқа бір файлды шамамен <b>30 МБ</b>-қа дейін ғана салуға болады. Телефон видеосы тез үлкейеді: 4K видеоның бір минуты бірнеше жүз мегабайт болады. Сондықтан видеоның көлеміне қарай жолды таңдаңыз.',pre:'1 минут видео (iPhone, HEVC):\n1080p · 30 к/с  →  ~40 МБ\n1080p · 60 к/с  →  ~90 МБ\n4K · 30 к/с     → ~170 МБ\n4K · 60 к/с     → ~400 МБ\n\n≤ 30 МБ  → чатқа тікелей · 3\n> 30 МБ  → Google Drive  · 4\nұзақ/көп → компьютер    · 5',tips:[['','Монтаж бір видео үшін 3 минутқа дейін ыңғайлы. Транскрипция шамамен видео ұзақтығындай уақыт алады. Ұзақ видеоны бөліктерге бөліп жіберіңіз.'],['warn','<b>Сессия уақытша.</b> Claude-тың жұмыс ортасы біраз уақыттан кейін тазаланады. Дайын видеоны бірден телефонға сақтап алыңыз.']]},
+ {h:'Камераны дұрыс баптаңыз',p:'Түсірмес бұрын бір рет баптап қойыңыз: видео кішірек болады, түстері өңдеуден кейін де бұзылмайды.',tips:[['','<b>Android:</b> Камера → ⚙ → Видео өлшемі → <b>FHD 1080p</b>, 30 к/с. HDR10+ видеоны өшіріңіз.'],['','Микрофонды жақын ұстаңыз, тыныш бөлмеде түсіріңіз. Дыбыс таза болса, транскрипция да дәл болады.']],
+  sl:[[scr('Настройки → Камера',`${row('▦','Форматы',{em:'Высокая эффективность',tap:1})}${row('🎥','Запись видео',{em:'1080p, 30 к/с'})}`),'<b>Форматы</b> → <b>Высокая эффективность</b> (HEVC). Видео 1,5 есе кішірейеді.'],
+      [scr('Запись видео',`${row('○','4K, 60 к/с')}${row('●','1080p HD, 30 к/с',{tap:1})}${row('◐','Видео HDR',{em:'выкл'})}`),'<b>1080p, 30 к/с</b> таңдап, <b>Видео HDR</b> өшіріңіз: HDR түстері монтаждан кейін бозарып кетеді.']]},
+ {h:'Кіші видео: чатқа тікелей',p:'Жобадағы жаңа чатта алдымен «ортаны дайында, сосын монтаж старт» деп жіберіңіз. Сосын <b>«+»</b> → <b>Фото</b> бөлімінен видеоны таңдап, мына промптты жіберіңіз.',copy:'Осы видеоны монтажда: үзілістер мен артық сөздерді кес, қазақша субтитр қос, Reels форматында (1080×1920) жасап бер. Алдымен кесу жоспарын көрсет.',
+  sl:[[scr('Добавить',`${row('📷','Камера')}${row('🖼','Фото',{tap:1})}${row('📎','Добавить файлы')}`),'<b>«+»</b> басып, <b>Фото</b> бөлімінен видеоны таңдаңыз.'],
+      [scr('',`${file('video.mp4','24 МБ')}${me('Осы видеоны монтажда: үзілістер мен артық сөздерді кес, қазақша субтитр қос…',1)}${th('Видеоны тыңдап жатырмын…')}`),'Промптты қойып, жіберіңіз.']]},
+ {h:'Үлкен видео: Google Drive арқылы',p:'30 МБ-тан үлкен болса, видеоны Google Drive-қа салып, <b>сілтемесін</b> жібересіз. Claude файлды сілтеме бойынша өзі жүктеп алады. Скиллдегі fetch.sh осы үшін жазылған.',copy:'Мына Google Drive сілтемесіндегі видеоны жүктеп ал да монтажда: үзілістер мен артық сөздерді кес, қазақша субтитр қос, Reels форматында жаса. Алдымен кесу жоспарын көрсет.\n[СІЛТЕМЕ]',tips:[['warn','<b>Қол жеткізу ашық болуы керек.</b> «Доступ ограничен» күйінде Claude файлды көрмейді. Монтаж біткен соң қайта жабуға болады.'],['','Claude «желі бұғатталды (403)» десе: claude.ai/code → ортаның баптаулары → Сеть бөліміне <b>drive.google.com</b> және <b>drive.usercontent.google.com</b> қосыңыз.']],
+  sl:[[scr('Google Drive',`${btn('＋ Жаңа',1)}${row('⤒','Загрузить')}${row('📁','Менің файлдарым')}`),'Drive қолданбасында <b>＋</b> → <b>Загрузить</b> → видеоны таңдаңыз.'],
+      [scr('video.mp4',`${row('👥','Открыть доступ')}${row('🔗','Настройки доступа',{tap:1})}${row('⤓','Скачать')}`),'Файлдың <b>⋮</b> мәзірінен <b>Настройки доступа</b> ашыңыз.'],
+      [scr('Доступ',`${fld('Общий доступ','Все, у кого есть ссылка',1)}${btn('🔗 Копировать ссылку')}`),'<b>Все, у кого есть ссылка</b> таңдап, сілтемені көшіріңіз.'],
+      [scr('',`${me('Мына Google Drive сілтемесіндегі видеоны жүктеп ал да монтажда… drive.google.com/file/d/…',1)}${cl('✓ Жүктелді: video.mp4 · 180 МБ · 2 мин 40 с')}`),'Промпт пен сілтемені бірге жіберіңіз. Claude файлды жүктеп, өлшемін айтады.']]},
+ {h:'Ұзақ видео немесе көп файл: компьютер',p:'Видео ұзақ болса немесе бірнеше файл болса, компьютерден жасаған ыңғайлы. Браузерде <b>claude.ai</b> ашып, файлды чатқа апарып тастайсыз. Ал <b>Claude Code</b> компьютердегі папкамен тікелей жұмыс істегенде файл чатқа жүктелмейді, сондықтан өлшем шектеуі жоқ.',tips:[['','Компьютерде бастаған чат телефонда да ашылады: жоспарды телефоннан «ок» деп бекітіп, дайын видеоны телефоннан жүктей бересіз.'],['','Claude Code-та жоба папкасын ашып: «video папкасындағы барлық mp4-ті монтажда» десеңіз, бәрін кезекпен өңдейді.']]},
+ {h:'Монтаж жоспарын бекітіңіз',p:'Claude видеоны мәтінге айналдырады да, нені кесетінін көрсетеді: сызылған сөздер мен үзілістер кесіледі. Келіссеңіз, «ок» деңіз. Бірдеңені қалдырғыңыз келсе, соны жазыңыз.',copy:'ок',tips:[['','Транскрипцияны Claude тегін Whisper арқылы жасайды. ElevenLabs символдары жұмсалмайды.'],['','Whisper кейде әріпті қате естиді. Claude мәтінді түзетеді, бірақ уақыттары өзгермейді. Субтитр дауыспен бірге шығады.']],
+  sl:[[scr('',`${me('🎬 video.mp4 · Монтажда')}${cl('<b style="font:700 10px Inter;color:#2f9e6b">МӘТІН</b><br>Сәлеметсіз бе! <s>ээ…</s> Бүгін үйде бауырсақ <s>[2 с үзіліс]</s> пісіреміз. <s>Бүгін үйде…</s> Бізге ұн керек.')}`),'Сызылғандары кесіледі: паразит сөздер, қайталау, ұзақ үзіліс.']]},
+ {h:'Үлгі видео бойынша монтаж',p:'Біреудің Reels монтажы ұнаса, сол видеоны да қоса жіберіңіз. Claude одан тек тәсілді алады: субтитр түрі, кесу жылдамдығы, зум, басындағы хук.',copy:'Бірінші видео — үлгі, екіншісі — менің видеом. Менің видеомды үлгідегідей монтажда: субтитр стилі, кесу жылдамдығы, зум мен басындағы хук сондай болсын. Алдымен үлгіден не алатыныңды тізіп көрсет.',tips:[['warn','Үлгінің кадрлары мен музыкасы сіздің видеоңызға қосылмайды: ол бөтен адамның еңбегі.']]},
+ {h:'Субтитр стилін таңдап, видеоны алыңыз',p:'Claude субтитрдің 3 нұсқасын нақты кадрмен көрсетеді. Ұнағанының нөмірін жазыңыз. Сосын Claude монтажды жинап, MP4 жібереді. Оны ашып, <b>Скачать</b> басыңыз.',copy:'2-нұсқа ұнады. Негізгі сөздерді алтын түспен ерекшеле.',tips:[['','MP4 25 МБ-тан үлкен болса, Claude сығылған екінші нұсқасын да ұсынады. Instagram-ға екеуі де жарайды.']],
+  sl:[[scr('',`${cl('Субтитрдің 3 нұсқасы. Қайсысы ұнайды?')}${sub3(1)}${me('2-нұсқа ұнады')}`),'Ұнаған нұсқаның нөмірін жазыңыз.'],
+      [scr('',`${file('final.mp4','1080×1920 · 24 с · 6 МБ',1)}${cl('✓ Кесілді: 26,5 с → 24,1 с<br>✓ Субтитр дауыспен бірге<br>✓ Қазақ әріптері тексерілді')}`),'Файлды басып ашыңыз да, <b>Скачать</b> басыңыз.'],
+      [`<div class="ph"><div class="sc" style="background:#1f3a5c"><video src="video/vm-demo.mp4" poster="video/vm-demo.jpg" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div></div>`,'Осы скиллмен жасалған нақты нәтиже: кесу + 2-стиль субтитр.']]}
+ ],done:['Шектеулер','Видео жіберілді','Монтаж жоспары','Субтитр','Дайын MP4'],next:'жаңа сабақ жақында.'}
 ];
 
 const main=document.getElementById('main'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
 let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem('ls-done')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ls-done',JSON.stringify([...doneSet]))}catch(e){}};
-const HERO={mt:'cut',gh:'git',s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4',s6:'char'};
+const HERO={vm:'mp4',mt:'cut',gh:'git',s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4',s6:'char'};
 const heroSVG=k=>{
   const ph='<rect x="-46" y="-80" width="92" height="160" rx="16" fill="#141016"/><rect x="-38" y="-70" width="76" height="140" rx="10" fill="#fff"/>';
   const art={phone:ph+'<rect x="-30" y="-58" width="44" height="12" rx="6" fill="#ece6e2"/><rect x="-14" y="-40" width="44" height="12" rx="6" fill="#ff3d2e"/><rect x="-30" y="-22" width="52" height="12" rx="6" fill="#ece6e2"/>',
@@ -465,8 +491,8 @@ const render=id=>{
     ${s.dl?`<div class="dlb"><p>Алдымен файлды телефонға жүктеп алыңыз</p>${s.dl.map(d=>dlc(d[0],d[1],d[2])).join('')}<p class="dlm" hidden></p></div>`:''}
     ${s.pre?`<pre class="chk">${esc(s.pre)}</pre>`:''}
     ${s.copy?`<div class="copy"><p>${esc(s.copy)}</p><button class="cp" data-t="${esc(s.copy)}">⧉ Көшіру</button></div>`:''}
-    <div class="rail">${s.sl.map((x,k)=>`<div class="sl">${x[0]}<div class="cap"><i>${k+1}</i><span>${x[1]}</span></div></div>`).join('')}</div>
-    ${s.sl.length>1?`<p class="hint">${s.sl.length} экранды солға сырғытып көріңіз →</p>`:''}</section>`).join('')}
+    ${s.sl?`<div class="rail">${s.sl.map((x,k)=>`<div class="sl">${x[0]}<div class="cap"><i>${k+1}</i><span>${x[1]}</span></div></div>`).join('')}</div>`:''}
+    ${s.sl&&s.sl.length>1?`<p class="hint">${s.sl.length} экранды солға сырғытып көріңіз →</p>`:''}</section>`).join('')}
   <div class="done"><h2>Дайын!</h2><ul>${l.done.map(d=>`<li>${d}</li>`).join('')}</ul>
    <p>${i<L.length-1?`<b>Келесі сабақ:</b> ${esc(L[i+1].t)}.`:`<b>Келесі сабақ:</b> ${l.next}`}</p></div>
   <div class="nav"><button id="pv" ${i===0?'disabled':''}>← Алдыңғы</button><button class="nx" id="nx">${i<L.length-1?'Өттім, келесі сабақ →':'Өттім ✓'}</button></div>`;

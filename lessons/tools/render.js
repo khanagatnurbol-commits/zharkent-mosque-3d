@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn}=requ
 const dir='/tmp/claude-0/s/897611222371/scratchpad/intro',out='/home/user/zharkent-mosque-3d/lessons/video';fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch();
  const lp=await b.newPage({viewport:{width:900,height:900}});const meta={};
- const order=['s1','s2','s3','gh','s4','s5','s6'];
+ const order=['s1','s2','s3','gh','s4','s5','s6','mt','vm'];
  for(const id of order){await lp.goto('file:///home/user/zharkent-mosque-3d/lessons/index.html#'+id);await lp.waitForTimeout(300);
   meta[id]=await lp.evaluate(()=>({title:document.querySelector('h1').textContent,cards:[...document.querySelectorAll('.step h2')].map(h=>h.textContent)}));}
  const p=await b.newPage({viewport:{width:1280,height:720}});await p.goto('file://'+dir+'/frame.html');await p.waitForTimeout(1500);
