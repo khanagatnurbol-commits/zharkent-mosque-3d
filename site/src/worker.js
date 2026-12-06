@@ -190,7 +190,7 @@ export default {
 
     const u = await session(req, env);
     if (!u) {
-      if (p === '/' || p === '/index.html') return html(landingPage(await cfg(env)));
+      if (p === '/' || p === '/index.html') return html(landingPage(await cfg(env), url.origin));
       if ((req.headers.get('accept') || '').includes('text/html')) return redirect('/');
       return new Response('Unauthorized', { status: 401, headers: { 'cache-control': 'no-store' } });
     }

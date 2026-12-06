@@ -34,7 +34,7 @@ const LANGJS = `<script>document.querySelectorAll('.lang button').forEach(b=>b.o
 const TOP = right => `<header class="top"><div class="topb"><a class="brand" href="/"><span class="rec"></span>${B('Claude-қа тапсыр', 'Поручи Claude')}</a>
 <div style="display:flex;gap:8px;align-items:center"><div class="lang"><button data-l="kk" type="button">Қаз</button><button data-l="ru" type="button">Рус</button></div>${right || ''}</div></div></header>`;
 
-export function landingPage(c) {
+export function landingPage(c, origin = '') {
   const wa = digits(c.wa);
   const msgKk = `Сәлеметсіз бе! «Claude-қа тапсыр» курсына ${c.price} ₸ төледім, чекті жіберіп отырмын. Атым: `;
   const msgRu = `Здравствуйте! Я оплатил(а) курс «Поручи Claude» — ${c.price} ₸, отправляю чек. Меня зовут: `;
@@ -49,6 +49,10 @@ export function landingPage(c) {
     ['✦', B('Бонус', 'Бонус'), B('Той мен іс-шараға 10 дайын шақыру стилі', '10 готовых стилей приглашений на тои и мероприятия')],
   ].map(([n, h, p]) => `<div class="mod"><b>${n}</b><div><h3>${h}</h3><p class="small">${p}</p></div></div>`).join('');
   return `${HEAD('Claude-қа тапсыр · онлайн курс')}
+<meta name="description" content="Телефоннан Claude арқылы видео жасау, монтаж және өз дауысыңыз: 13 сабақ, қазақша және орысша. Бағасы ${esc(c.price)} ₸.">
+<meta property="og:type" content="website"><meta property="og:title" content="Claude-қа тапсыр · онлайн курс">
+<meta property="og:description" content="Телефоннан видео жасау, монтаж және өз дауысыңыз · 13 сабақ · ${esc(c.price)} ₸">
+<meta property="og:image" content="${origin}/video/s1.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
 <style>
 .hero{padding:34px 0 10px}.badge{display:inline-block;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font:700 14px Rubik,sans-serif;padding:6px 14px;border-radius:999px}
 .hero h1{font-size:clamp(34px,7vw,56px);margin-top:16px}.hero h1 em{font-style:normal;color:var(--red)}.lead{color:var(--soft);font-size:18px;margin-top:14px;max-width:640px}
