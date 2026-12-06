@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude-қа тапсыр курсы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE occasion: a bold, friendly course landing page for phone viewers
+   IDEA a video editor's timeline: tracks, playhead, REC light — Claude does the cutting
+   PICTURE a phone where a one-line request turns into a finished timeline (voice, frames, subtitles)
+   COLOUR REC red #ff3d2e dominant field, ink #141016, lemon #ffe14d accent, sky #27b4d8 support
+   TYPE Rubik 800 display + Inter text
+   LAYOUT laptop: red hero with title left-top, phone+timeline right; phone: title, picture, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#141016,#f6f2ee);--soft:light-dark(#5d5560,#b9b0b8);--line:light-dark(#ece6e3,#2c2530);--card:light-dark(#faf6f3,#1d1820);--red:#ff3d2e;--redd:#d92718;--lem:#ffe14d;--sky:#27b4d8;--dark:#141016}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--red);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Rubik,sans-serif;text-decoration:none}
+.rec{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.navl{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:500}
+.navl a{text-decoration:none;opacity:.9}
+.navl a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.6vw,80px);font-weight:800}
+.hero h1 span{display:block}
+.lead{font-size:clamp(17px,1.6vw,20px);margin-top:20px;max-width:34em;color:#fff3f1}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.y{background:var(--lem);color:var(--dark);box-shadow:0 5px 0 #c9a800}
+.btn.y:hover{transform:translateY(-1px)}
+.btn.y:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a800}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-weight:600;color:#fff}
+.facts b{font:800 22px Rubik,sans-serif;display:block}
+/* phone + timeline picture */
+.stage{position:relative;display:grid;justify-items:center}
+.phone{width:min(320px,82vw);background:var(--dark);border-radius:38px;padding:12px;box-shadow:0 30px 0 -14px var(--redd),0 2px 0 rgba(255,255,255,.2) inset}
+.scr{background:#fff;color:var(--dark);border-radius:28px;overflow:hidden;font-size:14px}
+.bar{display:flex;justify-content:space-between;padding:10px 18px 6px;font-weight:600;font-size:13px}
+.chat{padding:8px 14px 14px;display:grid;gap:10px}
+.me{justify-self:end;background:var(--dark);color:#fff;padding:9px 13px;border-radius:16px 16px 4px 16px;max-width:85%}
+.cl{background:#f3eeea;padding:10px 13px;border-radius:16px 16px 16px 4px;max-width:92%}
+.steps{display:grid;gap:4px;margin-top:6px;font-size:13px}
+.steps i{font-style:normal;display:inline-block;width:18px;color:#1a9b4b;font-weight:700}
+.vid{position:relative;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(#ffcf8a,#ff7b54 55%,#4a2a5e)}
+.vid svg{position:absolute;inset:0;width:100%;height:100%}
+.sub{position:absolute;left:8px;right:8px;bottom:10px;text-align:center;font:700 14px Rubik,sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000}
+.tl{width:min(440px,100%);margin-top:-36px;position:relative;background:var(--dark);color:#fff;border-radius:18px;padding:12px 14px 14px;box-shadow:0 10px 0 -4px var(--redd)}
+.tlh{display:flex;justify-content:space-between;font-size:13px;color:#cfc6cc;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.trk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:#cfc6cc;margin-top:6px}
+.lane{position:relative;height:22px;border-radius:6px;background:#2a222d;overflow:hidden;display:flex;gap:2px}
+.clip{height:100%;border-radius:5px}
+.wave{display:flex;align-items:center;gap:2px;padding:0 4px;width:100%;background:#27b4d833}
+.wave u{flex:1;background:var(--sky);border-radius:2px}
+.ph{position:absolute;top:30px;bottom:6px;left:84px;width:2px;background:var(--lem);animation:play 6s linear infinite}
+.ph::before{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top-color:var(--lem)}
+@keyframes play{from{transform:translateX(0)}to{transform:translateX(var(--tw,300px))}}
+@media(prefers-reduced-motion:reduce){.ph{animation:none;transform:translateX(calc(var(--tw,300px)*.45))}}
+/* sections */
+.kick{font-weight:600;color:var(--red);margin-bottom:10px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.st{background:var(--card);border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start}
+.num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 20px Rubik,sans-serif;background:var(--lem);color:var(--dark)}
+.st p{color:var(--soft)}
+.st .ex{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.dark{background:var(--dark);color:#f6f2ee}
+.dark .kick{color:var(--lem)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:30px}
+.kt{border-radius:20px;padding:20px;background:#211b25;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.kt p{color:#c9c0c7;font-size:15px;margin-top:4px}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.ico svg{width:28px;height:28px}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:28px;scrollbar-width:thin}
+.rc{flex:0 0 min(230px,64vw);scroll-snap-align:start;border-radius:24px;padding:8px;background:var(--dark)}
+.rv{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden}
+.rv svg{position:absolute;inset:0;width:100%;height:100%}
+.rv .sub{bottom:16px;font-size:15px}
+.rt{color:#fff;font:600 14px Inter,sans-serif;padding:10px 6px 4px}
+.rhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.arr{display:flex;gap:8px}
+.arr button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.arr button:hover{border-color:var(--red)}
+.arr button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.note{font-size:13px;color:var(--soft);margin-top:4px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.mods{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:2px solid var(--ink)}
+.mods li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mods .t{font:700 14px Rubik,sans-serif;background:var(--red);color:#fff;border-radius:8px;padding:4px 9px;height:max-content;white-space:nowrap}
+.mods p{color:var(--soft);font-size:15px;margin-top:3px}
+.for{background:var(--card);border-radius:24px;padding:24px;position:sticky;top:20px}
+.for ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.for li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.for li::before{content:"✓";font-weight:800;color:var(--red)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font:700 18px Rubik,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px;max-width:60em}
+.faq{max-width:860px;margin-top:20px}
+.cta{background:var(--lem);color:var(--dark);text-align:left}
+.ctag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{font-size:clamp(32px,5vw,56px)}
+.cta .btn.y{background:var(--dark);color:#fff;box-shadow:0 5px 0 #000}
+.tel{font:800 clamp(26px,3.4vw,36px) Rubik,sans-serif;white-space:nowrap;text-decoration:none;display:block;margin:6px 0 14px}
+.cta .btn.o{color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+footer{background:var(--dark);color:#b9b0b8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--dark);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+.dock span{font-weight:600;font-size:15px}
+.dock .btn{min-height:48px;padding:0 18px;font-size:16px}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr)}.for{position:static}.ctag{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.how{grid-template-columns:minmax(0,1fr)}.navl{display:none}}
+@media(max-width:420px){.dock span{display:none}.dock .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><span class="rec"></span>Claude-қа тапсыр</a>
+  <div class="navl"><a href="#how">Қалай?</a><a href="#kit">Курста не бар</a><a href="#works">Жұмыстар</a><a href="#prog">Бағдарлама</a><a href="#faq">Сұрақтар</a></div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1><span>Claude-қа тапсыр,</span><span>монтаждауды үйрен</span></h1>
+      <p class="lead">Тақырыпты бір жолмен жазасыз. Claude дауысты, кадрларды, субтитрді жасап, дайын Reels видеоны жинап береді. Бәрі телефоннан, қазақ тілінде.</p>
+      <div class="btns">
+        <a class="btn y wa" href="https://wa.me/77071011871?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9A%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96" target="_blank" rel="noopener">Курсқа жазылу</a>
+        <a class="btn o" href="#how">Қалай жұмыс істейді?</a>
+      </div>
+      <div class="facts"><div><b>0-ден</b>тәжірибе керек емес</div><div><b>1 телефон</b>компьютерсіз</div><div><b>Қазақша</b>дауыс пен субтитр</div></div>
+    </div>
+
+    <div class="stage" aria-label="Claude видеоны жинап жатқан телефон">
+      <div class="phone">
+        <div class="scr">
+          <div class="bar"><span>9:41</span><span>Claude</span><span>●●●</span></div>
+          <div class="chat">
+            <div class="me">Жаркент мешіті туралы 30 секундтық видео жаса</div>
+            <div class="cl">Дайын! Міне, жасағаным:
+              <div class="steps"><div><i>✓</i>Сценарий жазылды</div><div><i>✓</i>Дауыс (сіздің дауысыңыз)</div><div><i>✓</i>8 кадр + субтитр</div></div>
+            </div>
+            <div class="vid">
+              <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <circle cx="210" cy="46" r="20" fill="#ffe9a8"/>
+                <path d="M0 118 Q70 100 140 112 T280 108 V150 H0Z" fill="#3a2350"/>
+                <g fill="#2a1840"><rect x="98" y="70" width="84" height="46"/><path d="M92 72 L140 44 L188 72Z"/><path d="M110 46 L140 26 L170 46Z"/><rect x="134" y="12" width="12" height="18"/><path d="M132 14 L140 4 L148 14Z"/></g>
+                <g fill="#ffcf8a" opacity=".85"><rect x="110" y="84" width="8" height="14"/><rect x="128" y="84" width="8" height="14"/><rect x="146" y="84" width="8" height="14"/><rect x="164" y="84" width="8" height="14"/></g>
+              </svg>
+              <div class="sub">Жаркент мешіті 1892 жылы салынған</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tl" id="tl">
+        <div class="tlh"><span>Монтаж</span><span>00:14 / 00:30</span></div>
+        <div class="trk"><span>Кадрлар</span><div class="lane" id="vtrack"></div></div>
+        <div class="trk"><span>Дауыс</span><div class="lane"><div class="clip wave" id="wave"></div></div></div>
+        <div class="trk"><span>Субтитр</span><div class="lane" id="strack"></div></div>
+        <div class="ph" id="ph"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="kick">Қалай жұмыс істейді</p>
+    <h2>Үш қадам: жазасыз, күтесіз, жариялайсыз</h2>
+    <div class="how">
+      <div class="st"><div class="num">1</div><h3>Тақырып жібересіз</h3><p>Claude-қа қарапайым тілмен не туралы видео керегін жазасыз.</p><div class="ex">«Абай туралы 40 секундтық Reels жаса»</div></div>
+      <div class="st"><div class="num">2</div><h3>Claude монтаждайды</h3><p>Сценарий, сіздің клондалған дауысыңыз, шынайы кадрлар мен субтитр уақыт бойынша өзі синхрондалады.</p><div class="ex">Дауыс → кадрлар → субтитр → MP4</div></div>
+      <div class="st"><div class="num">3</div><h3>Дайын видеоны аласыз</h3><p>Тік 9:16 форматтағы видеоны жүктеп, Instagram, TikTok, YouTube Shorts-қа саласыз.</p><div class="ex">reels_final.mp4 · 1080×1920</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="kit">
+  <div class="wrap">
+    <p class="kick">Курста не бар</p>
+    <h2>Мен өзім қолданатын құралдардың бәрі</h2>
+    <div class="kit" id="kitg"></div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <div class="rhead">
+      <div><p class="kick">Жұмыстар</p><h2>Claude арқылы жасалған видеолар</h2><p class="note">Карточкалар үлгі ретінде салынған: оларды өз видеоларыңызбен ауыстырамыз.</p></div>
+      <div class="arr"><button id="prev" aria-label="Алдыңғы">←</button><button id="next" aria-label="Келесі">→</button></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Видео мысалдар"></div>
+  </div>
+</section>
+
+<section class="band" id="prog" style="padding-top:0">
+  <div class="wrap prog">
+    <div>
+      <p class="kick">Бағдарлама</p>
+      <h2>Нөлден дайын видеоға дейін</h2>
+      <ol class="mods" id="mods" style="margin-top:28px"></ol>
+    </div>
+    <aside class="for">
+      <h3>Бұл курс кімге арналған</h3>
+      <ul>
+        <li>Монтаж бағдарламасын ешқашан ашпаған адамға</li>
+        <li>Reels, TikTok жүргізетін блогерлер мен кәсіпкерлерге</li>
+        <li>Компьютері жоқ, тек телефоны барларға</li>
+        <li>Қазақша контент жасайтын ұстаздар мен имамдарға</li>
+        <li>ЖИ-ді нақты іске қолданғысы келетіндерге</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Сұрақтар</p>
+    <h2>Жиі қойылатын сұрақтар</h2>
+    <div class="faq">
+      <details open><summary>Компьютер керек пе?</summary><p>Жоқ. Барлық сабақ телефон арқылы көрсетіледі: Claude қолданбасы мен браузер жеткілікті.</p></details>
+      <details><summary>Ағылшын тілін білу керек пе?</summary><p>Жоқ. Claude-қа қазақша жазасыз, видеодағы дауыс пен субтитр де қазақша болады.</p></details>
+      <details><summary>Қосымша ақы төлеу керек пе?</summary><p>Claude, ElevenLabs (дауыс) және fal.ai (кадрлар) сервистерінің өз тарифтері бар. Курста тегін лимитпен қалай бастау керегін және шығынды алдын ала есептеуді көрсетемін.</p></details>
+      <details><summary>Курсқа қалай жазыламын?</summary><p>Төмендегі батырманы басып, WhatsApp-қа жазыңыз немесе 8 707 101 1871 нөміріне хабарласыңыз.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="join">
+  <div class="wrap ctag">
+    <div>
+      <h2>Бірінші видеоңызды бүгін жасаңыз</h2>
+      <p style="margin-top:14px;font-size:18px;max-width:30em">WhatsApp-қа «Курс» деп жазыңыз, толық ақпарат пен төлем жолын жіберемін.</p>
+    </div>
+    <div>
+      <p style="font-weight:600">WhatsApp / телефон</p>
+      <a class="tel" href="tel:+77071011871">8 707 101 1871</a>
+      <div class="btns" style="margin-top:0">
+        <a class="btn y wa" href="https://wa.me/77071011871" target="_blank" rel="noopener">WhatsApp-қа жазу</a>
+        <button class="btn o" id="copy" type="button">Нөмірді көшіру</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>«Claude-қа тапсыр, монтаждауды үйрен» курсы</span><span>Байланыс: 8 707 101 1871</span></div>
+</footer>
+
+<div class="dock">
+  <span>Курсқа жазылу ашық</span>
+  <a class="btn y wa" href="https://wa.me/77071011871" target="_blank" rel="noopener">WhatsApp-қа жазу</a>
+</div>
+
+<script>
+{
+const kit=[
+  ['#27b4d8','Дайын AI Skills','Claude-қа «видео жаса» деген бір сөзбен бүкіл процесті іске қосатын нұсқаулық файлдар.','<path d="M4 12l5 5L20 6" stroke="#141016" stroke-width="3" fill="none" stroke-linecap="round"/>'],
+  ['#ffe14d','GitHub шаблондары','Субтитр стильдері, Reels макеттері, интро мен соңғы кадрлар — көшіріп аласыз.','<rect x="4" y="4" width="16" height="16" rx="3" stroke="#141016" stroke-width="2.5" fill="none"/><path d="M9 9h6M9 13h6M9 17h3" stroke="#141016" stroke-width="2.5"/>'],
+  ['#ff3d2e','Өз дауысыңызды клондау','ElevenLabs-та дауысыңызды бір рет жазасыз, кейін Claude оны қазақша сөйлетеді.','<rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="#fff" stroke-width="2.5" fill="none"/>'],
+  ['#b9f0c9','Шынайы кадрлар','fal.ai арқылы сценарийге сай видеокадрлар генерациялау және бағасын алдын ала көру.','<rect x="3" y="6" width="13" height="12" rx="2" fill="#141016"/><path d="M16 10l5-3v10l-5-3z" fill="#141016"/>'],
+  ['#ffffff','Синхрон субтитр','Әр сөз дауыспен дәл уақытта шығады: сөз уақыттары бойынша автоматты түрде.','<path d="M4 7h16M4 12h10M4 17h13" stroke="#141016" stroke-width="2.5" stroke-linecap="round"/>'],
+  ['#f2a2ff','Телефоннан басқару','Claude қолданбасынан тапсырма беріп, дайын MP4-ті телефонға жүктеп аласыз.','<rect x="7" y="2" width="10" height="20" rx="2.5" stroke="#141016" stroke-width="2.5" fill="none"/><circle cx="12" cy="18" r="1.3" fill="#141016"/>']
+];
+document.getElementById('kitg').innerHTML=kit.map(k=>`<div class="kt"><div class="ico" style="background:${k[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${k[3]}</svg></div><div><h3>${k[1]}</h3><p>${k[2]}</p></div></div>`).join('');
+
+const reels=[
+  ['Тарихи мешіттер','#ffcf8a','#ff7b54','#3a2350','Жаркент мешіті — 1892 жыл','mosque'],
+  ['Ғарыш туралы факт','#1b1446','#3e2a8c','#0b0820','Күн 8 минутта жетеді','space'],
+  ['Дала табиғаты','#bfe8ff','#7ccfe8','#2f6b3a','Шарын шатқалы','hills'],
+  ['Бизнес кеңес','#ffe14d','#ffb84d','#141016','3 қадаммен сатылым','bars'],
+  ['Ұлы тұлғалар','#f6e2c8','#d9a874','#3b2a20','Абай Құнанбайұлы','book']
+];
+const art={
+  mosque:'<circle cx="150" cy="110" r="26" fill="#ffe9a8"/><path d="M0 300 Q90 270 200 285 V400 H0Z" fill="#2a1840"/><g fill="#2a1840"><rect x="50" y="200" width="100" height="90"/><path d="M42 204 L100 160 L158 204Z"/><path d="M64 164 L100 136 L136 164Z"/><rect x="93" y="100" width="14" height="38"/><path d="M90 104 L100 88 L110 104Z"/></g>',
+  space:'<g fill="#fff">'+Array.from({length:40},(_,i)=>{let s=(i*7919)%997;return`<circle cx="${s%200}" cy="${(s*13)%300}" r="${(i%3)*.6+.6}" opacity=".8"/>`}).join('')+'</g><circle cx="100" cy="170" r="54" fill="#ffb84d"/><circle cx="100" cy="170" r="54" fill="none" stroke="#ffe14d" stroke-width="6" opacity=".5"/><ellipse cx="100" cy="170" rx="92" ry="18" fill="none" stroke="#f2a2ff" stroke-width="3" transform="rotate(-18 100 170)"/>',
+  hills:'<circle cx="150" cy="80" r="22" fill="#fff6c8"/><path d="M0 230 L50 170 L90 210 L140 150 L200 220 V400 H0Z" fill="#c2552f"/><path d="M0 270 L60 230 L120 260 L200 220 V400 H0Z" fill="#8a3420"/><path d="M0 320 Q100 290 200 320 V400 H0Z" fill="#2f6b3a"/>',
+  bars:'<g fill="#141016"><rect x="30" y="230" width="34" height="70" rx="6"/><rect x="83" y="180" width="34" height="120" rx="6"/><rect x="136" y="120" width="34" height="180" rx="6"/></g><path d="M30 200 L100 150 L170 90" stroke="#ff3d2e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M160 84 L176 86 L172 102" stroke="#ff3d2e" stroke-width="6" fill="none" stroke-linecap="round"/>',
+  book:'<circle cx="100" cy="150" r="56" fill="#3b2a20"/><path d="M60 128 Q100 70 140 128 Z" fill="#1f1510"/><circle cx="100" cy="150" r="34" fill="#d9a874"/><path d="M80 178 Q100 196 120 178" stroke="#1f1510" stroke-width="8" fill="none"/><path d="M30 300 L100 285 L170 300 V340 L100 325 L30 340Z" fill="#fff"/><path d="M100 285 V325" stroke="#3b2a20" stroke-width="3"/>'
+};
+document.getElementById('reel').innerHTML=reels.map(r=>`<div class="rc"><div class="rv" style="background:linear-gradient(${r[1]},${r[2]} 60%,${r[3]})"><svg viewBox="0 0 200 356" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art[r[5]]}</svg><div class="sub">${r[4]}</div></div><div class="rt">${r[0]}</div></div>`).join('');
+
+const mods=[
+  ['1-сабақ','Ортаны дайындау','Claude, ElevenLabs және fal.ai тіркелгілерін телефоннан ашу.'],
+  ['2-сабақ','Дауысты клондау','Өз дауысыңызды жазып, қазақша сөйлету.'],
+  ['3-сабақ','Сценарий жазғызу','Тақырыптан 30–60 секундтық мәтін, сандарды сөзбен айту.'],
+  ['4-сабақ','Кадрлар мен анимация','Шынайы кадр генерациялау және бағасын тексеру.'],
+  ['5-сабақ','Субтитр мен монтаж','Дауыс, кадр және субтитрді уақыт бойынша синхрондау.'],
+  ['6-сабақ','Жариялау','9:16 экспорт, мұқаба, Reels пен TikTok-қа салу.']
+];
+document.getElementById('mods').innerHTML=mods.map(m=>`<li><span class="t">${m[0]}</span><div><h3>${m[1]}</h3><p>${m[2]}</p></div></li>`).join('');
+
+const vc=['#ff7b54','#27b4d8','#ffe14d','#f2a2ff','#ff3d2e','#b9f0c9','#ffb84d','#27b4d8'];
+document.getElementById('vtrack').innerHTML=vc.map(c=>`<div class="clip" style="flex:1;background:${c}"></div>`).join('');
+document.getElementById('strack').innerHTML=[3,2,4,2,3,2].map((w,i)=>`<div class="clip" style="flex:${w};background:${i%2?'#ffffff55':'#ffffffbb'}"></div>`).join('');
+document.getElementById('wave').innerHTML=Array.from({length:44},(_,i)=>`<u style="height:${20+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*75}%"></u>`).join('');
+
+const tl=document.getElementById('tl'),ph=document.getElementById('ph');
+const fit=()=>{ph.style.setProperty('--tw',Math.max(40,tl.clientWidth-84-16)+'px')};
+const tlObs=new ResizeObserver(fit);tlObs.observe(tl);
+
+const reel=document.getElementById('reel');
+const step=d=>{const c=reel.querySelector('.rc');reel.scrollBy({left:d*((c?c.offsetWidth:230)+16),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('+77071011871');cp.textContent='Көшірілді ✓'}catch(e){cp.textContent='+7 707 101 1871'}setTimeout(()=>{cp.textContent='Нөмірді көшіру'},2500)});
+}
+</script>
+</body>
+</html>
