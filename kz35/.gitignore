@@ -4,3 +4,4 @@ data/inspect/
 out/chunks/
 out/stills/
 audio/*.wav
+out/check/
