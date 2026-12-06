@@ -232,7 +232,7 @@ const slideY = (t, a, px = 30) => `translateY(${(1 - po(t, a, a + .45)) * px}px)
 function proj(v) { const p = v.clone().project(camera); return { x: (p.x * .5 + .5) * W, y: (-p.y * .5 + .5) * H, z: p.z }; }
 function anchor(key, html, v, op, dx = 0, dy = 0, align = 'left') {
   const p = proj(v); const tx = align === 'left' ? '0' : align === 'right' ? '-100%' : '-50%';
-  let x = p.x + dx; const d = ov(key, html, ''); d.style.display = op > 0.001 && p.z < 1 ? 'block' : 'none';
+  let x = p.x + dx; const d = ov(key, html, ''); d._anc = true; d.style.display = op > 0.001 && p.z < 1 ? 'block' : 'none';
   d.style.left = '0px'; d.style.top = '0px'; d.style.opacity = op; d.style.transform = `translate(${x}px,${p.y + dy}px) translate(${tx},-50%)`; ovUsed.add(key); return d;
 }
 const SUB = document.getElementById('sub');
@@ -245,11 +245,9 @@ function subtitles(t) {
 }
 
 // ---------- scene timing ----------
-const S = {
-  hook: [0, 8.62], geo: [8.62, 14.7], found: [14.7, 24.46], under: [24.46, 30.4], rise: [30.4, 41.8],
-  wind: [41.8, 49.2], inside: [49.2, 60.32], comp: [60.32, 70.32], fin: [70.32, 76.6]
-};
-export const DUR = 76.6;
+const S = TIM.S;
+const CLIPS = TIM.clips;
+const DUR = TIM.DUR;
 const groups = {}; function grp(k) { const g = new THREE.Group(); g.visible = false; scene.add(g); groups[k] = g; return g; }
 
 // ===== S1 HOOK =====
@@ -343,9 +341,9 @@ const ring2 = new THREE.Mesh(new THREE.RingGeometry(150, 162, 96), new THREE.Mes
 const beam2 = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 1, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffcf4a, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); g2b.add(beam2);
 
 function upGeo(t) {
-  const split = 3.25;
+  const split = 2.5;
   const crumbs = ['Қазақстан', 'Астана', 'Есілдің сол жағалауы', 'Сығанақ к., 60/5'];
-  const step = t < 1.7 ? 0 : t < split ? 1 : t < 4.6 ? 2 : 3;
+  const step = t < 1.2 ? 0 : t < split ? 1 : t < 4.8 ? 2 : 3;
   show('g_crumb', `<div style="display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center;width:860px">${crumbs.map((c, i) => `<span class="chip ${i === step ? 'on' : i < step ? 'done' : ''}">${c}</span>`).join('')}</div>`, 'left:50%;top:345px', appear(t, 0.2), 'translateX(-50%)');
   if (t < split) {
     groups.geo.visible = true; groups.city.visible = false;
@@ -479,7 +477,7 @@ function upUnder(t) {
   camera.fov = 50; camera.position.set(lerp(78, 52, f), lerp(-5, -11, f), lerp(128, 106, f)); camera.lookAt(lerp(0, -15, f), -12, lerp(10, 0, f)); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   LVL.forEach((y, k) => { const a = 0.15 + k * 0.85; anchor('u_' + k, `<div class="lbl" style="font-size:34px;padding:6px 16px">${LVLN[k]}</div>`, V3(UW / 2, y + 2.3, UD / 2), appear(t, a + .4), 16); });
   show('u_s1', `<div class="card" style="text-align:center;width:420px"><div class="big gold">4</div><div class="sm">жерасты деңгейі</div></div>`, 'left:70px;top:350px', appear(t, 0.3), slideY(t, .3));
-  show('u_s2', `<div class="card" style="text-align:center;width:420px"><div class="big gold">4 000+</div><div class="sm">автотұрақ орны</div></div>`, 'left:540px;top:350px', appear(t, wt('төрт', 26.5) - 24.46 - .2), slideY(t, wt('төрт', 26.5) - 24.46 - .2));
+  show('u_s2', `<div class="card" style="text-align:center;width:420px"><div class="big gold">4 000+</div><div class="sm">автотұрақ орны</div></div>`, 'left:540px;top:350px', appear(t, wt('төрт', S.under[0] + 2) - S.under[0] - .2), slideY(t, wt('төрт', S.under[0] + 2) - S.under[0] - .2));
   show('u_note', `<span class="tag">Түсіндірмелік 3D реконструкция</span>`, 'left:90px;top:1270px', appear(t, 0.3));
 }
 
@@ -527,7 +525,7 @@ function upRise(t) {
   show('r_fl', `<div class="card" style="text-align:center;width:360px"><div class="kick">Қабат</div><div class="big gold">${Math.max(1, Math.min(75, Math.ceil(fl)))}</div></div>`, 'left:70px;top:350px', appear(t, 0.3), slideY(t, .3));
   show('r_h', `<div class="card" style="text-align:center;width:420px"><div class="kick">Биіктігі</div><div class="big gold">${(310.8 * Math.min(1, fl / 75)).toFixed(1).replace('.', ',')} м</div></div>`, 'left:470px;top:350px', appear(t, 0.3), slideY(t, .3));
   show('r_mat', `<span class="tag">Темірбетон өзек · болат-бетон бағандар</span>`, 'left:90px;top:1270px', appear(t, 0.6, 8.4));
-  show('r_4', `<div class="card" style="text-align:center"><div class="mid">+ тағы <span class="gold">4 ғимарат</span></div></div>`, 'left:50%;top:560px', appear(t, wt('тағы', 38) - 30.4 - .2), 'translateX(-50%) ' + slideY(t, wt('тағы', 38) - 30.4 - .2));
+  show('r_4', `<div class="card" style="text-align:center"><div class="mid">+ тағы <span class="gold">4 ғимарат</span></div></div>`, 'left:50%;top:560px', appear(t, wt('тағы', S.rise[0] + 6) - S.rise[0] - .2), 'translateX(-50%) ' + slideY(t, wt('тағы', S.rise[0] + 6) - S.rise[0] - .2));
 }
 
 // ===== S6 WIND =====
@@ -575,7 +573,7 @@ function upWind(t) {
   anchor('w_l1', `<div class="lbl" style="border-color:#ff4b3a">Жел жүктемесі</div>`, V3(-55 - 170, 22 + 240, -30), appear(t, 0.8, 4.4), 0, -50, 'center');
   anchor('w_l2', `<div class="lbl" style="border-color:#ffd23a">Күш іргетасқа беріледі</div>`, V3(-55, 40, -30), appear(t, 1.8, 4.4), 40, 40);
   show('w_season', `<div class="card" style="text-align:center"><div class="mid">${winter > .5 ? '❄ Қыс · боран · аяз' : '☀ Жаз · күн · жел'}</div></div>`, 'left:50%;top:350px', appear(t, 0.2), 'translateX(-50%)');
-  show('w_bim', `<div class="card" style="text-align:center;border-color:#6fd0ff"><div class="mid blue">BIM</div><div class="sm">цифрлық 3D модель</div></div>`, 'left:70px;top:520px', appear(t, wt('күрделі', 44) - 41.8 - .2), slideY(t, wt('күрделі', 44) - 41.8 - .2));
+  show('w_bim', `<div class="card" style="text-align:center;border-color:#6fd0ff"><div class="mid blue">BIM</div><div class="sm">цифрлық 3D модель</div></div>`, 'left:70px;top:520px', appear(t, wt('күрделі', S.wind[0]) - S.wind[0] - .2), slideY(t, wt('күрделі', S.wind[0]) - S.wind[0] - .2));
   show('w_glass', `<span class="tag">Шыны қасбет панельдері орнатылуда</span>`, 'left:90px;top:1270px', appear(t, 4.4));
 }
 
@@ -606,15 +604,15 @@ function upInside(t) {
   Object.entries(base).forEach(([k, p]) => { const d = V3(p.x, 0, p.z).normalize(); adp7.towers[k].position.set(p.x + d.x * 70 * ex, p.y + 40 * ex, p.z + d.z * 70 * ex); });
   adp7.pod.position.y = 12 * ex; under7.position.y = -24 * ex; under7.visible = true;
   mat7.opacity = lerp(1, .22, pe(t, 1.0, 2.2)); mat7.depthWrite = mat7.opacity > .9; stone7.opacity = mat7.opacity; stone7.depthWrite = mat7.depthWrite;
-  Object.entries(FUNCS).forEach(([k, F]) => { const ws = wt(F.word, 49) - .3; inner7[k].material.opacity = .85 * po(t + 49.2 - 49.2, ws - 49.2, ws - 49.2 + .5); });
-  podIn.material.opacity = .85 * po(t, wt('сауда', 49) - 49.2 - .3, wt('сауда', 49) - 49.2 + .2);
+  Object.entries(FUNCS).forEach(([k, F]) => { const ws = wt(F.word, S.inside[0]) - .3 - S.inside[0]; inner7[k].material.opacity = .85 * po(t, ws, ws + .5); });
+  podIn.material.opacity = .85 * po(t, wt('сауда', S.inside[0]) - S.inside[0] - .3, wt('сауда', S.inside[0]) - S.inside[0] + .2);
   const f = pe(t, 0, 11.1); const ang = lerp(.6, 1.35, f); const R = lerp(1150, 1040, f);
   camera.fov = 40; camera.position.set(Math.cos(ang) * R, lerp(300, 220, f), Math.sin(ang) * R); camera.lookAt(-10, 150, 0); camera.setViewOffset(W, H, -190, 0, W, H); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   show('i_big', `<div class="card" style="text-align:center;padding:20px 36px"><div class="big gold">500 000 м²</div><div class="sm">жалпы құрылыс ауданы</div></div>`, 'left:50%;top:345px', appear(t, 0.1), 'translateX(-50%) ' + slideY(t, .1));
-  const items = [['main', '#4fd18b', 'Тұрғын апартаменттер', 'негізгі мұнара · 75 қабат', wt('тұрғын', 49)], ['off1', '#4fa3ff', 'А санатты 2 кеңсе мұнарасы', '', wt('кеңселер', 49)], ['pod', '#ff8a3d', 'Сауда орталығы · 26 600 м²', 'мейрамханалар, дәмханалар', wt('сауда', 49)], ['hotel', '#ffcf4a', 'Sheraton қонақүйі', '190 бөлме + 100 сервистік апартамент', wt('шератон', 49)], ['res', '#9be27a', '15 қабатты тұрғын үй', 'жоба бойынша 568 апартамент', wt('апартамент', 49)], ['und', '#8c96a3', '4 деңгейлі жерасты тұрағы', '4 000+ орын', wt('апартамент', 49) + .5]];
-  items.forEach(([k, c, l, sub, ws], i) => { const a = ws - 49.2 - .25; show('i_' + k, `<div class="lbl" style="border-color:${c};font-size:28px"><span style="color:${c}">●</span> ${l}${sub ? `<small>${sub}</small>` : ''}</div>`, `left:70px;top:${530 + i * 98}px`, appear(t, a), `translateX(${(1 - po(t, a, a + .4)) * -40}px)`); });
-  const cc = appear(t, wt('қала', 57) - 49.2 - .2);
-  show('i_city', `<div class="card" style="text-align:center;border-color:#ffcf4a"><div class="mid gold">«Қала ішіндегі қала»</div></div>`, 'left:50%;top:1140px', cc, 'translateX(-50%) ' + slideY(t, wt('қала', 57) - 49.2 - .2));
+  const items = [['main', '#4fd18b', 'Тұрғын апартаменттер', 'негізгі мұнара · 75 қабат', wt('тұрғын', S.inside[0])], ['off1', '#4fa3ff', 'А санатты 2 кеңсе мұнарасы', '', wt('кеңселер', S.inside[0])], ['pod', '#ff8a3d', 'Сауда орталығы · 26 600 м²', 'мейрамханалар, дәмханалар', wt('сауда', S.inside[0])], ['hotel', '#ffcf4a', 'Sheraton қонақүйі', '190 бөлме + 100 сервистік апартамент', wt('шератон', S.inside[0])], ['res', '#9be27a', '15 қабатты тұрғын үй', 'жоба бойынша 568 апартамент', wt('апартамент', S.inside[0])], ['und', '#8c96a3', '4 деңгейлі жерасты тұрағы', '4 000+ орын', wt('апартамент', S.inside[0]) + .5]];
+  items.forEach(([k, c, l, sub, ws], i) => { const a = ws - S.inside[0] - .25; show('i_' + k, `<div class="lbl" style="border-color:${c};font-size:28px"><span style="color:${c}">●</span> ${l}${sub ? `<small>${sub}</small>` : ''}</div>`, `left:70px;top:${530 + i * 98}px`, appear(t, a), `translateX(${(1 - po(t, a, a + .4)) * -40}px)`); });
+  const cc = appear(t, wt('қала', S.inside[0] + 8) - S.inside[0] - .2);
+  show('i_city', `<div class="card" style="text-align:center;border-color:#ffcf4a"><div class="mid gold">«Қала ішіндегі қала»</div></div>`, 'left:50%;top:1140px', cc, 'translateX(-50%) ' + slideY(t, wt('қала', S.inside[0] + 8) - S.inside[0] - .2));
   show('i_note', `<span class="tag">Түсіндірмелік 3D реконструкция · функциялар схемалық</span>`, 'left:90px;top:1270px', appear(t, 0.5));
 }
 
@@ -630,22 +628,22 @@ const podHL = new THREE.Mesh(adp8.pod.children[0].geometry, glow8.clone()); podH
 const und8 = new THREE.Group(); adp8.root.add(und8); for (let k = 0; k < 4; k++) { const s = new THREE.Mesh(towerGeo(superellipse(120, 74, 5, 48), 3.6, { floorH: 4 }), glow8.clone()); s.position.y = -6 - k * 6; und8.add(s); }
 const cut8 = new THREE.Mesh(new THREE.BoxGeometry(300, 34, 200), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .55 })); cut8.position.set(-150, -17.2, 0); g8.add(cut8);
 function upComp(t) {
-  const T0 = 60.32;
+  const T0 = S.comp[0];
   scene.background = BG.dark; scene.environment = ENV_DAY; scene.fog = null;
   hemi.intensity = 1.0; sun.intensity = 3.0; setSun(V3(900, 1400, 900), V3(0, 0, 0), 700, 10, 4000);
   const f = pe(t, 0, 10);
   const ang = lerp(.1, -.12, f), dist = lerp(1800, 1650, f);
   camera.fov = 35; camera.position.set(Math.sin(ang) * dist, 120 + 40 * f, Math.cos(ang) * dist); camera.lookAt(0, 330, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   // highlights after "бес ғимараттан"
-  const tb = wt('бес', 65) - T0;
+  const tb = wt('бес', T0 + 3) - T0;
   const order = ['main', 'off1', 'off2', 'hotel', 'res'];
   order.forEach((k, i) => { hl8[k].material.opacity = .55 * po(t, tb + i * .18, tb + i * .18 + .3); });
   podHL.material.opacity = .55 * po(t, tb + 1.0, tb + 1.3); und8.children.forEach((s, i) => s.material.opacity = .7 * po(t, tb + 1.4 + i * .12, tb + 1.7 + i * .12));
   cut8.visible = t > tb + 1.2;
   burj8.children[0].material.emissiveIntensity = 0;
-  const tbj = wt('бурдж', 60) - T0;
+  const tbj = wt('бурдж', T0) - T0;
   show('c_bj', `<div class="card" style="width:400px;text-align:center"><div class="kick silver">Бурдж-Халифа</div><div class="mid">$1,5 млрд</div><div class="sm" style="opacity:.8">1 жеке мұнара</div></div>`, 'left:560px;top:350px', appear(t, tbj), slideY(t, tbj));
-  const ta = wt('бір', 64.6) - T0;
+  const ta = wt('ал', T0 + 2) + .2 - T0;
   show('c_ad', `<div class="card" style="width:400px;text-align:center;border-color:#ffcf4a"><div class="kick gold">Abu Dhabi Plaza</div><div class="mid gold">$1,6 млрд</div><div class="sm" style="opacity:.85">5 ғимарат + стилобат<br>+ 4 жерасты деңгейі</div></div>`, 'left:70px;top:560px', appear(t, ta), slideY(t, ta));
   show('c_y1', `<div class="chip">2019 — сауда орталығы ашылды</div>`, 'left:70px;top:1130px', appear(t, 1.2), slideY(t, 1.2));
   show('c_y2', `<div class="chip on">2022 — негізгі мұнара аяқталды</div>`, 'left:70px;top:1200px', appear(t, 2.2), slideY(t, 2.2));
@@ -689,23 +687,38 @@ var BG = {
 
 const SCN = [['hook', upHook, ['hook']], ['geo', upGeo, ['geo', 'city']], ['found', upFound, ['found']], ['under', upUnder, ['under']], ['rise', upRise, ['rise']], ['wind', upWind, ['wind']], ['inside', upInside, ['inside']], ['comp', upComp, ['comp']], ['fin', upFin, ['fin']]];
 
-window.renderAt = function (t) {
+const CLIPIMG = document.getElementById('clip');
+const ANCH = new Set();
+window.renderAt = async function (t) {
   camera.clearViewOffset();
   ovUsed = new Set();
   let cur = SCN.find(([k]) => t >= S[k][0] && t < S[k][1]) || SCN[SCN.length - 1];
   const [k, fn, gs] = cur;
+  const clip = CLIPS.find(c => t >= c.start && t < c.end);
   Object.values(groups).forEach(g => g.visible = false); gs.forEach(g => groups[g].visible = true);
-  fn(t - S[k][0]);
+  let lt = t - S[k][0];
+  if (k === 'found') lt = lt * 9.8 / (S.found[1] - S.found[0]);
+  if (k === 'under') lt = lt * 5.9 / (S.under[1] - S.under[0]);
+  if (k === 'wind') lt = lt * 7.4 / (S.wind[1] - S.wind[0]);
+  fn(lt);
+  if (clip) {
+    ovUsed.forEach(kk => { if (ovCache[kk]._anc || kk.endsWith('_note')) ovUsed.delete(kk); });
+    show('clip_lbl', `<span class="tag" style="color:#fff;background:rgba(0,0,0,.6)">${clip.label}</span>`, 'left:90px;top:1222px', 1);
+    const n = Math.min(clip.nf - 1, Math.floor((t - clip.start) * 30));
+    const src = `../fal/frames/${clip.id}/f${String(n + 1).padStart(4, '0')}.jpg`;
+    if (CLIPIMG.getAttribute('src') !== src) { CLIPIMG.src = src; await CLIPIMG.decode(); }
+    const z = 1 + 0.05 * (t - clip.start) / (clip.end - clip.start);
+    CLIPIMG.style.display = 'block'; CLIPIMG.style.transform = `scale(${z})`;
+  } else CLIPIMG.style.display = 'none';
   Object.entries(ovCache).forEach(([kk, d]) => { if (!ovUsed.has(kk)) d.style.display = 'none'; });
-  // transitions: dip at scene boundaries
-  let fd = 0; const bounds = Object.values(S).map(s => s[0]).slice(1).concat([S.geo[0] + 3.25]);
+  let fd = 0; const bounds = Object.values(S).map(s => s[0]).slice(1).concat(CLIPS.flatMap(c => [c.start, c.end]));
   bounds.forEach(b => { const d = Math.abs(t - b); if (d < .22) fd = Math.max(fd, 1 - d / .22); });
   fd = Math.max(fd, pr(t, DUR - .5, DUR));
   document.getElementById('fade').style.opacity = fd * .92;
   let fl = 0; bounds.forEach(b => { const d = t - b; if (d > 0 && d < .25) fl = Math.max(fl, .18 * (1 - d / .25)); });
   document.getElementById('flash').style.opacity = fl;
   subtitles(t);
-  renderer.render(scene, camera);
+  if (!clip) renderer.render(scene, camera);
   return true;
 };
 window.DUR = DUR;

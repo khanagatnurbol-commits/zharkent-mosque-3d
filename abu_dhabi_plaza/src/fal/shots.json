@@ -1,0 +1,7 @@
+[
+ {"id":"aerial","sec":6,"image":"aerial.jpg","prompt":"Slow cinematic drone push-in toward the tall glass skyscraper in the center of the frame, Astana city, river in the background, gentle parallax, realistic daylight, the buildings keep their exact shape and proportions, no new buildings, no text changes"},
+ {"id":"street_day","sec":6,"image":"street.jpg","prompt":"Slow cinematic camera tilt up along the tall glass skyscraper, clouds drifting across the sky and reflecting in the glass facade, realistic, stable architecture, the building keeps its exact shape, no people appearing"},
+ {"id":"street_night","sec":6,"image":"street.jpg","prompt":"Time-lapse from daytime to blue-hour evening, sky darkens, office and apartment windows light up one by one, the tower crown glows warm white, slow camera pull back, realistic, building geometry unchanged"},
+ {"id":"ai_piling","sec":6,"prompt":"Realistic documentary footage of a large excavation pit at a skyscraper construction site in a cold steppe city, yellow pile drilling rigs and excavators working, rebar cages, concrete trucks, overcast daylight, aerial drone shot, vertical 9:16"},
+ {"id":"ai_parking","sec":6,"prompt":"Realistic slow dolly shot through a modern multi-level underground parking garage under construction then finished, concrete columns, LED lights, cars driving in, documentary style, vertical 9:16"}
+]
