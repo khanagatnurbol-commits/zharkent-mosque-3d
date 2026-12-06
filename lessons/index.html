@@ -6,7 +6,7 @@
 <title>Claude видео сабақтары</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@700&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <style>
 /* VOICE everyday learning: calm, step-by-step, phone-first
    IDEA a printed course workbook: numbered steps, tap-here phone screens, a voice guide per lesson
@@ -147,6 +147,20 @@ h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
 .iv{margin:18px 0 0;background:var(--dark);border-radius:22px;padding:8px;box-shadow:0 10px 30px rgba(20,16,22,.18)}
 .iv video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#141016}
 .iv figcaption{color:#c9c0c7;font-size:14px;padding:8px 8px 4px}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px;margin-top:22px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.ip svg{display:block;width:100%;aspect-ratio:9/16}
+.ib{padding:16px 18px 18px;display:grid;gap:6px;align-content:start;flex:1}
+.inum{font:800 13px Rubik,sans-serif;color:var(--red)}
+.ib h3{font-size:24px}
+.ib>p{color:var(--soft);font-size:15px}
+.ib details{margin-top:8px}
+.ib summary{list-style:none;cursor:pointer;min-height:48px;border-radius:14px;background:color-mix(in srgb,var(--red) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--red) 35%,transparent);display:grid;place-items:center;font:700 16px Rubik,sans-serif;color:var(--red)}
+.ib summary::-webkit-details-marker{display:none}
+.ib details[open] summary{margin-bottom:10px}
+.ib pre{white-space:pre-wrap;font:13.5px/1.5 Inter,sans-serif;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:0 0 10px;max-height:340px;overflow:auto}
+@media(max-width:600px){.ig{grid-template-columns:1fr 1fr;gap:10px}.ib{padding:12px}.ib h3{font-size:18px}.ib>p{font-size:13.5px}.ib summary{font-size:14px}}
+@media(max-width:360px){.ig{grid-template-columns:1fr}}
 .done{margin-top:26px;border-radius:26px;background:var(--dark);color:#fff;padding:clamp(20px,3vw,30px)}
 .done h2{font-size:34px}
 .done ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
@@ -342,10 +356,74 @@ const heroSVG=k=>{
   return `<svg viewBox="-200 -105 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle r="96" fill="#fff6c9"/><path d="M-150 -60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff3d2e"/><g transform="translate(0,4)">${art[k]}</g></svg>`;
 };
 
+const tabsHTML=a=>L.map((x,i)=>`<a href="#${x.id}" class="${x.id===a?'on':''} ${doneSet.has(x.id)?'done':''}">${i+1}. ${esc(x.tab.replace(/^\d+\.\s*/,''))}</a>`).join('')+`<a href="#invites" class="${a==='invites'?'on':''}">✦ Шақыру стильдері</a>`;
+/* ===== Шақыру стильдері галереясы ===== */
+const OY=(x,y,s,c,r=0)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M0 0 C0 -16 18 -22 24 -10 C28 -2 20 4 14 0 C10 -3 13 -8 17 -6"/><path d="M0 0 C0 -16 -18 -22 -24 -10 C-28 -2 -20 4 -14 0 C-10 -3 -13 -8 -17 -6"/><path d="M0 0 V18 M-6 12 L0 18 L6 12"/></g>`;
+const stars=(n,c,seed=3)=>{let s=seed,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=s%270;s=s*16807%2147483647;const y=s%300;o+=`<circle cx="${x}" cy="${y}" r="${(s%3)*.5+.6}" fill="${c}" opacity="${.4+(s%5)/10}"/>`}return o};
+const T=(x,y,t,o)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${o.f||'Rubik'}" font-weight="${o.w||700}" font-size="${o.s||14}" fill="${o.c||'#fff'}" ${o.st?`font-style="${o.st}"`:''} ${o.ls?`letter-spacing="${o.ls}"`:''}>${t}</text>`;
+const INV=[
+{t:'Алтын ою',ev:'Үйлену тойы',d:'Қою жасыл фон, алтын қазақ оюы сызылып шығады, серифті жазу.',
+ style:'қою изумруд-жасыл фон (#0f3b2e), алтын (#d9b45a) қазақ оюлары (қошқар мүйіз), жұқа алтын жиек, Cormorant Garamond серифті жазу; оюлар сызылып пайда болады, алтын жарқыл ақырын жүгіреді',
+ scenes:'1) оюлы жиек сызылып шығады, ортасында «Үйлену тойы»; 2) күйеу жігіт пен қалыңдықтың есімдері ірі жазылады, арасында алтын «&»; 3) күні мен уақыты; 4) мекенжайы мен байланыс; 5) «Сіздерді күтеміз!» деген қорытынды',
+ art:`<rect width="270" height="480" fill="#0f3b2e"/><rect x="14" y="14" width="242" height="452" rx="6" fill="none" stroke="#d9b45a" stroke-width="1.5"/><rect x="22" y="22" width="226" height="436" rx="4" fill="none" stroke="#d9b45a" stroke-width=".6" opacity=".6"/>${OY(135,64,1.3,'#d9b45a')}${OY(40,40,.8,'#d9b45a',-45)}${OY(230,40,.8,'#d9b45a',45)}${OY(40,440,.8,'#d9b45a',-135)}${OY(230,440,.8,'#d9b45a',135)}${T(135,140,'ҮЙЛЕНУ ТОЙЫ',{s:13,c:'#d9b45a',ls:3})}${T(135,210,'Айбек',{f:'Cormorant Garamond',w:600,s:44,c:'#f6ead0',st:'italic'})}${T(135,250,'&amp;',{f:'Cormorant Garamond',s:30,c:'#d9b45a'})}${T(135,295,'Аружан',{f:'Cormorant Garamond',w:600,s:44,c:'#f6ead0',st:'italic'})}<path d="M95 325 H175" stroke="#d9b45a"/>${T(135,352,'12 қыркүйек · 18:00',{s:13,c:'#f6ead0',w:500})}${T(135,374,'«Алтын сарай» мейрамханасы',{s:11,c:'#d9b45a',w:500})}${OY(135,420,1,'#d9b45a',180)}`},
+{t:'Ақ шымылдық',ev:'Қыз ұзату',d:'Нәзік қызғылт, жібек перде ашылады, үкі мен гүл.',
+ style:'ақшыл-қызғылт фон (#fbe9ee), жұмсақ жібек перде екі жаққа ашылады, ақ үкі қауырсындары, ұсақ гүлдер, нәзік серифті және қолжазба қаріп; қозғалыс баяу, жұмсақ',
+ scenes:'1) перде ашылып, «Қыз ұзату» жазуы көрінеді; 2) қыздың есімі ірі жазылады, жанында үкі; 3) ата-ананың атынан шақыру сөзі; 4) күні, уақыты, мекенжайы; 5) гүлдер жауып, «Қуанышымызды бөлісіңіздер!»',
+ art:`<defs><linearGradient id="kz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5f7"/><stop offset="1" stop-color="#f6c9d4"/></linearGradient></defs><rect width="270" height="480" fill="url(#kz)"/><path d="M0 0 H110 Q70 160 96 300 Q60 360 0 380Z" fill="#fff" opacity=".9"/><path d="M270 0 H160 Q200 160 174 300 Q210 360 270 380Z" fill="#fff" opacity=".9"/><path d="M0 0 H270 V18 Q135 40 0 18Z" fill="#e7a6b8"/><g fill="#fff" stroke="#e7a6b8" stroke-width="1"><path d="M135 120 q-10 -40 0 -70 q10 30 0 70z"/><path d="M128 118 q-24 -30 -20 -60 q14 26 20 60z"/><path d="M142 118 q24 -30 20 -60 q-14 26 -20 60z"/></g>${T(135,190,'Қыз ұзату',{f:'Cormorant Garamond',w:600,s:40,c:'#8c3a55',st:'italic'})}${T(135,250,'Аружан',{f:'Caveat',w:700,s:46,c:'#b8506f'})}${T(135,300,'5 тамыз · 17:00',{s:13,c:'#8c3a55',w:600})}${T(135,320,'Жаркент қаласы',{s:11,c:'#8c3a55',w:500})}${[[40,420],[80,445],[200,430],[235,450],[135,455]].map(([x,y])=>`<g transform="translate(${x},${y})"><circle r="9" fill="#f29bb3"/><circle r="4" fill="#ffe08a"/></g>`).join('')}`},
+{t:'Жас батыр',ev:'Сүндет той',d:'Көк аспан, жасыл төбе, тай мен шарлар, жарқын түстер.',
+ style:'ашық көк аспан (#8fd3ff), жасыл төбелер, кішкентай тай, түрлі түсті шарлар, жуан дөңгелек қаріп (Rubik 800), жарқын әрі көңілді; шарлар жоғары қалқып, тай секіріп кіреді',
+ scenes:'1) аспан мен төбе, шарлар ұшып шығады; 2) «Сүндет той» жазуы серпіліп шығады; 3) баланың есімі мен жасы; 4) күні, уақыты, мекенжайы; 5) тай шауып өтіп, «Келіңіздер, қуанышымызға ортақ болыңыздар!»',
+ art:`<rect width="270" height="480" fill="#8fd3ff"/><circle cx="220" cy="70" r="26" fill="#ffe27a"/><path d="M0 360 Q80 320 160 350 T270 340 V480 H0Z" fill="#5cc46a"/><path d="M0 400 Q120 370 270 395 V480 H0Z" fill="#3fa456"/>${[['#ff5a5a',50,120],['#ffd23f',85,95],['#5a7dff',190,140]].map(([c,x,y])=>`<path d="M${x} ${y+28} q4 40 -6 70" stroke="#fff" fill="none"/><ellipse cx="${x}" cy="${y}" rx="18" ry="22" fill="${c}"/><ellipse cx="${x-6}" cy="${y-8}" rx="4" ry="6" fill="#fff" opacity=".6"/>`).join('')}<g transform="translate(150,330)"><ellipse cx="0" cy="0" rx="34" ry="16" fill="#9a5b34"/><rect x="-26" y="8" width="7" height="28" rx="3" fill="#7a4524"/><rect x="18" y="8" width="7" height="28" rx="3" fill="#7a4524"/><path d="M26 -6 L44 -30 L56 -24 L42 4Z" fill="#9a5b34"/><circle cx="52" cy="-26" r="3" fill="#2a1a10"/><path d="M-34 -4 q-14 6 -12 20" stroke="#3b2414" stroke-width="5" fill="none"/></g>${T(135,215,'СҮНДЕТ ТОЙ',{w:800,s:32,c:'#fff'})}${T(135,250,'Ерасыл · 5 жас',{w:700,s:18,c:'#1d3d7a'})}${T(135,450,'20 маусым · 12:00',{w:700,s:14,c:'#fff'})}`},
+{t:'Конфетти',ev:'Туған күн',d:'Сары фон, ұшқан конфетти, торт пен үлкен сан.',
+ style:'жарқын сары фон (#ffcf3f), түрлі түсті конфетти, үлкен жас саны, торт пен шам, жуан қаріп; конфетти жауып, сан серпіліп шығады, шам жыпылықтайды',
+ scenes:'1) конфетти жарылып, үлкен сан шығады; 2) «Туған күн» және есім; 3) торт, шамдар жанады; 4) күні, уақыты, мекенжайы; 5) «Тойға шақырамыз!» деп конфетти қайта жауады',
+ art:`<rect width="270" height="480" fill="#ffcf3f"/>${(()=>{let s=9,o='';const cs=['#ff3d2e','#2f6bd9','#2fb35b','#ff7ac6','#fff'];for(let i=0;i<46;i++){s=s*16807%2147483647;const x=s%270;s=s*16807%2147483647;const y=s%480;o+=`<rect x="${x}" y="${y}" width="6" height="10" rx="2" fill="${cs[i%5]}" transform="rotate(${s%180} ${x} ${y})"/>`}return o})()}${T(135,200,'7',{w:800,s:150,c:'#ff3d2e'})}${T(135,250,'ТУҒАН КҮН!',{w:800,s:30,c:'#1c1820'})}<g transform="translate(135,340)"><rect x="-50" y="-10" width="100" height="44" rx="8" fill="#ff7ac6"/><rect x="-50" y="-10" width="100" height="12" rx="6" fill="#fff"/>${[-24,0,24].map(x=>`<rect x="${x-3}" y="-34" width="6" height="24" rx="2" fill="#2f6bd9"/><ellipse cx="${x}" cy="-40" rx="4" ry="7" fill="#ff7a1a"/>`).join('')}</g>${T(135,430,'Айсұлу · 14 наурыз · 15:00',{w:700,s:13,c:'#1c1820'})}`},
+{t:'Алтын мерей',ev:'Мерейтой',d:'Қою көк, ірі алтын сан, лавр шоқтары, салтанатты.',
+ style:'қою көк фон (#14213d), алтын градиентті ірі сан (жас), лавр шоқтары, классикалық серифті жазу; сан алтынмен жарқырап шығады, баяу әрі салтанатты қозғалыс',
+ scenes:'1) лавр шоқтары ашылып, ортада алтын сан; 2) «Мерейтой» және мерейтой иесінің есімі; 3) отбасы атынан құрметті шақыру сөзі; 4) күні, уақыты, мекенжайы; 5) «Сіздерді асыға күтеміз»',
+ art:`<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#c8952e"/></linearGradient></defs><rect width="270" height="480" fill="#14213d"/>${stars(30,'#fff')}${T(135,110,'МЕРЕЙТОЙ',{s:14,c:'#d9b45a',ls:4})}${T(135,250,'60',{f:'Cormorant Garamond',w:700,s:150,c:'url(#gd)'})}${[0,1].map(k=>`<g transform="translate(135,200) scale(${k?-1:1},1)">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${-78+i*4}" cy="${50-i*22}" rx="11" ry="5" fill="#d9b45a" transform="rotate(${-60+i*12} ${-78+i*4} ${50-i*22})"/>`).join('')}</g>`).join('')}${T(135,320,'Сәуле Ахметқызы',{f:'Cormorant Garamond',w:600,s:28,c:'#f6ead0',st:'italic'})}<path d="M100 345 H170" stroke="#d9b45a"/>${T(135,372,'3 қазан · 18:00',{s:13,c:'#f6ead0',w:500})}`},
+{t:'Пастель бесік',ev:'Бесік той · Шілдехана',d:'Пастель күлгін, ай мен жұлдыз, тербелген бесік.',
+ style:'пастель күлгін-көгілдір фон (#e9e4ff), жарты ай, ұсақ жұлдыздар, ағаш бесік ақырын тербеледі, жұмсақ дөңгелек қаріп; бәрі баяу, тыныш, әлди әуені сияқты',
+ scenes:'1) ай мен жұлдыздар жанады; 2) бесік тербеліп көрінеді, «Бесік той»; 3) нәрестенің есімі; 4) күні, уақыты, мекенжайы; 5) «Шаңырағымыздың қуанышын бөлісіңіздер»',
+ art:`<rect width="270" height="480" fill="#e9e4ff"/>${stars(26,'#a99be8',5)}<path d="M200 60 a32 32 0 1 0 22 56 a26 26 0 1 1 -22 -56z" fill="#fff3b8"/>${T(135,170,'Бесік той',{f:'Rubik',w:800,s:34,c:'#5b4aa8'})}${T(135,200,'Нұрислам',{f:'Caveat',w:700,s:34,c:'#8b6fd6'})}<g transform="translate(135,320) rotate(-6)"><path d="M-70 0 Q0 60 70 0" fill="#d9b58a" stroke="#9a6b3a" stroke-width="3"/><path d="M-70 0 Q0 30 70 0" fill="#fff" opacity=".8"/><rect x="-6" y="-60" width="12" height="62" rx="5" fill="#9a6b3a"/><path d="M-80 -60 H80" stroke="#9a6b3a" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="8" r="12" fill="#f1c7a0"/></g>${T(135,430,'1 желтоқсан · 13:00',{w:700,s:13,c:'#5b4aa8'})}`},
+{t:'Алғашқы қадам',ev:'Тұсаукесер',d:'Жасыл шалғын, ала жіп, кішкентай іздер.',
+ style:'ашық жасыл шалғын (#dff3d6), ақ-қара ала жіп, кішкентай табан іздері, қайшы, жарқын әрі мейірімді түстер; іздер бірінен соң бірі пайда болып, ала жіп қиылады',
+ scenes:'1) табан іздері шалғынмен жүріп келеді; 2) ала жіп тартылып, «Тұсаукесер»; 3) баланың есімі мен жасы; 4) күні, уақыты, мекенжайы; 5) жіп қиылып, «Алғашқы қадамына куә болыңыздар!»',
+ art:`<rect width="270" height="480" fill="#dff3d6"/><path d="M0 300 Q135 270 270 300 V480 H0Z" fill="#b9e3a8"/>${T(135,110,'ТҰСАУКЕСЕР',{w:800,s:30,c:'#2f6b3a'})}${T(135,145,'Алтынай · 1 жас',{f:'Caveat',w:700,s:28,c:'#2f9e6b'})}<g>${Array.from({length:14},(_,i)=>`<rect x="${i*20}" y="228" width="20" height="8" fill="${i%2?'#1c1820':'#fff'}" transform="rotate(-4 135 232)"/>`).join('')}</g><g transform="translate(200,215) rotate(30)"><circle cx="-8" cy="0" r="7" fill="none" stroke="#ff3d2e" stroke-width="3"/><circle cx="8" cy="0" r="7" fill="none" stroke="#ff3d2e" stroke-width="3"/><path d="M-4 -6 L10 -36 M4 -6 L-10 -36" stroke="#888" stroke-width="3"/></g>${[[60,420],[85,390],[110,360],[135,330],[160,300]].map(([x,y],i)=>`<g transform="translate(${x+(i%2?12:0)},${y})"><ellipse rx="7" ry="11" fill="#f1c7a0"/>${[-5,-2,1,4].map(d=>`<circle cx="${d}" cy="-13" r="2" fill="#f1c7a0"/>`).join('')}</g>`).join('')}${T(135,465,'7 мамыр · 16:00',{w:700,s:13,c:'#2f6b3a'})}`},
+{t:'Дастархан',ev:'Құдалық',d:'Ескі қағаз, акварель дақтары, шәугім мен кесе.',
+ style:'ескі пергамент фон (#f4ead6), акварель дақтары, қолмен салынған шәугім мен кесе, серифті және қолжазба жазу; шәй құйылып, бу ақырын көтеріледі',
+ scenes:'1) акварель дақтары жайылып, «Дастархан» жазуы; 2) шәугімнен кесеге шәй құйылады; 3) «Құда түсу» және екі әулеттің аты; 4) күні, уақыты, мекенжайы; 5) «Ақ дастарханымыздың қонағы болыңыздар»',
+ art:`<rect width="270" height="480" fill="#f4ead6"/><circle cx="90" cy="250" r="70" fill="#e9c9a0" opacity=".45"/><circle cx="180" cy="300" r="60" fill="#b9d4c4" opacity=".45"/>${T(135,80,'ДАСТАРХАН',{f:'Cormorant Garamond',s:13,c:'#8a6a3a',ls:4})}${T(135,125,'Құдалық',{f:'Cormorant Garamond',w:600,s:44,c:'#4a3420',st:'italic'})}<path d="M95 140 Q135 132 175 140" stroke="#d9b45a" stroke-width="4" fill="none"/><g transform="translate(110,230) rotate(-18)"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#6fa8a0" stroke="#4a3420" stroke-width="2"/><path d="M40 -6 Q70 -10 78 10" stroke="#4a3420" stroke-width="8" fill="none"/><ellipse cx="0" cy="-30" rx="14" ry="6" fill="#d9b45a"/><path d="M-36 0 H36" stroke="#c0504d" stroke-dasharray="3 3"/></g><path d="M186 248 Q184 300 180 330" stroke="#8a5a2a" stroke-width="3" fill="none"/><path d="M140 330 Q180 380 220 330Z" fill="#fff" stroke="#4a3420" stroke-width="2"/><path d="M146 340 H214" stroke="#c0504d" stroke-dasharray="3 4" stroke-width="2"/>${T(135,410,'Ахметовтар · Сейітовтар',{f:'Cormorant Garamond',w:600,s:17,c:'#4a3420',st:'italic'})}${T(135,436,'22 ақпан · 19:00',{s:12,c:'#8a6a3a',w:600})}`},
+{t:'Шамшырақ',ev:'Корпоратив · Жаңа жыл',d:'Түнгі көк, жанып тұрған гирлянда, алтын жазу.',
+ style:'түнгі көк фон (#0d1b3e), жоғарыда иілген гирлянда шамдары жанып-сөнеді, алтын және ақ жазу, жеңіл қар; шамдар кезекпен жанып, жазу жарқырап шығады',
+ scenes:'1) гирлянда шамдары кезекпен жанады; 2) «Жаңа жыл кеші» жазуы; 3) компания атауы мен шақыру сөзі; 4) күні, уақыты, мекенжайы, дресс-код; 5) «Кездескенше!» және қар жауады',
+ art:`<rect width="270" height="480" fill="#0d1b3e"/>${stars(40,'#fff',11)}<path d="M-10 40 Q135 120 280 40" stroke="#2a3a5e" stroke-width="2" fill="none"/>${Array.from({length:11},(_,i)=>{const x=i*27,y=40+80*(1-Math.pow((x-135)/145,2))*.95;const c=['#ffd23f','#ff5a5a','#5ef0a0','#7ab8ff'][i%4];return `<circle cx="${x}" cy="${y+8}" r="12" fill="${c}" opacity=".25"/><ellipse cx="${x}" cy="${y+8}" rx="5" ry="7" fill="${c}"/>`}).join('')}${T(135,220,'ЖАҢА ЖЫЛ',{w:800,s:40,c:'#ffd76a'})}${T(135,256,'кеші',{f:'Cormorant Garamond',st:'italic',w:600,s:30,c:'#fff'})}<path d="M95 285 H175" stroke="#ffd76a"/>${T(135,315,'«Сапа» ЖШС ұжымы',{w:600,s:14,c:'#cfd8ff'})}${T(135,340,'27 желтоқсан · 19:00',{w:700,s:14,c:'#fff'})}${T(135,362,'Дресс-код: алтын және ақ',{w:500,s:11,c:'#ffd76a'})}`},
+{t:'Сабыр',ev:'Ас беру · Еске алу',d:'Сұр-ақ, жалғыз шам, байсалды серифті жазу.',
+ style:'жұмсақ сұр-ақ фон (#ecebe7), жалғыз шырақ жарығы, жұқа сызықтар, байсалды серифті жазу; қозғалыс өте баяу, ешқандай жарқыл мен көңілді элемент жоқ, музыка жоқ',
+ scenes:'1) шырақ ақырын жанады; 2) «Еске алу асы» және марқұмның есімі; 3) отбасы атынан сабырлы шақыру сөзі; 4) күні, уақыты, мекенжайы; 5) «Құран бағыштауға шақырамыз»',
+ art:`<rect width="270" height="480" fill="#ecebe7"/><circle cx="135" cy="160" r="70" fill="#fff6dc" opacity=".7"/><rect x="123" y="160" width="24" height="70" rx="4" fill="#fff" stroke="#c9c4b8"/><path d="M135 120 Q147 140 135 156 Q123 140 135 120Z" fill="#f2b84b"/><path d="M135 132 Q140 142 135 152 Q130 142 135 132Z" fill="#fff3c4"/>${T(135,290,'Еске алу асы',{f:'Cormorant Garamond',w:600,s:34,c:'#3b3a36'})}<path d="M105 305 H165" stroke="#a9a396"/>${T(135,335,'Марқұм Бақытжан Сейітұлы',{f:'Cormorant Garamond',w:500,s:17,c:'#3b3a36',st:'italic'})}${T(135,370,'10 қараша · 13:00',{s:12,c:'#6b675d',w:600})}${T(135,390,'Жаркент қаласы',{s:11,c:'#6b675d',w:500})}`}
+];
+const FIELDS='Деректер: есімдер — [ЕСІМДЕР]; күні — [КҮНІ]; уақыты — [УАҚЫТЫ]; мекенжайы — [МЕКЕНЖАЙ]; байланыс — [ТЕЛЕФОН].';
+const prompt=x=>`«${x.ev}» шақыру видеосын жаса.\n\nСтиль: ${x.style}.\n\nФормат: тік 9:16, 1080×1920, 20–25 секунд, 30 кадр/сек.\n\nКадрлар: ${x.scenes}.\n\nМәтін: дәстүрлі, сыпайы қазақша шақыру сөзін өзің жаз (3–4 сөйлем) және менің дауысыммен оқы. Күндер мен сандарды сөзбен айт. Субтитр дауыспен синхрон шықсын.\n\nЕрежелер: қазақ әріптері (ә, ғ, қ, ң, ө, ұ, ү, һ, і) дұрыс көрінсін; мәтін экранның қауіпсіз аймағында тұрсын; есімдер мен күнді дәл мен жазғандай қолдан.\n\nТоқтау: алдымен мәтінді және бір кадрды сурет етіп көрсет. Мен «ок» десем ғана озвучка мен рендер жаса.\n\n${FIELDS}`;
+const renderInv=()=>{
+  au.pause();
+  tabs.innerHTML=tabsHTML('invites');
+  document.getElementById('ttl').textContent='Шақыру стильдері';
+  main.innerHTML=`<span class="badge">Промпт кітапханасы</span>
+  <h1>Той және іс-шара шақырулары</h1>
+  <p class="lead">Дайын стильдер. Промптты ашып көшіріңіз де, соңындағы <b>[ЕСІМДЕР]</b>, <b>[КҮНІ]</b>, <b>[МЕКЕНЖАЙ]</b> орнына өз деректеріңізді жазыңыз. Формат, субтитр және тоқтау ережесі промпттың ішінде бар.</p>
+  <div class="ig">${INV.map((x,i)=>`<article class="ic"><div class="ip"><svg viewBox="0 0 270 480" role="img" aria-label="${esc(x.ev)}: ${esc(x.t)} стилінің үлгісі">${x.art}</svg></div>
+   <div class="ib"><span class="inum">${String(i+1).padStart(2,'0')} · ${esc(x.ev)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+   <details><summary>Промптты көру</summary><pre>${esc(prompt(x))}</pre><button class="cp" data-i="${i}">⧉ Көшіру</button></details></div></article>`).join('')}</div>
+  <p class="note" style="margin-top:20px">Мұқабалардағы есімдер, күндер мен мекенжайлар — үлгі.</p>`;
+  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(prompt(INV[+b.dataset.i]));b.textContent='✓ Көшірілді'}catch(e){b.textContent='Қолмен белгілеп көшіріңіз'}setTimeout(()=>{b.textContent='⧉ Көшіру'},2200)});
+  tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'});
+};
+
 const render=id=>{
   const i=Math.max(0,L.findIndex(l=>l.id===id)),l=L[i];
   au.pause();
-  tabs.innerHTML=L.map(x=>`<a href="#${x.id}" class="${x.id===l.id?'on':''} ${doneSet.has(x.id)?'done':''}">${L.indexOf(x)+1}. ${esc(x.tab.replace(/^\d+\.\s*/,''))}</a>`).join('');
+  tabs.innerHTML=tabsHTML(l.id);
   document.getElementById('ttl').textContent=`${i+1}-сабақ`;
   document.getElementById('prog').textContent=`${doneSet.size} / ${L.length} сабақ өтілді`;
   main.innerHTML=`<span class="badge">${i+1}-сабақ</span>
@@ -375,7 +453,7 @@ const render=id=>{
   main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='✓ Көшірілді'}catch(e){b.textContent='Қолмен белгілеп көшіріңіз'}setTimeout(()=>{b.textContent='⧉ Көшіру'},2200)});
   tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'});
 };
-const go=()=>{render((location.hash||'#s1').slice(1));window.scrollTo(0,0)};
+const go=()=>{const h=(location.hash||'#s1').slice(1);if(h==='invites')renderInv();else render(h);window.scrollTo(0,0)};
 window.addEventListener('hashchange',go);
 go();
 }
