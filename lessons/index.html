@@ -118,6 +118,32 @@ h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
 .dot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--red);opacity:.6;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{from{transform:scale(.5);opacity:.8}to{transform:scale(1.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dot::after{animation:none}}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.fc{position:relative;border-radius:10px;padding:5px 4px 4px;display:grid;justify-items:center;gap:2px;font:700 9.5px Inter,sans-serif;text-align:center}
+.fc b{justify-self:start;font:800 8px/1.1 Rubik,sans-serif;text-align:left}
+.fc svg{width:100%;height:62px}
+.g3 .fc svg{height:96px}
+.fc span{color:#1c1820;background:rgba(255,255,255,.85);border-radius:5px;padding:1px 4px}
+.swc{position:relative;background:#fff;border:1px solid #e2dbd6;border-radius:14px;padding:12px;display:grid;gap:6px;font-size:12px}
+.swc .dot{top:22px;right:12px}
+.swc small{font:800 11px Rubik,sans-serif;color:#2f9e6b}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sw i{height:44px;border-radius:9px;border:1px solid #e2dbd6}
+.upl{justify-self:end;width:110px;border:1px solid #e2dbd6;border-radius:12px;background:#fff;overflow:hidden;font-size:11px}
+.upl svg{width:100%;height:96px;background:#eeeae6;filter:grayscale(1)}
+.upl p{padding:4px 8px}
+.ins{position:relative;background:#fff;border:1px solid #e2dbd6;border-radius:12px;padding:10px;font-size:12px;line-height:1.45}
+.ins mark{background:#fff3b0}
+.hk{position:relative;background:#fff;border:1px solid #e2dbd6;border-radius:12px;padding:8px 10px;font-weight:700;font-size:12.5px}
+.hk small{display:block;font:800 9.5px Rubik,sans-serif;color:#2f9e6b;text-transform:uppercase}
+.hk.on{border:2px solid #e8b54a;background:#fff8e1}
+.chk{display:grid;gap:3px;font-size:12px;font-weight:600}
+.chk span::before{content:"✓ ";color:#2f9e6b;font-weight:800}
+.pv{justify-self:center;width:62%;border-radius:12px;background:#fbf3e0;padding:10px;display:grid;gap:4px;position:relative}
+.pv h5{margin:0;font:800 14px/1.1 Rubik,sans-serif;color:#1f2a5c}
+.pv h5 u{text-decoration:none;color:#e8b54a}
+.pv svg{height:110px;width:100%}
 .done{margin-top:26px;border-radius:26px;background:var(--dark);color:#fff;padding:clamp(20px,3vw,30px)}
 .done h2{font-size:34px}
 .done ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
@@ -165,6 +191,15 @@ const btn=(t,tap,alt)=>`<div class="btn${alt?' alt':''}">${t}${tap?D:''}</div>`;
 const fld=(l,v,tap)=>`<div class="fld">${l}<span>${v}</span>${tap?D:''}</div>`;
 const plan=(n,p,on,tap)=>`<div class="plan${on?' on':''}"><b>${n}</b><p>${p}</p>${tap?D:''}</div>`;
 const g4=tap=>`<div class="g4">${[['#fde2d0','1. Пастель'],['#3b2a8c','2. Неон'],['#f3d9b5','3. Жылы 3D'],['#fff3c4','4. Комикс']].map((c,i)=>`<div style="background:${c[0]}"><span>${c[1]}</span>${tap===i?D:''}</div>`).join('')}</div>`;
+const fig=(o={})=>{const sh=o.sh||'#2f9e6b',sk=o.sk||'#f1c7a0',hr=o.hr||'#1c1820',pose=o.pose||'stand';
+ const arms=pose==='joy'?`<path d="M30 52 L16 26 M70 52 L84 26" stroke="${sh}" stroke-width="9" stroke-linecap="round"/><circle cx="16" cy="24" r="5" fill="${sk}"/><circle cx="84" cy="24" r="5" fill="${sk}"/>`:pose==='talk'?`<path d="M30 52 L24 84 M70 52 L90 40" stroke="${sh}" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="87" r="5" fill="${sk}"/><circle cx="92" cy="38" r="5" fill="${sk}"/>`:`<path d="M30 52 L24 84 M70 52 L76 84" stroke="${sh}" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="87" r="5" fill="${sk}"/><circle cx="76" cy="87" r="5" fill="${sk}"/>`;
+ const mouth=pose==='joy'?'<path d="M43 36 Q50 44 57 36" fill="#7a2a2a"/>':pose==='talk'?'<ellipse cx="50" cy="38" rx="4" ry="3" fill="#7a2a2a"/>':'<path d="M44 37 Q50 41 56 37" stroke="#7a2a2a" stroke-width="2" fill="none"/>';
+ return `<svg viewBox="0 0 100 150" aria-hidden="true"><ellipse cx="50" cy="146" rx="26" ry="4" fill="rgba(0,0,0,.12)"/><rect x="38" y="96" width="10" height="46" rx="4" fill="#23304d"/><rect x="52" y="96" width="10" height="46" rx="4" fill="#23304d"/><path d="M30 50 Q50 42 70 50 L70 100 L30 100Z" fill="${sh}"/>${arms}<circle cx="50" cy="28" r="18" fill="${sk}"/><path d="M32 26 Q34 6 50 8 Q68 8 68 26 Q60 16 46 18 Q38 18 32 26Z" fill="${hr}"/>${o.gl?'<circle cx="43" cy="29" r="5" fill="none" stroke="#1c1820" stroke-width="2"/><circle cx="57" cy="29" r="5" fill="none" stroke="#1c1820" stroke-width="2"/><path d="M48 29h4" stroke="#1c1820" stroke-width="2"/>':'<circle cx="44" cy="28" r="2" fill="#1c1820"/><circle cx="56" cy="28" r="2" fill="#1c1820"/>'}${mouth}</svg>`};
+const card=(bg,lab,o,tap,tx)=>`<div class="fc" style="background:${bg}">${tx?`<b style="color:${tx}">Бір күнде<br>1 видео</b>`:''}${fig(o)}<span>${lab}</span>${tap?D:''}</div>`;
+const g6=tap=>`<div class="g6">${[['#fde2d6','1. Пастель',{sh:'#7d8fd6'},'#b35a3a'],['#22184a','2. Неон',{sh:'#ff4d2e',sk:'#5ef0e0'},'#5ef0e0'],['#f6b66b','3. Жылы 3D',{sh:'#2f6bd9'},'#7a3b10'],['#ffe14d','4. Комикс',{sh:'#2f6bd9'},'#141016'],['#dbe9ee','5. Акварель',{sh:'#7d8fa6'},'#4a6070'],['#b0607a','6. Силуэт',{sh:'#141016',sk:'#141016',hr:'#141016'},'#ffe2c0']].map((c,i)=>card(c[0],c[1],c[2],tap===i,c[3])).join('')}</div>`;
+const poses=(tap,gl)=>`<div class="g3">${[['#fdecd2','Тұрған','stand'],['#e2eefb','Сөйлеп тұр','talk'],['#e2f3e6','Қуанған','joy']].map((c,i)=>card(c[0],c[1],{pose:c[2],gl},tap===i)).join('')}</div>`;
+const sw=(tap)=>`<div class="swc"><small>Менің стилім</small><div class="sw">${['#e8b54a','#1f2a5c','#fbf3e0'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><p><b>Қаріп:</b> Rubik 800 / Inter</p><p><b>Фон:</b> кілегей, жұмсақ градиент</p><p><b>Қозғалыс:</b> баяу, жұмсақ</p>${tap?D:''}</div>`;
+const hk=(n,k,t,on)=>`<div class="hk${on?' on':''}"><small>${n} · ${k}</small>${t}${on?D:''}</div>`;
 const vid=(t,tap)=>`<div class="ph"><div class="sc"><div class="vid"><h4>${t}</h4><div class="pl">▶${tap?D:''}</div><div class="vb">▶<i></i>0:05 / 0:15</div></div></div></div>`;
 
 const L=[
@@ -243,19 +278,39 @@ const L=[
       [vid('Жаркент мешіті',0),'Дейін'],[vid('<u>Жаркент мешіті</u>',0),'Кейін: мәтін үлкейді, түсі өзгерді']]},
  {h:'Телефонға сақтап, жариялаңыз',p:'Чаттағы видеоны басып ашыңыз да, жоғарыдағы <b>Скачать</b> батырмасын басыңыз. Видео телефонға сақталады, оны Instagram, TikTok немесе YouTube Shorts-қа сала аласыз.',
   sl:[[`<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><small>reels_v2.mp4</small><span style="position:relative;font-size:14px">⤓ Скачать${D}</span></div><div class="vid"><h4><u>Жаркент мешіті</u></h4><div class="pl">▶</div></div></div></div>`,'Видеоны ашып, <b>Скачать</b> басыңыз.']]}
- ],done:['Сценарий','Стиль','Дайын MP4','Түзету'],next:'келесі сабақта өз стиліңіз бен кейіпкеріңізді жасаймыз.'}
+ ],done:['Сценарий','Стиль','Дайын MP4','Түзету']},
+{id:'s6',tab:'6. Стиль және кейіпкер',t:'Стиль және кейіпкер',lead:'Видеоларыңыз бірден танылсын: бір стиль, бір түстер жиыны, бір кейіпкер. 7 қадам, шамамен 25 минут.',time:'25 минут',a:'l6',
+ steps:[
+ {h:'Стиль нұсқаларын көріңіз',p:'Стиль — видеоның көрінісі: сурет түрі, түстер, қаріп, қозғалыс. Claude бір кадрды бірнеше стильде салып көрсетеді, сіз таңдайсыз.',copy:'«Жаркент мешіті» тақырыбына бір кадрды 6 стильде салып көрсет: пастель, неон, жылы 3D, комикс, акварель, силуэт. Әр нұсқаның астына стиль атын жаз.',tips:[['','Дайын стиль скиллдері де бар: <b>Rivera Motion</b> — кинодай моушн-графика, <b>Vizavi Motion</b> — қозғалатын мәтін (кинетикалық типографика). Промптқа «Rivera стилінде» деп қосуға болады.']],
+  sl:[[scr('',`${me('Бір кадрды 6 стильде сал')}${g6(3)}`),'Claude 6 нұсқа көрсетеді. Ұнағанын нөмірімен жазыңыз, мысалы «4».']]},
+ {h:'Өз стиліңізді сипаттаңыз',p:'Таңдаған стильді нақтылаңыз: негізгі түстер, фон, қаріп, көңіл күй. Неғұрлым нақты жазсаңыз, видеолар соғұрлым бірдей шығады.',copy:'4-стиль негізінде менің стиль карточкамды жаса: 3 негізгі түс (hex кодымен), фон, тақырып пен мәтін қаріпі, анимация жылдамдығы. Түстер: жылы сары мен қою көк. Көңіл күйі: жайлы, сенімді.',
+  sl:[[scr('',`${me('Менің стиль карточкамды жаса')}${sw(1)}`),'Claude түстер, қаріп пен қозғалыс жазылған карточка береді.']]},
+ {h:'Кейіпкер жасаңыз',p:'Кейіпкер — барлық видеода жүретін бір персонаж: өз бейнеңіз не брендіңіздің кейіпкері. Сыртқы түрін сипаттаңыз, Claude оны үш қалыпта салады.',copy:'Видеоларыма тұрақты кейіпкер жаса: 25 жастағы жігіт, қысқа қара шаш, жасыл худи, көзілдірік, көңілді мінез. Оны 3 қалыпта сал: тұрған, сөйлеп тұрған, қуанған. Стилі — менің стиль карточкам.',tips:[['','Кейіпкерді толық денесімен, көлемді, түрлі түсті киіммен салуды сұраңыз. Кодпен әдемі шықпаса, Claude оны ашық айтады.']],
+  sl:[[scr('',`${me('Тұрақты кейіпкер жаса: жасыл худи, көзілдірік. 3 қалыпта сал')}${poses(1,1)}`),'Үш қалыпты салыстырып, бетін, шашын, киімін тексеріңіз.']]},
+ {h:'Үлгі сурет бойынша кейіпкер',p:'Өз фотоңыз немесе ойлап тапқан кейіпкеріңіздің суреті болса, соны жіберіңіз. Claude соған ұқсас кейіпкерді сіздің стиліңізде салады.',copy:'Мына суреттегі кейіпкерге ұқсас кейіпкер жаса: бет пішіні, шашы, киімі мен түстері сақталсын. Менің стилімде, 3 қалыпта сал: тұрған, сөйлеп тұрған, қуанған.',tips:[['warn','Өз фотоңызды не өзіңіз ойлап тапқан кейіпкерді жіберіңіз. Белгілі мультфильм кейіпкерлерін (Disney, Pixar т.б.) Claude көшірмейді: олар авторлық құқықпен қорғалған.']],
+  sl:[[scr('',`<div class="upl">${fig({sh:'#777'})}<p>🖼 ulgi.jpg</p></div>${me('Осы суреттегі кейіпкерге ұқсас етіп жаса',1)}${th('Шашы, бет пішіні, киімі сақталды')}`),'Суретті «+» арқылы тіркеп, промптты жіберіңіз.'],
+      [scr('',`${cl('Сіздің стиліңізде:')}${poses(-1,0)}`),'Нәтиже сіздің түстеріңізбен шығады.']]},
+ {h:'Стиль мен кейіпкерді сақтаңыз',p:'Келесі видеолар да дәл осындай болуы үшін Claude-тан стиль мен кейіпкердің қысқа сипаттамасын сұраңыз да, оны жоба нұсқауларына қосыңыз.',copy:'Стиль карточкам мен кейіпкерімнің толық сипаттамасын бір абзацпен жаз. Оны жоба нұсқауларына қосамын, келесі видеоларда осыны қолдан.',
+  sl:[[scr('Проекты',`${row('▣','Менің видеоларым',{em:'жоба'})}${row('✎','Инструкции',{em:'өңдеу',tap:1})}${row('📎','Файлы')}`),'Жобаны ашып, <b>Инструкции</b> бөлімін басыңыз.'],
+      [scr('<span>✕</span>Инструкции<span style="position:relative">✓'+D+'</span>',`<div class="ins"># Видео жобасының нұсқаулары<br>Маған қазақша жауап бер. Жауаптар қысқа болсын.<br><mark>Стиль: жылы сары #e8b54a, қою көк #1f2a5c, кілегей фон. Кейіпкер: жасыл худи, көзілдірік, қысқа қара шаш.</mark></div>`),'Сипаттаманы соңына қосып жазыңыз да, <b>✓</b> басыңыз.']]},
+ {h:'Хук жасаңыз',p:'Хук — видеоның алғашқы 1–2 секунды: көрермен әрі қарай көре ме, жоқ па, сонда шешіледі. Claude-тан бірнеше нұсқа сұрап, ең күштісін таңдаңыз.',copy:'«Жаркент мешіті» тақырыбына 4 түрлі хук жаз: сұрақ, қызығушылық, жиі қате, уәде. Әрқайсысы 8 сөзден аспасын. Таңдағанымды видеоның алғашқы кадрында ірі мәтінмен көрсет.',tips:[['','Хукта сан не факт болса, ол рас болсын. Claude-тан дереккөзін сұраңыз: ойдан шығарылған сан сенімді түсіреді.']],
+  sl:[[scr('',`${me('«Жаркент мешіті» тақырыбына 4 хук жаз')}${hk(1,'Сұрақ','Бір шегесіз мешіт қалай тұр?')}${hk(2,'Қызығушылық','Бұл мешітті қытай шебері салған')}${hk(3,'Жиі қате','Көпшілік мұны ғибадатхана деп ойлайды',1)}${hk(4,'Уәде','15 секундта бар тарихын айтам')}`),'Ұнаған хуктың нөмірін жазыңыз.']]},
+ {h:'Жаңа видеода қолданыңыз',p:'Енді жаңа чатта тек тақырыпты жазсаңыз жеткілікті: стиль, кейіпкер мен дауыс нұсқаулардан өздігінен алынады.',copy:'Менің стилім мен кейіпкеріммен, менің дауысыммен «Таңғы ас» туралы 15 секундтық Reels жаса. Алдымен сценарийді көрсет.',
+  sl:[[scr('',`${me('«Таңғы ас» туралы 15 секундтық Reels жаса',1)}<div class="chk"><b style="font-size:12px;color:#6d6570">Нұсқаулардан алдым:</b><span>Стиль: жылы сары, қою көк</span><span>Кейіпкер: жасыл худи, көзілдірік</span><span>Дауыс: сіздің дауысыңыз</span></div><div class="pv"><h5>Таңғы ас <u>неге</u> маңызды?</h5>${fig({pose:'talk',gl:1})}</div>`),'Тек тақырыпты жазасыз: қалғаны нұсқаулардан алынады.']]}
+ ],done:['Стиль','Түстер','Кейіпкер','Хук','Нұсқауларда сақталды'],next:'лимитті үнемдеп, көбірек видео жасауды үйренеміз.'}
 ];
 
 const main=document.getElementById('main'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
 let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem('ls-done')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ls-done',JSON.stringify([...doneSet]))}catch(e){}};
-const HERO={s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4'};
+const HERO={s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4',s6:'char'};
 const heroSVG=k=>{
   const ph='<rect x="-46" y="-80" width="92" height="160" rx="16" fill="#141016"/><rect x="-38" y="-70" width="76" height="140" rx="10" fill="#fff"/>';
   const art={phone:ph+'<rect x="-30" y="-58" width="44" height="12" rx="6" fill="#ece6e2"/><rect x="-14" y="-40" width="44" height="12" rx="6" fill="#ff3d2e"/><rect x="-30" y="-22" width="52" height="12" rx="6" fill="#ece6e2"/>',
     card:'<rect x="-80" y="-50" width="160" height="100" rx="14" fill="#141016"/><rect x="-62" y="-28" width="30" height="22" rx="4" fill="#ffe14d"/><rect x="-62" y="18" width="90" height="10" rx="5" fill="#fff"/><text x="40" y="-12" fill="#ff3d2e" font-family="Rubik" font-weight="800" font-size="22">PRO</text>',
     zip:'<rect x="-50" y="-60" width="100" height="120" rx="12" fill="#141016"/><path d="M-6 -60v14h12v-14M-6 -42h12v10h-12zM-6 -28h12v10h-12z" fill="#ffe14d"/><rect x="-30" y="20" width="60" height="22" rx="6" fill="#ff3d2e"/><text x="0" y="36" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="700" font-size="13">ZIP</text>',
     mic:'<rect x="-22" y="-70" width="44" height="80" rx="22" fill="#141016"/><path d="M-40 -10a40 40 0 0080 0" stroke="#141016" stroke-width="8" fill="none"/><rect x="-4" y="30" width="8" height="30" fill="#141016"/>'+Array.from({length:9},(_,i)=>`<rect x="${70+i*12}" y="${-6-((i*37)%5)*8}" width="6" height="${12+((i*37)%5)*16}" rx="3" fill="#ff3d2e"/><rect x="${-124+i*12}" y="${-6-((i*53)%5)*8}" width="6" height="${12+((i*53)%5)*16}" rx="3" fill="#ff3d2e"/>`).join(''),
+    char:'<g transform="translate(-110,-80) scale(1.05)">'+fig({pose:'joy',gl:1}).replace('<svg ','<svg width="100" height="150" ')+'</g><g transform="translate(20,-40)"><path d="M10 40 Q0 0 40 0 Q90 0 90 40 Q90 70 60 66 Q48 64 44 76 Q36 92 20 80 Q10 70 10 40Z" fill="#fff"/><circle cx="34" cy="22" r="8" fill="#ff3d2e"/><circle cx="58" cy="16" r="8" fill="#1f2a5c"/><circle cx="74" cy="34" r="8" fill="#e8b54a"/><circle cx="30" cy="46" r="8" fill="#2f9e6b"/></g>',
     mp4:ph+'<path d="M-38 30 L-10 0 L12 22 L24 10 L38 26 V70 H-38Z" fill="#7fc79a"/><circle cx="20" cy="-30" r="10" fill="#ffb84d"/><circle cx="0" cy="-6" r="16" fill="#141016"/><path d="M-5 -14 L9 -6 L-5 2Z" fill="#fff"/><rect x="40" y="30" width="56" height="26" rx="13" fill="#ff3d2e"/><text x="68" y="48" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="800" font-size="14">MP4</text>'};
   return `<svg viewBox="-200 -105 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle r="96" fill="#fff6c9"/><path d="M-150 -60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff3d2e"/><g transform="translate(0,4)">${art[k]}</g></svg>`;
 };
