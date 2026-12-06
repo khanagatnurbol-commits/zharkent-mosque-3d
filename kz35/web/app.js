@@ -8,6 +8,8 @@ const CUES=(await (await fetch('/web/cues.json')).json()).cues.filter(c=>!c.titl
 const TM=await (await fetch('/web/timing.json')).json();
 const YR={metro:'1988',koksaray:'2008',moinak:'1985 <span>(2005 — қайта жалғасты)</span>',rail:'2012',bakad:'2018',semey:'1998',bukh:'2021',mosque:'2019',adp:'2011',lrt:'2017'};
 const toU=T=>{const w=TM.warp.find(w=>T>=w.n0&&T<w.n1)||TM.warp.at(-1);return w.t0+(T-w.n0)*(w.t1-w.t0)/(w.n1-w.n0)};
+// facts (titr) wait until the ordinal + start-year line has been spoken over the map
+const adjT=sp=>{const oe=TM.oend&&TM.oend[sp.id];if(!oe||!sp.titr)return sp.titr;const ue=toU(oe+0.15);return sp.titr.map(c=>({...c,t0:Math.max(c.t0,ue)})).filter(c=>c.t1-c.t0>0.25)};
 const PH={metro:['metro.jpg','Алматы метросы, «Алатау» бекеті','Wikimedia Commons • CC BY-SA 4.0'],
  koksaray:['koksaray.jpg','Көксарай су реттегіші, ғарыштан түсірілген','Wikimedia Commons • Public domain'],
  moinak:['moinak.jpg','Мойнақ СЭС','Wikimedia Commons • CC BY-SA 3.0'],
@@ -222,7 +224,7 @@ window.renderFrame=async T=>{
  else if(sp.custom==='final')await renderFinal(t);
  else{
   if(t<sp.tMapEnd)await renderMapPhase(sp,t);else await renderBuild(sp,t);
-  header(sp,t);chips(sp,t);if(built[sp.id]&&built[sp.id].chip&&t>=sp.tMapEnd)setHTML('chips',`<div class="chip a">${built[sp.id].chip}</div>`);titr(sp.titr,t);
+  header(sp,t);chips(sp,t);if(built[sp.id]&&built[sp.id].chip&&t>=sp.tMapEnd)setHTML('chips',`<div class="chip a">${built[sp.id].chip}</div>`);titr(adjT(sp),t);
  }
  photo(sp,t);subs(T);
  // flash dips at cuts

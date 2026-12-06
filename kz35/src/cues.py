@@ -22,7 +22,8 @@ for s in SEG:
 TOTAL=round(n,3)
 for w in warp: print(w['id'],'%.2f-%.2f (old %.1f-%.1f)'%(w['n0'],w['n1'],w['t0'],w['t1']))
 print('TOTAL',TOTAL)
-json.dump({'I':I,'T':TOTAL,'warp':warp,'off':OFF},open('web/timing.json','w'),indent=0)
+OEND={k[:-2]:round(OFF[k]+D[k],3) for k in OFF if k.endswith('_o')}
+json.dump({'I':I,'T':TOTAL,'warp':warp,'off':OFF,'oend':OEND},open('web/timing.json','w'),indent=0)
 cues=[]
 def tokens(text,W):
     # display tokens: {disp|spoken} groups map several spoken words onto display words
