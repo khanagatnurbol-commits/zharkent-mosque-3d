@@ -1,5 +1,5 @@
 import numpy as np, wave, json
-SR=44100; T=120.0; N=int(SR*T); t=np.arange(N)/SR
+SR=44100; T=json.load(open('web/timing.json'))['T']; N=int(SR*T); t=np.arange(N)/SR
 def lp(x,fc):
     a=np.exp(-2*np.pi*fc/SR); y=np.empty_like(x); s=0.0
     # vectorized one-pole via lfilter-like loop in chunks
@@ -55,7 +55,8 @@ def rumble(a,b,g=0.25):
     s0=int(a*SR); s1=min(N,int(b*SR)); n=lp(rng.standard_normal(s1-s0),120); tt=np.linspace(0,1,s1-s0)
     sfx[s0:s1]+=g*np.sin(np.pi*tt)*n/np.abs(n).max()
 cuts=[2.4,4.8,6.3,8,9,12,22,23.1,25.3,32,33.1,35.2,42,42.9,45.4,51,51.9,54.4,60,60.9,62.6,69,69.9,72,79,79.9,81.6,88,88.8,90.4,97,97.8,101,111]
-cuts=[Wp(c) for c in cuts]+[TM['I'],0.4]
+cuts=[Wp(c) for c in cuts]+[TM['I'],0.4]+[w['n0'] for w in TM['warp']]
+cuts=sorted(set(round(c,1) for c in cuts))
 for c in cuts: whoosh(c,0.55,0.45)
 for a,b in [(0,2.4),(2.4,4.8),(12.2,16.8),(17,19),(20.2,21.8),(25.3,27.4),(35.2,36.8),(45.4,48.6),(48.6,51),(54.4,56.4),(62.6,64),(72,75.2),(81.6,85),(91.4,94.2),(101,103),(108.4,110.6)]: rumble(Wp(a),Wp(b),0.3)
 for c in [14,16,18.2,18.8,26.6,27.0,36.6,37.4,46.6,47.4,48.0,55.0,55.8,57.4,63.9,64.8,66.0,73.0,74.2,74.8,82.4,85.6,91.2,93,95,102.0,104.4,107.4,108.2]: clank(Wp(c),0.3,160+(c*37)%120)

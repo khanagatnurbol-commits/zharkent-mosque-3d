@@ -6,6 +6,7 @@ import {BUILDS} from './builds.js';
 const $=id=>document.getElementById(id);
 const CUES=(await (await fetch('/web/cues.json')).json()).cues.filter(c=>!c.title);
 const TM=await (await fetch('/web/timing.json')).json();
+const YR={metro:'1988',koksaray:'2008',moinak:'1985 <span>(2005 — қайта жалғасты)</span>',rail:'2012',bakad:'2018',semey:'1998',bukh:'2021',mosque:'2019',adp:'2011',lrt:'2017'};
 const toU=T=>{const w=TM.warp.find(w=>T>=w.n0&&T<w.n1)||TM.warp.at(-1);return w.t0+(T-w.n0)*(w.t1-w.t0)/(w.n1-w.n0)};
 const PH={metro:['metro.jpg','Алматы метросы, «Алатау» бекеті','Wikimedia Commons • CC BY-SA 4.0'],
  koksaray:['koksaray.jpg','Көксарай су реттегіші, ғарыштан түсірілген','Wikimedia Commons • Public domain'],
@@ -102,7 +103,7 @@ function header(sp,t){
  if(!sp||!sp.num){setHTML('hdr','');return}
  const k=EP(t,sp.t0+0.05,sp.t0+0.5);
  const n=sp.path.length;const steps=sp.path.map((p,i)=>{const ti=sp.t0+0.25+i*((sp.tSwitch+0.9-sp.t0)/n);return t>=ti?(i==n-1?`<b>${p}</b>`:p):null}).filter(Boolean);
- setHTML('hdr',`<span class="num">${sp.num}</span><span class="name">${sp.name}</span><div class="path">${steps.join(' → ')}</div>`);
+ setHTML('hdr',`<span class="num">${sp.num}</span><span class="name">${sp.name}</span><div class="path">${steps.join(' → ')}</div>${YR[sp.id]?`<div class="yr">Құрылысы басталған жыл: <b>${YR[sp.id]}</b></div>`:''}`);
  fade($('hdr'),k*(1-EP(t,sp.t1-0.3,sp.t1)));
 }
 function chips(sp,t){const a=(sp&&sp.chips||[]).filter(c=>t>=c.t0&&t<c.t1);setHTML('chips',a.map(c=>`<div class="chip ${c.cls||''}">${c.text}</div>`).join(''))}

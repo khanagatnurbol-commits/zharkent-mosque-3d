@@ -1,15 +1,16 @@
-import json,sys,base64,urllib.request,subprocess,os
+import json,sys,base64,urllib.request,subprocess,os,re
+SAY=lambda t:re.sub(r'\{([^|}]*)\|([^}]*)\}',r'\2',t)
 VOICE='KMUIPdxghSWOUWRT4NLe'
 S=json.load(open('src/script.json')); only=set(sys.argv[1:])
 def lim():
     r=urllib.request.Request('https://api.elevenlabs.io/v1/user/subscription',headers={'xi-api-key':'proxy-injected'})
     d=json.load(urllib.request.urlopen(r)); return d['character_limit']-d['character_count']
-need=sum(len(s['text']) for s in S if not only or s['id'] in only); left=lim()
+need=sum(len(SAY(s['text'])) for s in S if not only or s['id'] in only); left=lim()
 print('need',need,'left',left)
 if left<need*1.2: sys.exit('ElevenLabs лимиті жетпейді')
 for s in S:
     if only and s['id'] not in only: continue
-    body={'text':s['text'],'model_id':'eleven_v4','language_code':'kk','voice_settings':{'stability':0.5,'similarity_boost':0.8,'style':0.2,'use_speaker_boost':True}}
+    body={'text':SAY(s['text']),'model_id':'eleven_v4','language_code':'kk','voice_settings':{'stability':0.5,'similarity_boost':0.8,'style':0.2,'use_speaker_boost':True}}
     r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128',data=json.dumps(body).encode(),headers={'xi-api-key':'proxy-injected','content-type':'application/json'})
     d=json.load(urllib.request.urlopen(r,timeout=180))
     open(f"audio/{s['id']}.mp3",'wb').write(base64.b64decode(d['audio_base64']))
