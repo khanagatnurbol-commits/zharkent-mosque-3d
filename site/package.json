@@ -1,0 +1,1 @@
+{"name":"claude-kurs-site","private":true,"type":"module","scripts":{"build":"bash build.sh","dev":"bash build.sh && wrangler dev","deploy":"bash build.sh && wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
