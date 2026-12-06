@@ -18,8 +18,24 @@ export async function loadMap(name){
  const pos=geo.attributes.position;
  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const k=j*gw+i;pos.setY(k,Math.max(0,(h[k]-base))*upm*ex)}
  geo.computeVertexNormals();
- const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,roughness:1,metalness:0}));m.receiveShadow=true;
  const toMerc=(lon,lat)=>{const x=(lon+180)/360;const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;return[x,y]};
+ const mtl=new THREE.MeshStandardMaterial({map:tex,roughness:1,metalness:0});
+ // soft vignette at the plane edges so the map never reads as a cropped rectangle
+ let maskTex=null;
+ if(name==='kz'){const g=await (await fetch('/data/geo.json')).json();const cw=1536,ch=Math.round(cw*meta.H/meta.W);
+  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,cw,ch);
+  x.filter='blur(5px)';x.fillStyle='#fff';x.beginPath();
+  for(const [i,[lon,lat]] of g.kz[0].entries()){const [mx,my]=toMerc(lon,lat);const px=(mx-meta.merc[0])/(meta.merc[2]-meta.merc[0])*cw,py=(my-meta.merc[1])/(meta.merc[3]-meta.merc[1])*ch;i?x.lineTo(px,py):x.moveTo(px,py)}
+  x.closePath();x.fill();maskTex=new THREE.CanvasTexture(cv)}
+ // soft rounded vignette at the plane edges (no hard rectangle); on the KZ map neighbours are dimmed
+ const asp=(meta.W/meta.H).toFixed(3),EW=name==='kz'?0.2:0.22;
+ mtl.onBeforeCompile=sh=>{sh.uniforms.uBG={value:new THREE.Vector3(13/255,21/255,32/255)};sh.uniforms.uMask={value:maskTex};
+  sh.fragmentShader='uniform vec3 uBG;'+(maskTex?'uniform sampler2D uMask;':'')+'\n'+sh.fragmentShader.replace('#include <fog_fragment>',
+  `#include <fog_fragment>
+  {vec2 q=min(vMapUv,1.0-vMapUv)*vec2(1.0,1.0/${asp});float w=${EW.toFixed(3)};vec2 d=max(vec2(w)-q,0.0);float r=length(d)/w;float e=1.0-smoothstep(0.0,1.0,r);
+   ${maskTex?'float k=texture2D(uMask,vMapUv).r;gl_FragColor.rgb=mix(gl_FragColor.rgb*0.42+uBG*0.25,gl_FragColor.rgb,k);':''}
+   gl_FragColor.rgb=mix(uBG,gl_FragColor.rgb,e);}`)};
+ const m=new THREE.Mesh(geo,mtl);m.receiveShadow=true;
  const [mx0,my0,mx1,my1]=meta.merc;
  const hAt=(X,Z)=>{const u=(X/WW+.5)*(gw-1),v=(Z/HH+.5)*(gh-1);const i=Math.max(0,Math.min(gw-2,Math.floor(u))),j=Math.max(0,Math.min(gh-2,Math.floor(v)));const fu=Math.min(1,Math.max(0,u-i)),fv=Math.min(1,Math.max(0,v-j));
   const g=(a,b)=>Math.max(0,h[b*gw+a]-base)*upm*ex;return (g(i,j)*(1-fu)+g(i+1,j)*fu)*(1-fv)+(g(i,j+1)*(1-fu)+g(i+1,j+1)*fu)*fv};

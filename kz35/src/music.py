@@ -39,6 +39,10 @@ mus*=np.minimum(1,t/1.5)*np.minimum(1,(T-t)/2.5)
 mus/=np.abs(mus).max()
 # ---- SFX ----
 sfx=np.zeros(N); rng=np.random.default_rng(1)
+TM=json.load(open('web/timing.json'))
+def Wp(u):
+    for w in TM['warp']:
+        if w['t0']<=u<w['t1'] or w is TM['warp'][-1]: return w['n0']+(u-w['t0'])*(w['n1']-w['n0'])/(w['t1']-w['t0'])
 def whoosh(at,dur=0.6,g=0.5):
     s0=int(max(0,at-dur*0.6)*SR); L=int(dur*SR); s1=min(N,s0+L); n=rng.standard_normal(s1-s0)
     tt=np.arange(s1-s0)/L; env=np.sin(np.pi*tt)**2
@@ -51,9 +55,10 @@ def rumble(a,b,g=0.25):
     s0=int(a*SR); s1=min(N,int(b*SR)); n=lp(rng.standard_normal(s1-s0),120); tt=np.linspace(0,1,s1-s0)
     sfx[s0:s1]+=g*np.sin(np.pi*tt)*n/np.abs(n).max()
 cuts=[2.4,4.8,6.3,8,9,12,22,23.1,25.3,32,33.1,35.2,42,42.9,45.4,51,51.9,54.4,60,60.9,62.6,69,69.9,72,79,79.9,81.6,88,88.8,90.4,97,97.8,101,111]
+cuts=[Wp(c) for c in cuts]+[TM['I'],0.4]
 for c in cuts: whoosh(c,0.55,0.45)
-for a,b in [(0,2.4),(2.4,4.8),(12.2,16.8),(17,19),(20.2,21.8),(25.3,27.4),(35.2,36.8),(45.4,48.6),(48.6,51),(54.4,56.4),(62.6,64),(72,75.2),(81.6,85),(91.4,94.2),(101,103),(108.4,110.6)]: rumble(a,b,0.3)
-for c in [14,16,18.2,18.8,26.6,27.0,36.6,37.4,46.6,47.4,48.0,55.0,55.8,57.4,63.9,64.8,66.0,73.0,74.2,74.8,82.4,85.6,91.2,93,95,102.0,104.4,107.4,108.2]: clank(c,0.3,160+(c*37)%120)
+for a,b in [(0,2.4),(2.4,4.8),(12.2,16.8),(17,19),(20.2,21.8),(25.3,27.4),(35.2,36.8),(45.4,48.6),(48.6,51),(54.4,56.4),(62.6,64),(72,75.2),(81.6,85),(91.4,94.2),(101,103),(108.4,110.6)]: rumble(Wp(a),Wp(b),0.3)
+for c in [14,16,18.2,18.8,26.6,27.0,36.6,37.4,46.6,47.4,48.0,55.0,55.8,57.4,63.9,64.8,66.0,73.0,74.2,74.8,82.4,85.6,91.2,93,95,102.0,104.4,107.4,108.2]: clank(Wp(c),0.3,160+(c*37)%120)
 sfx=lp(sfx,6000)
 def save(fn,x):
     x=np.clip(x,-1,1); w=wave.open(fn,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes()); w.close()

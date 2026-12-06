@@ -4,7 +4,9 @@ import * as G from './geo.js';
 import {BUILDS} from './builds.js';
 
 const $=id=>document.getElementById(id);
-const CUES=(await (await fetch('/web/cues.json')).json()).cues;
+const CUES=(await (await fetch('/web/cues.json')).json()).cues.filter(c=>!c.title);
+const TM=await (await fetch('/web/timing.json')).json();
+const toU=T=>{const w=TM.warp.find(w=>T>=w.n0&&T<w.n1)||TM.warp.at(-1);return w.t0+(T-w.n0)*(w.t1-w.t0)/(w.n1-w.n0)};
 const PH={metro:['metro.jpg','Алматы метросы, «Алатау» бекеті','Wikimedia Commons • CC BY-SA 4.0'],
  koksaray:['koksaray.jpg','Көксарай су реттегіші, ғарыштан түсірілген','Wikimedia Commons • Public domain'],
  moinak:['moinak.jpg','Мойнақ СЭС','Wikimedia Commons • CC BY-SA 3.0'],
@@ -145,7 +147,7 @@ async function renderMapPhase(sp,t){
  const labs=[];cam.fov=38;
  if(t<sp.tSwitch){
   const kz=await getKZ();if(!kz.markers[sp.id]){const g=marker(kz.m,sp.site,0xe1251b,sp.region==='rail'?30:12);kz.s.add(g);kz.markers[sp.id]=g}
-  for(const k in kz.markers)kz.markers[k].visible=false;
+  for(const k in kz.markers)kz.markers[k].visible=false;if(kz.fin)kz.fin.visible=false;
   const mk=kz.markers[sp.id];mk.userData.upd(t,eo(P(t,sp.t0+0.2,sp.t0+0.6)));
   camKeys(cam,kzKeys(sp),t);renderer.render(kz.s,cam);
   labels(cam,[{p:mk.userData.head,text:sp.path.at(-1),cls:'r',dx:0,dy:-60,a:P(t,sp.t0+0.4,sp.t0+0.7)}]);
@@ -168,11 +170,10 @@ async function renderBuild(sp,t){
 async function renderHook(t){
  const sp=S[0];cam.fov=t<6.3?56:38;
  if(t<6.3){if(!built.hook)built.hook=await BUILDS.hook({cam,loadMap});const b=built.hook;const r=b.upd(t);renderer.render(b.scene,cam);labels(cam,r.labels||[]);setHTML('chips',r.chip?`<div class="chip r">${r.chip}</div>`:'');setHTML('center','');}
- else{const kz=await getKZ();for(const k in kz.markers)kz.markers[k].visible=false;
+ else{const kz=await getKZ();for(const k in kz.markers)kz.markers[k].visible=false;if(kz.fin)kz.fin.visible=false;
   const c=KZ.m.W3(67,54.2);camKeys(cam,[{t:6.3,target:c,dist:1900,yaw:-25,pitch:46},{t:8,target:c,dist:2900,yaw:0,pitch:66}],t);renderer.render(kz.s,cam);labels(cam,[]);
   setHTML('chips','');
-  const k=eo(P(t,6.45,6.9));setHTML('center',`<div style="font:700 32px/1.2 M;color:#ffe9a0;letter-spacing:2px">ТӘУЕЛСІЗДІКТІҢ 35 ЖЫЛЫ</div><div style="font:800 76px/1.08 M;margin-top:14px;text-shadow:0 4px 24px rgba(0,0,0,.7)">Қазақстанды<br>өзгерткен<br><span style="color:#ff4a3d">10 құрылыс</span></div>`);
-  $('center').style.opacity=k*(1-P(t,7.75,8));$('center').style.transform=`scale(${0.9+0.1*k})`;}
+  setHTML('center','');}
  setHTML('hdr','');titr([],t);
 }
 async function renderFinal(t){
@@ -197,8 +198,23 @@ async function renderFinal(t){
  setHTML('chips',t<115.8?'<div class="chip y">Бағыт сызбалары</div>':'');setHTML('center','');titr([],t);
 }
 
+// ---------- intro ----------
+async function renderIntro(T){
+ const kz=await getKZ();for(const k in kz.markers)kz.markers[k].visible=false;if(kz.fin)kz.fin.visible=false;cam.fov=38;
+ const c=kz.m.W3(...KZC),I=TM.I;
+ camKeys(cam,[{t:0,target:c,dist:2900,yaw:-14,pitch:72},{t:I,target:c,dist:2150,yaw:5,pitch:58}],T);renderer.render(kz.s,cam);labels(cam,[]);
+ setHTML('hdr','');setHTML('chips','');titr([],T);setHTML('sub','');$('photo').style.display='none';
+ const k1=eo(P(T,0.35,1.0)),k2=eo(P(T,2.3,2.9)),out=1-P(T,I-0.35,I);
+ setHTML('center',`<div id="it1" style="font:800 50px/1.1 M;color:#ffe9a0;letter-spacing:1px;text-shadow:0 4px 20px rgba(0,0,0,.8)">Тәуелсіздіктің 35 жылы</div><div id="it2" style="font:800 70px/1.04 M;margin-top:20px;text-shadow:0 4px 24px rgba(0,0,0,.8)">Қазақстанды<br>өзгерткен<br><span style="color:#ff4a3d">10 құрылыс</span></div>`);
+ const C=$('center');C.style.top='1120px';C.style.opacity=out;C.style.transform='';
+ $('it1').style.opacity=k1;$('it1').style.transform=`translateY(${(1-k1)*24}px)`;$('it2').style.opacity=k2;$('it2').style.transform=`scale(${0.92+0.08*k2})`;
+ $('end').style.opacity=0;
+ $('flash').style.opacity=0.85*(1-P(T,0,0.5))+0.85*clamp(1-Math.abs(T-I)/0.12);
+}
 // ---------- frame ----------
-window.renderFrame=async t=>{
+window.renderFrame=async T=>{
+ if(T<TM.I){await renderIntro(T);renderer.getContext().finish();return true}
+ const t=toU(T);$('center').style.top='330px';
  const sp=S.find(s=>t>=s.t0&&t<s.t1)||S.at(-1);
  $('end').style.opacity=0;$('center').style.opacity=sp.id==='hook'?$('center').style.opacity:0;
  if(sp.custom==='hook')await renderHook(t);
@@ -207,7 +223,7 @@ window.renderFrame=async t=>{
   if(t<sp.tMapEnd)await renderMapPhase(sp,t);else await renderBuild(sp,t);
   header(sp,t);chips(sp,t);if(built[sp.id]&&built[sp.id].chip&&t>=sp.tMapEnd)setHTML('chips',`<div class="chip a">${built[sp.id].chip}</div>`);titr(sp.titr,t);
  }
- photo(sp,t);subs(t);
+ photo(sp,t);subs(T);
  // flash dips at cuts
  const cuts=[2.4,4.8,6.3,...S.filter(s=>s.tSwitch).flatMap(s=>[s.tSwitch,s.tMapEnd]),...S.map(s=>s.t0)];
  let f=0;for(const c of cuts)f=Math.max(f,1-Math.abs(t-c)/0.12);$('flash').style.opacity=clamp(f)*0.85;
