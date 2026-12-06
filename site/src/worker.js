@@ -6,6 +6,25 @@ const enc = new TextEncoder();
 const DAY = 86400000;
 const DEF = { price: '4 990', days: 90, kaspi: '', kaspiName: '', kaspiLink: '', wa: '77071011871', maxDev: 2 };
 // Логинсіз ашылатын файлдар (сату бетіндегі тегін үзінді)
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', mp4: 'video/mp4', mp3: 'audio/mpeg', jpg: 'image/jpeg', png: 'image/png', zip: 'application/zip' };
+// Файлдар KV-да сақталады: f:<жол> → мазмұн, metadata {sha, size}
+async function serveFile(env, req, path, cache) {
+  const r = await env.KV.getWithMetadata('f:' + path, { type: 'arrayBuffer', cacheTtl: 3600 });
+  if (!r.value) return new Response('Not found', { status: 404 });
+  const ext = path.split('.').pop().toLowerCase();
+  const etag = '"' + (r.metadata?.sha || '').slice(0, 20) + '"';
+  const h = { 'content-type': TYPES[ext] || 'application/octet-stream', 'etag': etag, 'accept-ranges': 'bytes', 'cache-control': cache };
+  if (req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: h });
+  const buf = r.value, size = buf.byteLength;
+  const m = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (m && (m[1] || m[2])) {
+    let a = m[1] ? +m[1] : size - +m[2], b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (a < 0) a = 0;
+    if (a >= size || a > b) return new Response(null, { status: 416, headers: { ...h, 'content-range': `bytes */${size}` } });
+    return new Response(buf.slice(a, b + 1), { status: 206, headers: { ...h, 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': String(b - a + 1) } });
+  }
+  return new Response(req.method === 'HEAD' ? null : buf, { headers: { ...h, 'content-length': String(size) } });
+}
 const PUBLIC = new Set(['/video/s1.mp4', '/video/s1.jpg', '/video/demo-reels.jpg', '/video/demo-reels.mp4', '/video/ru/s1.mp4', '/video/ru/s1.jpg']);
 
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -167,7 +186,7 @@ export default {
       return redirect('/', { 'set-cookie': setC('s', '', 0) });
     }
 
-    if (PUBLIC.has(p)) return env.ASSETS.fetch(req);
+    if (PUBLIC.has(p)) return serveFile(env, req, p, 'public, max-age=86400');
 
     const u = await session(req, env);
     if (!u) {
@@ -177,15 +196,13 @@ export default {
     }
 
     if (p === '/' || p === '/index.html') {
-      const r = await env.ASSETS.fetch(new Request(url.origin + '/', req));
+      const r = await serveFile(env, new Request(req.url), '/index.html', 'no-store');
       const res = new HTMLRewriter().on('body', { element: e => e.append(accountBar(u), { html: true }) }).transform(r);
       const out = new Response(res.body, res);
       out.headers.set('cache-control', 'no-store');
+      out.headers.delete('content-length');
       return out;
     }
-    const r = await env.ASSETS.fetch(req);
-    const out = new Response(r.body, r);
-    out.headers.set('cache-control', 'private, max-age=86400');
-    return out;
+    return serveFile(env, req, decodeURIComponent(p), 'private, max-age=86400');
   },
 };

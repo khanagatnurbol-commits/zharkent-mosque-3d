@@ -3,6 +3,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
-  "kv_namespaces": [{ "binding": "KV", "id": "REPLACE_KV_ID" }]
+  "preview_urls": false,
+  "kv_namespaces": [{ "binding": "KV", "id": "286fe010564c47f7b7c4e14347589ee5" }]
 }
