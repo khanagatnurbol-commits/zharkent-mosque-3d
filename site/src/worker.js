@@ -90,7 +90,7 @@ async function adminApi(req, env, path) {
   if (path === 'setup' && m === 'POST') {
     if (await env.KV.get('admin')) return json({ error: 'exists' }, 409);
     if (await limited(env, req, 'adm')) return json({ error: 'many' }, 429);
-    if (!env.SETUP_CODE || !eq(String(body.code || '').trim(), env.SETUP_CODE)) { await fail(env, req, 'adm'); return json({ error: 'code' }, 403); }
+    if (!env.SETUP_CODE || !eq(String(body.code || '').replace(/\s/g, '').toLowerCase(), String(env.SETUP_CODE).trim().toLowerCase())) { await fail(env, req, 'adm'); return json({ error: 'code' }, 403); }
     if (String(body.password || '').length < 8) return json({ error: 'short' }, 400);
     await env.KV.put('admin', await hashPass(String(body.password)));
     return json({ ok: true }, 200, { 'set-cookie': await adminCookie(env) });
