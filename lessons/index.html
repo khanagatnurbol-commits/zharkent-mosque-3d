@@ -24,7 +24,7 @@ h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.08;letter-spacing:-.02
 p{margin:0}
 button{font:inherit}
 .top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px)}
+.topb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .rec{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
 .rec::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
@@ -146,6 +146,19 @@ h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
 .grd{position:absolute;right:16px;top:16px;width:52%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.grd div{aspect-ratio:3/4;border-radius:4px;background:#1e2a5a;position:relative;overflow:hidden}.grd .me{background:linear-gradient(#3a5bb0,#22346e);animation:gin 4s infinite}.grd .me b{position:absolute;left:0;right:0;top:44%;text-align:center;font:900 10px Rubik;color:#fff}@keyframes gin{0%,15%{opacity:0;transform:scale(.6)}30%,100%{opacity:1;transform:none}}
 .bars{position:absolute;left:16px;top:40px;width:52%;height:150px;display:flex;align-items:flex-end;gap:14%;padding:0 8%;border-bottom:2px solid #39457a}.bars div{flex:1;border-radius:6px 6px 0 0;background:#7fb0e0;animation:gr 4s ease-out infinite;transform-origin:bottom}.bars .top{background:#4fcf8a}@keyframes gr{0%{transform:scaleY(0)}25%,100%{transform:scaleY(1)}}
 .why{position:absolute;right:14px;top:22px;width:40%;border:2px solid #e2b23f;border-radius:12px;padding:10px;display:grid;gap:8px;font-size:10px}.why span:before{content:"● ";color:#4fcf8a}.why em{font-style:normal;border:2px solid #4fcf8a;border-radius:8px;padding:5px;color:#8fe3c0;text-align:center}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:14px;padding:3px;gap:2px;flex:none}.lang button{border:0;background:none;color:var(--ink);font:700 14px Rubik,sans-serif;padding:7px 11px;border-radius:10px;cursor:pointer;min-height:36px}.lang button.on{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.hm h1{font-size:clamp(34px,7vw,54px)}.hm h1 em{font-style:normal;color:var(--red)}
+.hbtn{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hbtn a{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;font:800 17px Rubik,sans-serif;text-decoration:none}.hbtn .a1{background:var(--red);color:#fff}.hbtn .a2{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;font-size:16px;color:var(--soft)}.stats b{font:800 30px Rubik,sans-serif;color:var(--ink);margin-right:6px}.stats .dn b{color:var(--red)}
+.hm h2.sec{font-size:clamp(28px,5vw,36px);margin:40px 0 16px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;margin-top:14px}
+.mod img{width:110px;height:170px;object-fit:cover;border-radius:16px;background:var(--dark)}
+.mod small{font:800 12px Rubik,sans-serif;letter-spacing:.1em;color:var(--red);text-transform:uppercase}.mod h3{font-size:24px;margin-top:4px}.mod .ms{color:var(--soft);font-size:15px;margin-top:4px}.mod .mr{font-size:15px;margin-top:8px}.mod .mr b{color:var(--red)}
+.mod code{display:inline-block;margin-top:10px;background:var(--dark);color:#fff;border-radius:10px;padding:8px 12px;font:700 13.5px ui-monospace,Menlo,monospace}.mod code:before{content:"› ";color:var(--red)}
+.mod details{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}.mod summary{cursor:pointer;font:700 15px Rubik,sans-serif;min-height:36px;display:flex;align-items:center}.mod ol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}.mod ol a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600}.mod ol a i{font:800 14px Rubik,sans-serif;font-style:normal;color:var(--red);min-width:24px}.mod ol a.ok:after{content:"✓";margin-left:auto;color:var(--red);font-weight:800}
+.bonus{margin-top:22px;border-radius:26px;background:color-mix(in srgb,var(--red) 9%,var(--card));border:1px solid color-mix(in srgb,var(--red) 25%,var(--line));padding:22px}.bonus small{font:800 12px Rubik,sans-serif;letter-spacing:.12em;color:var(--red)}.bonus h3{font-size:26px;margin-top:6px}.bonus p{color:var(--soft);margin-top:8px}.bonus a{display:inline-flex;margin-top:14px;min-height:48px;align-items:center;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font:800 16px Rubik,sans-serif;text-decoration:none}
+.need{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}.need div{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px;align-items:center}.need div:first-child{border-top:0;font:800 12px Rubik,sans-serif;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}.need b{font-family:Rubik,sans-serif}.need em{font-style:normal;font-weight:800;color:var(--red)}
+.wa{display:flex;margin-top:26px;justify-content:center}.wa a{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:#1fae5b;color:#fff;font:800 17px Rubik,sans-serif;text-decoration:none}
 .sub3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sub3>div{position:relative;height:150px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px 26px;overflow:hidden}.sub3>div:before{content:"";position:absolute;left:50%;top:34px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 46px 0 14px rgba(255,255,255,.28)}.sub3 b{position:relative;font:800 10px Inter,sans-serif;text-align:center;line-height:1.15}.sub3 small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:700 9px Inter,sans-serif;color:#fff}.sub3 .on{outline:3px solid #ffe14d}
 .cl s{color:#d23b2e;background:#fde4e0;text-decoration:line-through;border-radius:4px;padding:0 2px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
@@ -217,9 +230,9 @@ pre.chk{margin:16px 0 0;background:var(--dark);color:#e8e2e6;border-radius:16px;
 <body>
 
 <header class="top">
-  <div class="tb">
-    <a class="brand" href="#s1"><span class="rec"></span><div><b>Claude-қа тапсыр</b><span id="ttl">1-сабақ</span></div></a>
-    <span class="prog" id="prog"></span>
+  <div class="topb">
+    <a class="brand" href="#home"><span class="rec"></span><div><b>Claude-қа тапсыр</b><span id="ttl">1-сабақ</span></div></a>
+    <div class="lang" role="group" aria-label="Тіл"><button data-l="kk" type="button">Қаз</button><button data-l="ru" type="button">Рус</button></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Сабақтар"></nav>
 </header>
@@ -230,6 +243,7 @@ pre.chk{margin:16px 0 0;background:var(--dark);color:#e8e2e6;border-radius:16px;
 
 <audio id="au" preload="none"></audio>
 
+<script src="ru.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -475,6 +489,16 @@ const L=[
  ],done:['Мұқаба','Сипаттама','Платформалар','Жариялау кестесі','Статистика талдауы'],final:1,next:'Енді сізде толық жүйе бар: идея → сценарий → дауыс → видео → монтаж → мұқаба → жариялау → талдау. Дайын стильдер <a href="#invites" style="color:var(--lem,#ffe14d);font-weight:800">«Шақыру стильдері»</a> бетінде. Сұрақтарыңыз болса: <a href="https://wa.me/77071011871" style="color:var(--lem,#ffe14d);font-weight:800">WhatsApp 8 707 101 1871</a>.'}
 ];
 
+
+let LANG='kk';try{LANG=localStorage.getItem('ls-lang')||'kk'}catch(e){}
+const RU=window.RU||{};
+const t=x=>LANG==='ru'&&RU[x.trim()]?x.replace(x.trim(),RU[x.trim()]):x;
+const trDom=root=>{if(LANG!=='ru')return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const v=n.nodeValue,k=v.trim();if(k&&RU[k])n.nodeValue=v.replace(k,RU[k])});
+  root.querySelectorAll('[data-t],[aria-label],[title],[alt]').forEach(e=>['data-t','aria-label','title','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&RU[v.trim()])e.setAttribute(a,RU[v.trim()])}));};
+const media=p=>LANG==='ru'?p.replace(/^(audio|video)\/(l\d+\.mp3|[a-z0-9]+\.(mp4|jpg))$/,(m,a,f)=>/^(s\d|gh|mt|vm|ex|bz|pa|pb)\.(mp4|jpg)$|^l\d+\.mp3$/.test(f)?`${a}/ru/${f}`:m):p;
 const main=document.getElementById('main'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
 let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem('ls-done')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ls-done',JSON.stringify([...doneSet]))}catch(e){}};
@@ -492,7 +516,7 @@ const heroSVG=k=>{
   return `<svg viewBox="-200 -105 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle r="96" fill="#fff6c9"/><path d="M-150 -60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff3d2e"/><g transform="translate(0,4)">${art[k]}</g></svg>`;
 };
 
-const tabsHTML=a=>L.map((x,i)=>`<a href="#${x.id}" class="${x.id===a?'on':''} ${doneSet.has(x.id)?'done':''}">${i+1}. ${esc(x.tab.replace(/^\d+\.\s*/,''))}</a>`).join('')+`<a href="#invites" class="${a==='invites'?'on':''}">✦ Шақыру стильдері</a>`;
+const tabsHTML=a=>`<a href="#home" class="${a==='home'?'on':''}">⌂ Басты бет</a>`+L.map((x,i)=>`<a href="#${x.id}" class="${x.id===a?'on':''} ${doneSet.has(x.id)?'done':''}">${i+1}. ${esc(x.tab.replace(/^\d+\.\s*/,''))}</a>`).join('')+`<a href="#invites" class="${a==='invites'?'on':''}">✦ Шақыру стильдері</a>`;
 /* ===== Шақыру стильдері галереясы ===== */
 const OY=(x,y,s,c,r=0)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M0 0 C0 -16 18 -22 24 -10 C28 -2 20 4 14 0 C10 -3 13 -8 17 -6"/><path d="M0 0 C0 -16 -18 -22 -24 -10 C-28 -2 -20 4 -14 0 C-10 -3 -13 -8 -17 -6"/><path d="M0 0 V18 M-6 12 L0 18 L6 12"/></g>`;
 const stars=(n,c,seed=3)=>{let s=seed,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=s%270;s=s*16807%2147483647;const y=s%300;o+=`<circle cx="${x}" cy="${y}" r="${(s%3)*.5+.6}" fill="${c}" opacity="${.4+(s%5)/10}"/>`}return o};
@@ -552,21 +576,46 @@ const renderInv=()=>{
    <div class="ib"><span class="inum">${String(i+1).padStart(2,'0')} · ${esc(x.ev)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
    <details><summary>Промптты көру</summary><pre>${esc(prompt(x))}</pre><button class="cp" data-i="${i}">⧉ Көшіру</button></details></div></article>`).join('')}</div>
   <p class="note" style="margin-top:20px">Мұқабалардағы есімдер, күндер мен мекенжайлар — үлгі.</p>`;
-  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(prompt(INV[+b.dataset.i]));b.textContent='✓ Көшірілді'}catch(e){b.textContent='Қолмен белгілеп көшіріңіз'}setTimeout(()=>{b.textContent='⧉ Көшіру'},2200)});
+  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(t(prompt(INV[+b.dataset.i])));b.textContent=t('✓ Көшірілді')}catch(e){b.textContent=t('Қолмен белгілеп көшіріңіз')}setTimeout(()=>{b.textContent=t('⧉ Көшіру')},2200)});
   tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'});
 };
 
+
+const MODS=[
+ {t:'Негіз',sub:'Claude, дауыс және алғашқы видео',ids:['s1','s2','s3','gh','s4','s5','s6'],res:'өз дауысыңызбен алғашқы Reels видео',start:'ортаны дайында',img:'video/demo-reels.jpg'},
+ {t:'Монтаж',sub:'Камераға түсірген видеоны өңдеу',ids:['mt','vm','ex'],res:'артық жерлерін кесу, қазақша субтитр, жақындату, B-roll, музыка',start:'ортаны дайында, сосын монтаж старт',img:'video/vm-demo.jpg'},
+ {t:'Бизнеске видео',sub:'Жарнама, тауар және табыс',ids:['bz','pa','pb'],res:'бизнеске жарнама ролик, тауар мен логотип анимациясы, жариялау және талдау',start:'ортаны дайында',img:'video/pa-product-showcase.jpg'}];
+const renderHome=()=>{
+  au.pause();tabs.innerHTML=tabsHTML('home');document.getElementById('ttl').textContent='Басты бет';
+  const nxt=(L.find(l=>!doneSet.has(l.id))||L[0]).id;
+  main.innerHTML=`<div class="hm"><span class="badge">Онлайн курс</span>
+  <h1>Claude-қа тапсыр: <em>телефоннан</em> видео жасау, монтаж және өз дауысыңыз</h1>
+  <p class="lead">Әр сабақ қадам-қадаммен: кіріспе видео, аудио түсіндірме, телефон экрандарының суреттері және көшіруге дайын промпттар. Төменде әр модульде не істейтініңіз және соңында не алатыныңыз жазылған.</p>
+  <div class="hbtn"><a class="a1" href="#${nxt}">${doneSet.size?'Жалғастыру':'Бастау'} ›</a><a class="a2" href="#mods" id="tomods">Бағдарламаны көру</a></div>
+  <div class="stats"><span><b>${MODS.length}</b>модуль</span><span><b>${L.length}</b>сабақ</span><span><b>${INV.length}</b>шақыру стилі</span><span class="dn"><b>${doneSet.size}</b>аяқталды</span></div>
+  <h2 class="sec" id="mods">Сабақтар</h2>
+  ${MODS.map((m,k)=>`<article class="mod"><img src="${m.img}" alt="" loading="lazy"><div><small>${k+1}-модуль</small><h3>${m.t}</h3><p class="ms">${m.sub} · ${m.ids.length} сабақ</p><p class="mr"><b>Нәтиже:</b> ${m.res}</p><code>${m.start}</code></div>
+   <details><summary>Сабақтар тізімі</summary><ol>${m.ids.map(id=>{const i=L.findIndex(l=>l.id===id);return `<li><a href="#${id}" class="${doneSet.has(id)?'ok':''}"><i>${i+1}</i>${L[i].t}</a></li>`}).join('')}</ol></details></article>`).join('')}
+  <div class="bonus"><small>БОНУС</small><h3>Шақыру стильдері</h3><p>Той мен іс-шараға арналған ${INV.length} дайын стиль: суреті және толық промпты бар. Бір басумен көшіресіз.</p><a href="#invites">Ашу</a></div>
+  <h2 class="sec">Не керек</h2>
+  <div class="need"><div><span>Не</span><span>Бағасы</span><span>Не үшін</span></div>
+   <div><b>Claude Pro</b><em>≈ 20 $ / ай</em><span>Видео жасау, код орындау</span></div>
+   <div><b>ElevenLabs Starter</b><em>≈ 5 $ / ай</em><span>Қазақша дауыс, дауысты клондау</span></div>
+   <div><b>Телефон</b><em>iPhone не Android</em><span>Браузер және Claude қосымшасы</span></div></div>
+  <p class="note">Бағалар шамамен, салықсыз; елге қарай өзгеруі мүмкін. Нақты бағаны ресми сайттан тексеріңіз.</p>
+  <div class="wa"><a href="https://wa.me/77071011871" target="_blank" rel="noopener">WhatsApp · 8 707 101 1871</a></div></div>`;
+  document.getElementById('tomods').onclick=e=>{e.preventDefault();document.getElementById('mods').scrollIntoView({behavior:'smooth'})};
+};
 const render=id=>{
   const i=Math.max(0,L.findIndex(l=>l.id===id)),l=L[i];
   au.pause();
   tabs.innerHTML=tabsHTML(l.id);
   document.getElementById('ttl').textContent=`${i+1}-сабақ`;
-  document.getElementById('prog').textContent=`${doneSet.size} / ${L.length} сабақ өтілді`;
   main.innerHTML=`<span class="badge">${i+1}-сабақ</span>
   <div class="hero">${heroSVG(HERO[l.id])}</div>
   <h1>${l.t}</h1><p class="lead">${l.lead}</p>
   <div class="meta"><span>⏱ ${l.time}</span><span>${l.steps.length} қадам</span></div>
-  <figure class="iv"><video src="video/${l.id}.mp4" poster="video/${l.id}.jpg" controls playsinline preload="none" aria-label="Сабаққа кіріспе видео"></video><figcaption>Кіріспе видео · бұл сабақта не істейміз</figcaption></figure>
+  <figure class="iv"><video src="${media(`video/${l.id}.mp4`)}" poster="${media(`video/${l.id}.jpg`)}" controls playsinline preload="none" aria-label="Сабаққа кіріспе видео"></video><figcaption>Кіріспе видео · бұл сабақта не істейміз</figcaption></figure>
   <div class="aud"><button class="play" id="pb" aria-label="Аудио түсіндірмені ойнату"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l13 8-13 8z" fill="#fff"/></svg></button><div><b>Толық аудио түсіндірме · тыңдаңыз</b><div class="bar" id="bar"><i id="bf"></i></div><div class="tm" id="tm">0:00</div></div></div>
   ${l.start?`<div class="startb"><small>ЖАҢА ЧАТ АШҚАНДА БІРІНШІ ОСЫНЫ ЖАЗЫҢЫЗ</small><div><code>${l.start[0]}</code><button class="cp" data-t="${esc(l.start[0])}">⧉ Көшіру</button></div><p>${l.start[1]}</p></div>`:''}
   ${l.steps.map((s,j)=>`<section class="step"><div class="sn">${String(j+1).padStart(2,'0')}</div>${s.tag?`<span class="tag">${s.tag}</span>`:''}<h2>${s.h}</h2><p>${s.p}</p>
@@ -582,25 +631,31 @@ const render=id=>{
   <div class="done"><h2>${l.final?'Курс аяқталды!':'Дайын!'}</h2><ul>${l.done.map(d=>`<li>${d}</li>`).join('')}</ul>
    <p>${i<L.length-1?`<b>Келесі сабақ:</b> ${esc(L[i+1].t)}.`:(l.final?l.next:`<b>Келесі сабақ:</b> ${l.next}`)}</p></div>
   <div class="nav"><button id="pv" ${i===0?'disabled':''}>← Алдыңғы</button><button class="nx" id="nx">${i<L.length-1?'Өттім, келесі сабақ →':'Өттім ✓'}</button></div>`;
-  au.src=`audio/${l.a}.mp3`;
+  au.src=media(`audio/${l.a}.mp3`);
   const pi=document.getElementById('pi'),bf=document.getElementById('bf'),tm=document.getElementById('tm');
   const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
   au.ontimeupdate=()=>{const d=au.duration||0;bf.style.width=(d?au.currentTime/d*100:0)+'%';tm.textContent=fmt(au.currentTime)+(d?' / '+fmt(d):'')};
   au.onplay=()=>pi.setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');
   au.onpause=au.onended=()=>pi.setAttribute('d','M7 4l13 8-13 8z');
-  document.getElementById('pb').onclick=()=>{if(au.paused){au.play().catch(()=>{tm.textContent='Аудио ашылмады'})}else au.pause()};
+  document.getElementById('pb').onclick=()=>{if(au.paused){au.play().catch(()=>{tm.textContent=t('Аудио ашылмады')})}else au.pause()};
   document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
   document.getElementById('pv').onclick=()=>{location.hash=L[i-1].id};
   document.getElementById('nx').onclick=()=>{doneSet.add(l.id);save();if(i<L.length-1)location.hash=L[i+1].id;else render(l.id)};
   main.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{const m=b.closest('.dlb').querySelector('.dlm');const say=t=>{m.hidden=false;m.textContent=t};
     try{const d=window.claude?.use?await window.claude.use('downloads'):null;const r=await fetch('zips/zips.json');if(!r.ok)throw{code:'fetch'};const z=(await r.json())[b.dataset.f];if(!z)throw{code:'fetch'};const bin=atob(z),u8=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);const blob=new Blob([u8],{type:'application/zip'});
       if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.dataset.f;a.click();return}
-      await d.save({filename:b.dataset.f,data:blob});b.textContent='✓ Жүктелді';say(b.dataset.f+' телефонға сақталды. Енді оны Claude-тағы «Плагины» бөліміне жүктеңіз.')}
-    catch(e){const c=e&&e.code;say(c==='declined'?'Жүктеу тоқтатылды. Қайта басып көріңіз.':c==='host_unavailable'?'Бұл қосымша файл сақтай алмайды. Бетті браузерде ашып, қайта басыңыз.':c==='rate_limited'?'Бір сәт күтіп, қайта басыңыз.':'Файл жүктелмеді. Бетті браузерде ашып, қайта көріңіз.')}});
-  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='✓ Көшірілді'}catch(e){b.textContent='Қолмен белгілеп көшіріңіз'}setTimeout(()=>{b.textContent='⧉ Көшіру'},2200)});
+      await d.save({filename:b.dataset.f,data:blob});b.textContent=t('✓ Жүктелді');say(b.dataset.f+t(' телефонға сақталды. Енді оны Claude-тағы «Плагины» бөліміне жүктеңіз.'))}
+    catch(e){const c=e&&e.code;say(t(c==='declined'?'Жүктеу тоқтатылды. Қайта басып көріңіз.':c==='host_unavailable'?'Бұл қосымша файл сақтай алмайды. Бетті браузерде ашып, қайта басыңыз.':c==='rate_limited'?'Бір сәт күтіп, қайта басыңыз.':'Файл жүктелмеді. Бетті браузерде ашып, қайта көріңіз.'))}});
+  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent=t('✓ Көшірілді')}catch(e){b.textContent=t('Қолмен белгілеп көшіріңіз')}setTimeout(()=>{b.textContent=t('⧉ Көшіру')},2200)});
   tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'});
 };
-const go=()=>{const h=(location.hash||'#s1').slice(1);if(h==='invites')renderInv();else render(h);window.scrollTo(0,0)};
+const go=()=>{const h=(location.hash||'#home').slice(1);if(h==='invites')renderInv();else if(h==='home'||!L.some(l=>l.id===h))renderHome();else render(h);
+  document.documentElement.lang=LANG==='ru'?'ru':'kk';document.title=LANG==='ru'?(RU['Claude видео сабақтары']||document.title):'Claude видео сабақтары';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  trDom(document.body);window.scrollTo(0,0)};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(LANG===b.dataset.l)return;LANG=b.dataset.l;try{localStorage.setItem('ls-lang',LANG)}catch(e){}
+  try{sessionStorage.setItem('ls-y',scrollY)}catch(e){}location.reload()});
+try{const y=+sessionStorage.getItem('ls-y');if(y){sessionStorage.removeItem('ls-y');setTimeout(()=>scrollTo(0,y),50)}}catch(e){}
 window.addEventListener('hashchange',go);
 go();
 }
