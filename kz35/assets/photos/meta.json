@@ -1,0 +1,86 @@
+{
+ "moinak": {
+  "file": "Moinak_Hydro_Power_Plant_1.JPG",
+  "lic": "CC BY-SA 3.0",
+  "author": "",
+  "path": "assets/photos/moinak.jpg"
+ },
+ "metro": {
+  "file": "Алматы,_метропоезд_на_станции_Алатау.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/metro.jpg"
+ },
+ "semey": {
+  "file": "Semipalatinsk_Bridge.jpg",
+  "lic": "GFDL",
+  "author": "",
+  "path": "assets/photos/semey.jpg"
+ },
+ "adp": {
+  "file": "Abu_Dhabi_Plaza_10.2015.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/adp.jpg"
+ },
+ "bakad": {
+  "file": "BAKAD_in_Almaty.jpg",
+  "lic": "CC BY 4.0",
+  "author": "",
+  "path": "assets/photos/bakad.jpg"
+ },
+ "lrt": {
+  "file": "Light_metro,_Astana_(P1190710).jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/lrt.jpg"
+ },
+ "lrt2": {
+  "file": "Astana_light_metro_(2026-07-18)_-_9.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/lrt2.jpg"
+ },
+ "beineu": {
+  "file": "Железнодорожная_станция_Бейнеу_5537835.jpeg",
+  "lic": "CC BY-SA 3.0",
+  "author": "",
+  "path": "assets/photos/beineu.jpg"
+ },
+ "koksaray": {
+  "file": "Коксарайское_водохранилище.jpg",
+  "lic": "Public domain",
+  "author": "",
+  "path": "assets/photos/koksaray.jpg"
+ },
+ "mosque_lrt": {
+  "file": "Астана,_строящаяся_станция_ЛРТ_у_мечети_сверху.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/mosque_lrt.jpg"
+ },
+ "adp2": {
+  "file": "AbuDhabiPlaza.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/adp2.jpg"
+ },
+ "adp3": {
+  "file": "Astana_-_190217_DSC_3582.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/adp3.jpg"
+ },
+ "bakad2": {
+  "file": "BAKAD_in_Almaty_(38919).jpg",
+  "lic": "CC BY 4.0",
+  "author": "",
+  "path": "assets/photos/bakad2.jpg"
+ },
+ "bakad3": {
+  "file": "Кыргауылды,_начало_БАКАД.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "",
+  "path": "assets/photos/bakad3.jpg"
+ }
+}

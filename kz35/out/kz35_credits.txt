@@ -1,0 +1,15 @@
+Фото дереккөздері (видеодағы «ҚАЗІР» суреттері)
+
+- metro: https://commons.wikimedia.org/wiki/File:Алматы,_метропоезд_на_станции_Алатау.jpg — CC BY-SA 4.0
+- koksaray: https://commons.wikimedia.org/wiki/File:Коксарайское_водохранилище.jpg — Public domain
+- moinak: https://commons.wikimedia.org/wiki/File:Moinak_Hydro_Power_Plant_1.JPG — CC BY-SA 3.0
+- beineu: https://commons.wikimedia.org/wiki/File:Железнодорожная_станция_Бейнеу_5537835.jpeg — CC BY-SA 3.0
+- bakad3: https://commons.wikimedia.org/wiki/File:Кыргауылды,_начало_БАКАД.jpg — CC BY-SA 4.0
+- semey: https://commons.wikimedia.org/wiki/File:Semipalatinsk_Bridge.jpg — GFDL
+- bukh: zakon.kz (жаңалық суреті, og:image) — авторлық құқық zakon.kz-ке тиесілі
+- mosque: tengrinews.kz (жаңалық суреті, og:image) — авторлық құқық tengrinews.kz-ке тиесілі
+- adp3: https://commons.wikimedia.org/wiki/File:Astana_-_190217_DSC_3582.jpg — CC BY-SA 4.0
+- lrt2: https://commons.wikimedia.org/wiki/File:Astana_light_metro_(2026-07-18)_-_9.jpg — CC BY-SA 4.0
+
+Карта деректері: © OpenStreetMap contributors (ODbL); рельеф — Mapzen/AWS Terrain Tiles; шекара, өзендер — Natural Earth (public domain).
+Құрылыс кезеңдері — 3D реконструкция (three.js, процедуралық). Дауыс — ElevenLabs (Nurik).

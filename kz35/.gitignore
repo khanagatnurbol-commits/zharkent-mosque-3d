@@ -1,0 +1,6 @@
+node_modules/
+data/tiles/
+data/inspect/
+out/chunks/
+out/stills/
+audio/*.wav
