@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude видео сабақтары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, step-by-step, phone-first
+   IDEA a printed course workbook: numbered steps, tap-here phone screens, a voice guide per lesson
+   PICTURE swipeable phone screens with a red tap dot on exactly what to press
+   COLOUR white ground, ink #141016, REC red #ff3d2e for numbers and taps, lemon #ffe14d tips, dark #141016 phones
+   TYPE Rubik 800 display + Inter text
+   LAYOUT sticky bar with lesson tabs; one lesson at a time; steps as cards; carousels scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#f5f2f0,#100d12);--card:light-dark(#ffffff,#1b171e);--ink:light-dark(#141016,#f4f0ee);--soft:light-dark(#5b535e,#b4abb3);--line:light-dark(#e7e1de,#2d2630);--tip:light-dark(#fff6c9,#2e2a14);--tipb:light-dark(#f0dc7a,#5a4f1c);--red:#ff3d2e;--lem:#ffe14d;--dark:#141016;--scr:#f7f4f1}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.rec{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.rec::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.brand b{display:block;font:800 13px Rubik,sans-serif;color:var(--red)}
+.brand span{font:700 17px Rubik,sans-serif}
+.prog{font-size:14px;color:var(--soft);white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 max(4vw,16px) 10px;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.tabs a.on{background:var(--dark);border-color:var(--dark);color:#fff}
+:root[data-theme=dark] .tabs a.on{background:var(--lem);color:var(--dark);border-color:var(--lem)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a.on{background:var(--lem);color:var(--dark);border-color:var(--lem)}}
+.tabs a.done::after{content:"✓";color:var(--red);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.badge{display:inline-block;font:700 14px Rubik,sans-serif;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:999px;padding:6px 14px}
+.hero{margin-top:14px;border-radius:26px;background:var(--lem);height:210px;position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font-size:clamp(32px,6vw,48px);font-weight:800;margin-top:22px}
+.lead{font-size:17px;color:var(--soft);margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 10px}
+.aud{margin-top:18px;background:var(--dark);color:#fff;border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play svg{width:22px;height:22px}
+.play:focus-visible,.cp:focus-visible,.nav button:focus-visible,.tabs a:focus-visible{outline:3px solid #27b4d8;outline-offset:2px}
+.aud b{font:700 15px Rubik,sans-serif;display:block}
+.bar{height:6px;border-radius:3px;background:#3a3240;margin-top:8px;position:relative;cursor:pointer}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--lem);width:0}
+.tm{font-size:13px;color:#c9c0c7;margin-top:6px;font-variant-numeric:tabular-nums}
+.step{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px);margin-top:22px}
+.sn{font:800 46px/1 Rubik,sans-serif;color:var(--red)}
+.step h2{font-size:clamp(23px,3.4vw,28px);margin-top:10px}
+.step>p{color:var(--soft);margin-top:10px;font-size:17px}
+.tip{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;background:var(--tip);border:1px solid var(--tipb);border-radius:16px;padding:14px 16px;margin-top:16px}
+.tip::before{content:"i";width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:700 13px Inter,sans-serif;margin-top:1px}
+.tip.warn{background:color-mix(in srgb,var(--red) 12%,var(--card));border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.tip.warn::before{content:"!"}
+.copy{margin-top:16px;border:1.5px dashed var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;background:var(--bg)}
+.copy p{font-weight:600;font-size:17px}
+.cp{justify-self:start;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--dark);color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+:root[data-theme=dark] .cp{background:var(--lem);color:var(--dark)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cp{background:var(--lem);color:var(--dark)}}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -4px 0;padding:4px 4px 12px;scrollbar-width:thin}
+.sl{flex:0 0 min(300px,78%);scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.ph{background:var(--dark);border-radius:34px;padding:9px}
+.sc{background:var(--scr);color:#1c1820;border-radius:26px;height:360px;overflow:hidden;font-size:13.5px;position:relative;display:flex;flex-direction:column}
+.cap{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+.cap i{font:700 15px Rubik,sans-serif;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.hint{font-size:14px;color:var(--soft);margin-top:4px}
+.rnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
+.rnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+/* phone UI pieces */
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-weight:700;font-size:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 10px;font:700 17px Rubik,sans-serif}
+.hd small{font:500 12px Inter,sans-serif;color:#6d6570}
+.bd{padding:4px 12px;display:grid;gap:8px;align-content:start;flex:1;overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #ebe5e1}
+.row .ic{width:26px;height:26px;border-radius:8px;background:#efe9e5;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.row em{font-style:normal;margin-left:auto;font-size:12px;color:#6d6570}
+.tg{margin-left:auto;width:36px;height:20px;border-radius:10px;background:#2fb35b;position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.me{position:relative;justify-self:end;background:#ece6e2;border-radius:16px;padding:9px 12px;max-width:88%}
+.cl{line-height:1.45;font-family:Georgia,serif;font-size:13.5px}
+.th{font-size:12px;color:#7a7279;display:flex;gap:6px;align-items:center}
+.th::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #b0a8ae}
+.file{position:relative;width:130px;border:1px solid #e2dbd6;border-radius:12px;background:#fff;overflow:hidden}
+.file div{height:66px;background:linear-gradient(#ffd9c4,#ffb79a);display:grid;place-items:center}
+.file div::after{content:"▶";width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-size:11px}
+.file p{padding:6px 8px;font-size:11.5px;font-weight:600}
+.file p small{display:block;font-weight:400;color:#7a7279}
+.inp{margin-top:auto;margin:auto 12px 12px;border:1px solid #ddd5d0;border-radius:18px;background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;color:#8a8289;position:relative}
+.inp b{width:28px;height:28px;border-radius:50%;background:#d97757;flex:none}
+.btn{position:relative;display:block;text-align:center;padding:11px;border-radius:12px;background:#1c1820;color:#fff;font-weight:700}
+.btn.alt{background:#fff;color:#1c1820;border:1px solid #ddd5d0}
+.fld{position:relative;display:grid;gap:4px;font-size:12px;color:#6d6570}
+.fld span{font-size:14px;color:#1c1820;background:#fff;border:1px solid #ddd5d0;border-radius:10px;padding:9px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.plan{position:relative;border:1.5px solid #ddd5d0;border-radius:14px;padding:12px;background:#fff}
+.plan.on{border-color:#d97757;box-shadow:0 0 0 2px #d9775733}
+.plan b{font:700 16px Rubik,sans-serif}
+.plan p{font-size:12px;color:#6d6570;margin-top:2px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:12px;overflow:hidden}
+.g4 div{position:relative;aspect-ratio:9/12;display:grid;align-content:end;padding:6px;font:700 11px Inter,sans-serif}
+.g4 div span{background:#1c1820;color:#fff;border-radius:5px;padding:2px 5px;justify-self:start}
+.vid{flex:1;background:linear-gradient(#fde5d6,#f8cdb8);position:relative;display:grid;place-items:center}
+.vid h4{position:absolute;top:34px;left:18px;right:18px;margin:0;font:800 22px/1.1 Rubik,sans-serif;color:#2a1840}
+.vid h4 u{text-decoration:none;color:#e0752d}
+.vid .pl{width:58px;height:58px;border-radius:50%;background:rgba(40,30,30,.6);display:grid;place-items:center;color:#fff;font-size:22px;position:relative}
+.vb{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(28,24,32,.85);color:#fff;border-radius:14px;padding:8px 12px;font-size:11px;display:flex;gap:8px;align-items:center}
+.vb i{flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,#4a8bff 30%,#555 30%)}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);right:14%;top:50%;transform:translateY(-50%);z-index:3;pointer-events:none}
+.me .dot,.inp .dot{right:-6px}
+.dot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--red);opacity:.6;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.5);opacity:.8}to{transform:scale(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dot::after{animation:none}}
+.done{margin-top:26px;border-radius:26px;background:var(--dark);color:#fff;padding:clamp(20px,3vw,30px)}
+.done h2{font-size:34px}
+.done ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.done li{display:flex;gap:12px;align-items:center;font:700 18px Rubik,sans-serif}
+.done li::before{content:"✓";width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:15px;flex:none}
+.done p{margin-top:18px;color:#d8d0d6}
+.done b{color:var(--lem)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.nav button{min-height:50px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Rubik,sans-serif;cursor:pointer}
+.nav button.nx{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+.nav button:disabled{visibility:hidden}
+.note{font-size:13px;color:var(--soft);margin-top:24px;text-align:center}
+@media(max-width:520px){.prog{display:none}.sc{height:350px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="tb">
+    <a class="brand" href="#s1"><span class="rec"></span><div><b>Claude-қа тапсыр</b><span id="ttl">1-сабақ</span></div></a>
+    <span class="prog" id="prog"></span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Сабақтар"></nav>
+</header>
+
+<main id="main" aria-live="polite"></main>
+
+<p class="note">Телефон экрандары — түсіндіру үшін салынған схема: нақты интерфейс жаңартуларға байланысты сәл өзгеше болуы мүмкін.</p>
+
+<audio id="au" preload="none"></audio>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='<i class="dot"></i>';
+/* phone helpers */
+const scr=(head,body,foot='')=>`<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>${head?`<div class="hd">${head}</div>`:''}<div class="bd">${body}</div>${foot}</div></div>`;
+const row=(ic,t,o={})=>`<div class="row"><span class="ic">${ic}</span><span>${t}</span>${o.em?`<em>${o.em}</em>`:''}${o.tg?'<span class="tg"></span>':''}${o.tap?D:''}</div>`;
+const me=(t,tap)=>`<div class="me">${t}${tap?D:''}</div>`;
+const cl=t=>`<div class="cl">${t}</div>`;
+const th=t=>`<div class="th">${t}</div>`;
+const file=(n,s,tap)=>`<div class="file"><div></div><p>${n}<small>${s}</small></p>${tap?D:''}</div>`;
+const inp=(t,tap)=>`<div class="inp"><span>${t}</span><b></b>${tap?D:''}</div>`;
+const btn=(t,tap,alt)=>`<div class="btn${alt?' alt':''}">${t}${tap?D:''}</div>`;
+const fld=(l,v,tap)=>`<div class="fld">${l}<span>${v}</span>${tap?D:''}</div>`;
+const plan=(n,p,on,tap)=>`<div class="plan${on?' on':''}"><b>${n}</b><p>${p}</p>${tap?D:''}</div>`;
+const g4=tap=>`<div class="g4">${[['#fde2d0','1. Пастель'],['#3b2a8c','2. Неон'],['#f3d9b5','3. Жылы 3D'],['#fff3c4','4. Комикс']].map((c,i)=>`<div style="background:${c[0]}"><span>${c[1]}</span>${tap===i?D:''}</div>`).join('')}</div>`;
+const vid=(t,tap)=>`<div class="ph"><div class="sc"><div class="vid"><h4>${t}</h4><div class="pl">▶${tap?D:''}</div><div class="vb">▶<i></i>0:05 / 0:15</div></div></div></div>`;
+
+const L=[
+{id:'s1',tab:'1. Claude құрылымы',t:'Claude қалай құрылған',lead:'Видео жасамас бұрын Claude-тың негізгі бөлімдерімен танысамыз: қайда жазамыз, файлдар қайда сақталады, видео қай жерде жиналады.',time:'5 минут',a:'l1',
+ hero:'<rect x="0" y="150" width="2000" height="80" fill="#f3cf2d"/><g transform="translate(50%,0)"></g>',
+ steps:[
+ {h:'Claude-ты ашыңыз',p:'Ресми мекенжай тек <b>claude.ai</b>. Телефонға App Store немесе Google Play-ден «Claude» қосымшасын (Anthropic) жүктей аласыз.',tips:[['warn','«Claude» деген басқа ақылы қосымшалар бар. Әзірлеушісі <b>Anthropic</b> екенін тексеріңіз.']],
+  sl:[[scr('',`<div style="height:8px"></div>${row('G','claude ai',{})}${row('◎','<b>claude.ai</b> — Anthropic',{tap:1})}${row('◎','claude ai қосымшасы')}`),'Браузерде <b>claude ai</b> деп іздеп, <b>claude.ai</b> сайтын ашыңыз.'],
+      [scr('Тіркелу',`${btn('Google арқылы кіру',1)}${btn('Apple арқылы кіру',0,1)}${fld('Email','siz@mail.kz')}<p style="font-size:12px;color:#6d6570">Қай тәсілмен тіркелсеңіз, қосымшаға да дәл солай кіресіз.</p>`),'Google, Apple немесе email арқылы тіркеліңіз.']]},
+ {h:'Мәзірдің негізгі бөлімдері',p:'Сол жақ мәзірде (☰) төрт бөлім бар. Видео жасағанда осылардың барлығы керек болады.',
+  sl:[[scr('Claude',`${row('💬','Чаттар',{em:'тапсырма'})}${row('▣','Проекты',{em:'папка',tap:1})}${row('</>','Code',{em:'монтаж'})}${row('◫','Артефакты',{em:'файлдар'})}`),'<b>Проекты</b> — видеоларыңыздың бәрі бір жерде жиналатын папка.'],
+      [scr('Code',`${cl('Code — Claude файлдармен жұмыс істейтін орта. Видео, дауыс, субтитр осында жиналады.')}${th('Ортаны дайындап жатыр…')}`,inp('Тапсырма жазыңыз',1)),'<b>Code</b> — видеоны жинайтын жұмыс орны. Тапсырманы төменгі жолға жазасыз.'],
+      [scr('Модель',`${plan('Opus','Ең мықтысы — видео, күрделі тапсырма',1,1)}${plan('Sonnet','Жылдам, күнделікті жұмыс')}${plan('Haiku','Ең жылдам, қысқа сұрақтар')}`),'Чаттың астынан модельді таңдайсыз. Видеоға <b>Opus</b> қолайлы.']]},
+ {h:'Жоба ашыңыз',p:'Барлық видеоны бір жобаның ішінде жасаған ыңғайлы: файлдар мен нұсқаулар бір жерде сақталады.',
+  sl:[[scr('Проекты',`${btn('+ Новый проект',1)}${row('▣','Reels видеолар',{em:'3 чат'})}`),'<b>Проекты</b> бөлімінен <b>+ Новый проект</b> басыңыз.'],
+      [scr('Жаңа жоба',`${fld('Атауы','Менің видеоларым',1)}${fld('Сипаттама','Қазақша Reels видеолар')}${btn('Создать')}`),'Атау беріп, <b>Создать</b> басыңыз.']]}
+ ],done:['Claude ашылды','Бөлімдерді білесіз','Жоба дайын']},
+
+{id:'s2',tab:'2. Pro жазылым',t:'Pro жазылымын алу',lead:'Видео жасау көп жұмыс сұрайды, тегін тарифтің лимиті тез бітеді. Pro жазылымы Code бөлімін және көбірек лимитті ашады.',time:'5 минут',a:'l2',
+ steps:[
+ {h:'Тарифті таңдаңыз',p:'Pro — айына шамамен 20 доллар (салықсыз; баға елге қарай өзгеруі мүмкін). Жылдық төлесеңіз, арзанырақ. Көп видео жасайтындарға Max тарифі бар.',tips:[['','Жазылымды браузерден <b>claude.ai</b> арқылы алыңыз: қосымшаның ішінен алсаңыз, App Store комиссиясына байланысты баға жоғарырақ болуы мүмкін.']],
+  sl:[[scr('Настройки',`${row('👤','Профиль')}${row('★','Подписка',{em:'Free',tap:1})}${row('⚙','Возможности')}`),'Профиль → <b>Настройки</b> → <b>Подписка</b> бөлімін ашыңыз.'],
+      [scr('Жоспар',`${plan('Free','Шектеулі лимит')}${plan('Pro','≈ 20 $ / ай · Code, көп лимит',1,1)}${plan('Max','Көп видео жасайтындарға')}`),'<b>Pro</b> тарифін таңдаңыз.']]},
+ {h:'Төлем жасаңыз',p:'Халықаралық төлемге ашық Visa немесе Mastercard карта керек. Төлем өткен соң профильде <b>Pro</b> белгісі шығады.',tips:[['warn','Карта нөмірін тек claude.ai төлем бетіне енгізіңіз. Ешкімге, ешбір чатқа жібермеңіз.']],
+  sl:[[scr('Төлем',`${fld('Карта','•••• •••• •••• 4242')}${fld('Мерзімі / CVC','12/28 · •••')}${btn('Подписаться',1)}`),'Карта мәліметін енгізіп, <b>Подписаться</b> басыңыз.'],
+      [scr('Профиль',`${row('★','Pro жоспары белсенді',{em:'✓',tap:1})}${cl('Енді Code және кеңейтілген лимит қолжетімді.')}`),'Профильде <b>Pro</b> белгісін тексеріңіз.']]}
+ ],done:['Pro тарифі таңдалды','Төлем өтті']},
+
+{id:'s3',tab:'3. Плагиндер',t:'Скиллдер мен плагиндерді жүктеу',lead:'Скилл — Claude-қа видео жасауды үйрететін нұсқаулық файл. Бір рет жүктейсіз, кейін Claude бәрін өзі біледі.',time:'5 минут',a:'l3',
+ steps:[
+ {h:'Файлдарды сақтаңыз',p:'Курс материалдарынан <b>video-start.zip</b> және <b>video-production.zip</b> файлдарын телефонға жүктеңіз.',tips:[['warn','Zip файлды <b>ашпаңыз</b>. Claude оны дәл сол күйінде қабылдайды.']],
+  sl:[[scr('Файлдар',`${row('🗜','video-start.zip',{em:'48 КБ',tap:1})}${row('🗜','video-production.zip',{em:'112 КБ'})}`),'Екі zip файл «Файлдар» қолданбасында тұруы керек.']]},
+ {h:'Claude-қа жүктеңіз',p:'Баптаулардан плагиндер бөлімін ашып, екі файлды бірге таңдаңыз.',
+  sl:[[scr('Настройки',`${row('⚙','Возможности')}${row('🧩','Плагины',{tap:1})}${row('★','Подписка',{em:'Pro'})}`),'<b>Настройки</b> → <b>Плагины</b> бөлімін ашыңыз.'],
+      [scr('Плагины',`${cl('Плагиндер Claude-қа жаңа дағдылар береді.')}${btn('Просмотреть плагины',1)}`),'<b>Просмотреть плагины</b> басыңыз.'],
+      [scr('Файл таңдау',`${row('☑','video-start.zip',{tap:1})}${row('☑','video-production.zip')}${btn('Загрузить 2 плагина')}`),'Екі файлды белгілеп, <b>Загрузить</b> басыңыз.'],
+      [scr('Плагины',`${row('🎬','video-start',{tg:1})}${row('🎙','video-production',{tg:1,tap:1})}`),'Екеуі де <b>қосулы</b> тұрғанын тексеріңіз.']]},
+ {h:'Тексеріңіз',p:'Жобада жаңа чат ашып, төмендегіні жіберіңіз. Claude ортаны дайындап, дайын екенін айтса, бәрі дұрыс.',copy:'ортаны дайында',
+  sl:[[scr('',`${me('ортаны дайында',1)}${th('Remotion, қаріптер, ffmpeg орнатылып жатыр…')}${cl('Орта дайын ✓ Енді видео тақырыбын жазыңыз.')}`),'«ортаны дайында» деп жіберіңіз.']]}
+ ],done:['Zip файлдар жүктелді','Плагиндер қосулы','Орта дайын']},
+
+{id:'s4',tab:'4. ElevenLabs дауыс',t:'Өз дауысыңызды қосу',lead:'Видеодағы диктор — сіздің өз дауысыңыз. Оны ElevenLabs сервисінде бір рет клондайсыз, кілтті Claude-қа қауіпсіз байлайсыз.',time:'10 минут',a:'l4',
+ steps:[
+ {h:'ElevenLabs-қа тіркеліңіз',p:'<b>elevenlabs.io</b> сайтына кіріп тіркеліңіз. Дауысты клондау үшін ең кемі Starter тарифі керек (шамамен айына 5 доллар; бағасы өзгеруі мүмкін).',
+  sl:[[scr('ElevenLabs',`${plan('Free','Клондау жоқ')}${plan('Starter','≈ 5 $ / ай · дауыс клондау',1,1)}${plan('Creator','Көп таңба, жоғары сапа')}`),'<b>Starter</b> немесе одан жоғары тарифті таңдаңыз.']]},
+ {h:'Дауысыңызды клондаңыз',p:'Тыныш бөлмеде телефонға 1–2 минут өз дауысыңызды жазыңыз: қазақша, асықпай, бір қалыпты.',tips:[['','Музыка, жаңғырық, басқа адамның дауысы болмасын. Жазба таза болса, клон да таза шығады.']],
+  sl:[[scr('Voices',`${btn('+ Add a new voice',1)}${row('🎙','Менің дауыстарым',{em:'0'})}`),'<b>Voices</b> бөлімінде <b>+ Add a new voice</b> басыңыз.'],
+      [scr('Жаңа дауыс',`${plan('Instant Voice Clone','1–2 минут жазба жеткілікті',1,1)}${plan('Professional Clone','Ұзақ жазба, жоғары тариф')}`),'<b>Instant Voice Clone</b> таңдаңыз.'],
+      [scr('Instant Voice Clone',`${fld('Атауы','Менің дауысым')}${row('🎧','dauys.m4a',{em:'1:40'})}${row('☑','Бұл менің өз дауысым')}${btn('Save voice',1)}`),'Жазбаны жүктеп, атау беріп, <b>Save voice</b> басыңыз.'],
+      [scr('Менің дауысым',`${row('🎙','Менің дауысым',{em:'Clone'})}${btn('Copy voice ID',1,1)}`),'<b>Copy voice ID</b> басып, ID-ді сақтап қойыңыз.']]},
+ {h:'API кілтін жасаңыз',p:'Кілт — Claude-тың сіздің ElevenLabs аккаунтыңызбен сөйлесуіне рұқсат. Ол бір рет қана көрсетіледі.',
+  sl:[[scr('Developers',`${row('🔑','API Keys',{tap:1})}${row('📊','Usage')}`),'<b>Developers</b> → <b>API Keys</b> бөлімін ашыңыз.'],
+      [scr('Create API Key',`${fld('Атауы','Claude видео')}${row('☑','Text to Speech')}${row('☑','Voices · User (оқу)')}${btn('Create',1)}`),'Атау беріп, <b>Create</b> басыңыз, кілтті көшіріп алыңыз.']]},
+ {h:'Кілтті Claude-қа байлаңыз',p:'«ортаны дайында» дегенде Claude ElevenLabs кілтін сұрайды да, <b>қауіпсіз терезе</b> ашады. Кілтті тек сол терезеге қойыңыз. Voice ID құпия емес, оны чатқа жаза аласыз.',tips:[['warn','API кілтін <b>ешқашан</b> чатқа, файлға немесе GitHub-қа жазбаңыз. Ол тек қауіпсіз терезеге немесе орта баптауларына (Network secrets) қойылады.']],copy:'Менің ElevenLabs дауысымның ID-і: (осы жерге voice ID). Барлық видеода осы дауысты қолдан.',
+  sl:[[scr('Кілт қосу',`${fld('Хост','api.elevenlabs.io')}${fld('Тақырып (header)','xi-api-key')}${fld('Кілт','••••••••••••••••',1)}${btn('Сақтау')}`),'Ашылған терезеге кілтті қойып, <b>Сақтау</b> басыңыз.'],
+      [scr('',`${me('Сәлем деп менің дауысыммен айтшы',1)}${th('Лимит тексерілді · 13 таңба')}${file('salem.mp3','MP3 · 0:02')}`),'Тексеру: Claude сіздің дауысыңызбен қысқа аудио жібереді.']]}
+ ],done:['Дауыс клондалды','API кілті жасалды','Кілт қауіпсіз байланды']},
+
+{id:'s5',tab:'5. Алғашқы видео',t:'Алғашқы видеоңыз',lead:'Сабақ соңында сізде өз дауысыңызбен жасалған дайын Reels видео болады. 7 қадам, шамамен 15 минут.',time:'15 минут',a:'l5',
+ steps:[
+ {h:'Ортаны дайындаңыз',p:'Әр жаңа чатты осы сөзбен бастаңыз. Claude 1–2 минутта бәрін орнатып, дайын екенін айтады.',copy:'ортаны дайында',
+  sl:[[scr('',`${me('ортаны дайында',1)}${th('Орнатылып жатыр…')}${cl('Орта дайын ✓ ElevenLabs лимиті: 104 000 таңба. Видео тақырыбын жазыңыз.')}`),'«ортаны дайында» деп жіберіңіз.']]},
+ {h:'Тақырып жазып, сценарий алыңыз',p:'Тақырыпты жазасыз. Claude сценарий жазады: әр сахнада не айтылатыны және экранда не көрінетіні. Сосын озвучкаға кететін таңба санын айтады.',copy:'Менің дауысымды қолданып, «Жаркент мешіті» туралы 15 секундтық Reels видео жаса. Алдымен сценарийді көрсет, мен «ок» десем ғана озвучка жаса.',tips:[['','Сценарий ұнамаса, осы жерде өзгертіңіз: «Екінші сөйлемді қысқарт». Бұл тегін, озвучка әлі жасалмаған.']],
+  sl:[[scr('',`${me('Менің дауысымды қолданып, «Жаркент мешіті» туралы 15 секундтық Reels видео жаса…',1)}${th('Сценарий жазылып жатыр…')}`),'Промптты жіберіңіз.'],
+      [scr('',`${cl('<b>1. Ашылу (0–3 с)</b><br>🎙 «Жаркент мешіті — шегесіз салынған ғимарат».<br><b>2. Негізгі (3–11 с)</b><br>🎨 Мешіттің сыртқы көрінісі…<br><b>3. Финал (11–15 с)</b><br>🎙 «Жазылыңыз!»<br><br>Озвучка: 214 таңба.')}`),'Claude сахналарға бөлінген сценарий көрсетеді.']]},
+ {h:'Ник жазып, сценарийді бекітіңіз',p:'Финал кадр үшін Claude Instagram никіңізді сұрайды. Никті жазып, «ок» деп бекітіңіз.',copy:'Ок, сценарий ұнады.',
+  sl:[[scr('',`${me('@nurik_kz',1)}${cl('Жарайды, финал кадрда @nurik_kz тұрады. Сценарий ұнаса, «ок» деп жазыңыз.')}${me('Ок, сценарий ұнады.')}`),'Никті жазып, «Ок, сценарий ұнады» деп жіберіңіз.'],
+      [scr('',`${th('Кадр стильдері салынып жатыр…')}${cl('Сценарий бекітілді. Бір кадрды 4 стильде дайындаймын.')}`),'Claude стиль нұсқаларын дайындайды.']]},
+ {h:'Стиль таңдаңыз',p:'Claude бір кадрды 4 түрлі стильде көрсетеді. Ұнағанының нөмірін жазыңыз.',copy:'1-стильді таңдаймын.',
+  sl:[[scr('',`${g4(0)}${cl('Бірінші кадрды 4 стильде дайындадым: 1. Пастель, 2. Неон, 3. Жылы 3D, 4. Комикс.')}`),'Мысалы: 1. Пастель, 2. Неон, 3. Жылы 3D, 4. Комикс.']]},
+ {h:'Дайын видеоны алыңыз',p:'Claude озвучка жасайды, видеоны жинап, өзі тексереді де, MP4 файлды чатқа жібереді. Видеоны басып көріңіз.',
+  sl:[[scr('',`${me('1-стильді таңдаймын.')}${cl('Пастель таңдалды. Озвучка 214 таңба, лимит жетеді.')}${file('reels.mp4','MP4 · 3,3 МБ',1)}${cl('Видео дайын: 15 секунд, 1080×1920, сіздің дауысыңызбен.')}`),'Чатта MP4 файл шығады. Оны басып ашыңыз.'],
+      [vid('Жаркент <u>мешіті</u> — шегесіз салынған',1),'Видеоны соңына дейін көріңіз.']]},
+ {h:'Түзету сұраңыз',p:'Бірдеңе ұнамаса, жай сөзбен жазыңыз. Claude видеоны қайта жинап, жаңа нұсқасын жібереді. Озвучка өзгермесе, таңба жұмсалмайды.',copy:'Мәтінді үлкейт, негізгі сөздердің түсін алтын қыл.',
+  sl:[[scr('',`${me('Мәтінді үлкейт, негізгі сөздердің түсін алтын қыл.',1)}${file('reels_v2.mp4','MP4 · 3,3 МБ')}${cl('Жаңа нұсқа дайын: мәтін 25% үлкен, негізгі сөздер алтын түсті.')}`),'Түзетуді жазып жіберіңіз.'],
+      [vid('Жаркент мешіті',0),'Дейін'],[vid('<u>Жаркент мешіті</u>',0),'Кейін: мәтін үлкейді, түсі өзгерді']]},
+ {h:'Телефонға сақтап, жариялаңыз',p:'Чаттағы видеоны басып ашыңыз да, жоғарыдағы <b>Скачать</b> батырмасын басыңыз. Видео телефонға сақталады, оны Instagram, TikTok немесе YouTube Shorts-қа сала аласыз.',
+  sl:[[`<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="hd"><small>reels_v2.mp4</small><span style="position:relative;font-size:14px">⤓ Скачать${D}</span></div><div class="vid"><h4><u>Жаркент мешіті</u></h4><div class="pl">▶</div></div></div></div>`,'Видеоны ашып, <b>Скачать</b> басыңыз.']]}
+ ],done:['Сценарий','Стиль','Дайын MP4','Түзету'],next:'келесі сабақта өз стиліңіз бен кейіпкеріңізді жасаймыз.'}
+];
+
+const main=document.getElementById('main'),tabs=document.getElementById('tabs'),au=document.getElementById('au');
+let doneSet=new Set();try{doneSet=new Set(JSON.parse(localStorage.getItem('ls-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ls-done',JSON.stringify([...doneSet]))}catch(e){}};
+const HERO={s1:'phone',s2:'card',s3:'zip',s4:'mic',s5:'mp4'};
+const heroSVG=k=>{
+  const ph='<rect x="-46" y="-80" width="92" height="160" rx="16" fill="#141016"/><rect x="-38" y="-70" width="76" height="140" rx="10" fill="#fff"/>';
+  const art={phone:ph+'<rect x="-30" y="-58" width="44" height="12" rx="6" fill="#ece6e2"/><rect x="-14" y="-40" width="44" height="12" rx="6" fill="#ff3d2e"/><rect x="-30" y="-22" width="52" height="12" rx="6" fill="#ece6e2"/>',
+    card:'<rect x="-80" y="-50" width="160" height="100" rx="14" fill="#141016"/><rect x="-62" y="-28" width="30" height="22" rx="4" fill="#ffe14d"/><rect x="-62" y="18" width="90" height="10" rx="5" fill="#fff"/><text x="40" y="-12" fill="#ff3d2e" font-family="Rubik" font-weight="800" font-size="22">PRO</text>',
+    zip:'<rect x="-50" y="-60" width="100" height="120" rx="12" fill="#141016"/><path d="M-6 -60v14h12v-14M-6 -42h12v10h-12zM-6 -28h12v10h-12z" fill="#ffe14d"/><rect x="-30" y="20" width="60" height="22" rx="6" fill="#ff3d2e"/><text x="0" y="36" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="700" font-size="13">ZIP</text>',
+    mic:'<rect x="-22" y="-70" width="44" height="80" rx="22" fill="#141016"/><path d="M-40 -10a40 40 0 0080 0" stroke="#141016" stroke-width="8" fill="none"/><rect x="-4" y="30" width="8" height="30" fill="#141016"/>'+Array.from({length:9},(_,i)=>`<rect x="${70+i*12}" y="${-6-((i*37)%5)*8}" width="6" height="${12+((i*37)%5)*16}" rx="3" fill="#ff3d2e"/><rect x="${-124+i*12}" y="${-6-((i*53)%5)*8}" width="6" height="${12+((i*53)%5)*16}" rx="3" fill="#ff3d2e"/>`).join(''),
+    mp4:ph+'<path d="M-38 30 L-10 0 L12 22 L24 10 L38 26 V70 H-38Z" fill="#7fc79a"/><circle cx="20" cy="-30" r="10" fill="#ffb84d"/><circle cx="0" cy="-6" r="16" fill="#141016"/><path d="M-5 -14 L9 -6 L-5 2Z" fill="#fff"/><rect x="40" y="30" width="56" height="26" rx="13" fill="#ff3d2e"/><text x="68" y="48" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="800" font-size="14">MP4</text>'};
+  return `<svg viewBox="-200 -105 400 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle r="96" fill="#fff6c9"/><path d="M-150 -60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff3d2e"/><g transform="translate(0,4)">${art[k]}</g></svg>`;
+};
+
+const render=id=>{
+  const i=Math.max(0,L.findIndex(l=>l.id===id)),l=L[i];
+  au.pause();
+  tabs.innerHTML=L.map(x=>`<a href="#${x.id}" class="${x.id===l.id?'on':''} ${doneSet.has(x.id)?'done':''}">${esc(x.tab)}</a>`).join('');
+  document.getElementById('ttl').textContent=`${i+1}-сабақ`;
+  document.getElementById('prog').textContent=`${doneSet.size} / ${L.length} сабақ өтілді`;
+  main.innerHTML=`<span class="badge">${i+1}-сабақ</span>
+  <div class="hero">${heroSVG(HERO[l.id])}</div>
+  <h1>${l.t}</h1><p class="lead">${l.lead}</p>
+  <div class="meta"><span>⏱ ${l.time}</span><span>${l.steps.length} қадам</span></div>
+  <div class="aud"><button class="play" id="pb" aria-label="Аудио түсіндірмені ойнату"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4l13 8-13 8z" fill="#fff"/></svg></button><div><b>Аудио түсіндірме · тыңдаңыз</b><div class="bar" id="bar"><i id="bf"></i></div><div class="tm" id="tm">0:00</div></div></div>
+  ${l.steps.map((s,j)=>`<section class="step"><div class="sn">${String(j+1).padStart(2,'0')}</div><h2>${s.h}</h2><p>${s.p}</p>
+    ${(s.tips||[]).map(t=>`<div class="tip ${t[0]}"><span>${t[1]}</span></div>`).join('')}
+    ${s.copy?`<div class="copy"><p>${esc(s.copy)}</p><button class="cp" data-t="${esc(s.copy)}">⧉ Көшіру</button></div>`:''}
+    <div class="rail">${s.sl.map((x,k)=>`<div class="sl">${x[0]}<div class="cap"><i>${k+1}</i><span>${x[1]}</span></div></div>`).join('')}</div>
+    ${s.sl.length>1?`<p class="hint">${s.sl.length} экранды солға сырғытып көріңіз →</p>`:''}</section>`).join('')}
+  <div class="done"><h2>Дайын!</h2><ul>${l.done.map(d=>`<li>${d}</li>`).join('')}</ul>
+   <p>${i<L.length-1?`<b>Келесі сабақ:</b> ${esc(L[i+1].t)}.`:`<b>Келесі сабақ:</b> ${l.next}`}</p></div>
+  <div class="nav"><button id="pv" ${i===0?'disabled':''}>← Алдыңғы</button><button class="nx" id="nx">${i<L.length-1?'Өттім, келесі сабақ →':'Өттім ✓'}</button></div>`;
+  au.src=`audio/${l.a}.mp3`;
+  const pi=document.getElementById('pi'),bf=document.getElementById('bf'),tm=document.getElementById('tm');
+  const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  au.ontimeupdate=()=>{const d=au.duration||0;bf.style.width=(d?au.currentTime/d*100:0)+'%';tm.textContent=fmt(au.currentTime)+(d?' / '+fmt(d):'')};
+  au.onplay=()=>pi.setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');
+  au.onpause=au.onended=()=>pi.setAttribute('d','M7 4l13 8-13 8z');
+  document.getElementById('pb').onclick=()=>{if(au.paused){au.play().catch(()=>{tm.textContent='Аудио ашылмады'})}else au.pause()};
+  document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
+  document.getElementById('pv').onclick=()=>{location.hash=L[i-1].id};
+  document.getElementById('nx').onclick=()=>{doneSet.add(l.id);save();if(i<L.length-1)location.hash=L[i+1].id;else render(l.id)};
+  main.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='✓ Көшірілді'}catch(e){b.textContent='Қолмен белгілеп көшіріңіз'}setTimeout(()=>{b.textContent='⧉ Көшіру'},2200)});
+  tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'});
+};
+const go=()=>{render((location.hash||'#s1').slice(1));window.scrollTo(0,0)};
+window.addEventListener('hashchange',go);
+go();
+}
+</script>
+</body>
+</html>
