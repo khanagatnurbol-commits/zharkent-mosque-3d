@@ -147,7 +147,7 @@ const Captions: React.FC<{t: number; light: boolean}> = ({t, light}) => {
       style={{
         position: 'absolute',
         left: 80,
-        right: 160,
+        width: 540,
         top: 1290,
         height: 210,
         display: 'flex',
@@ -156,7 +156,7 @@ const Captions: React.FC<{t: number; light: boolean}> = ({t, light}) => {
         gap: '6px 18px',
         fontFamily: FONT,
         fontWeight: 800,
-        fontSize: 66,
+        fontSize: 58,
         lineHeight: 1.18,
         transform: `translateY(${(1 - enter) * 24}px)`,
         opacity: enter,
@@ -410,7 +410,7 @@ const S5: React.FC<{t: number}> = ({t}) => {
         <div style={{display: 'none'}}>{done}</div>
       </Card>
       {t > 18.8 && (
-        <div style={{position: 'absolute', left: 520, top: 820, width: 380, height: 500, borderRadius: 28, background: SUN, boxShadow: '0 40px 80px rgba(0,0,0,0.5)', transform: `rotate(${7 * pdf}deg) translateX(${(1 - pdf) * 600}px)`, fontFamily: FONT, padding: 36, boxSizing: 'border-box', color: NAVY}}>
+        <div style={{position: 'absolute', left: 520, top: 740, width: 380, height: 500, borderRadius: 28, background: SUN, boxShadow: '0 40px 80px rgba(0,0,0,0.5)', transform: `rotate(${7 * pdf}deg) translateX(${(1 - pdf) * 600}px)`, fontFamily: FONT, padding: 36, boxSizing: 'border-box', color: NAVY}}>
           <div style={{display: 'inline-block', padding: '8px 18px', borderRadius: 30, background: NAVY, color: SUN, fontSize: 24, fontWeight: 800, letterSpacing: 2}}>+ БОНУС</div>
           <div style={{fontSize: 110, fontWeight: 900, lineHeight: 1, marginTop: 26}}>PDF</div>
           <div style={{fontSize: 54, fontWeight: 900}}>гайд</div>
@@ -554,6 +554,42 @@ const S8: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+
+/* ---------------- avatar ---------------- */
+const POSES: [number, number][] = [
+  [0, 0], [2.4, 1], [4.55, 2], [6.5, 3], [10.25, 4], [18.9, 6], [20.55, 0], [22.85, 4], [25.6, 5], [28.35, 7],
+];
+const Avatar: React.FC<{t: number; light: boolean}> = ({t, light}) => {
+  const f = useCurrentFrame();
+  const k = POSES.filter(([at]) => t >= at).length - 1;
+  const [at, pose] = POSES[k];
+  const p = spring({frame: f - Math.round(at * FPS), fps: FPS, config: {damping: 11, stiffness: 190, mass: 0.6}});
+  const first = spring({frame: f, fps: FPS, config: {damping: 14}});
+  const bob = Math.sin(t * 1.7) * 5;
+  const rot = Math.sin(t * 1.2) * 0.8;
+  const W = 470;
+  const H = Math.round((W * 1012) / 750);
+  const bulb = pose === 6 ? spring({frame: f - Math.round((at + 0.15) * FPS), fps: FPS, config: {damping: 9}}) : 0;
+  return (
+    <div style={{position: 'absolute', right: -6, bottom: 0, width: W, height: H, transform: `translateY(${(1 - first) * 300 + (1 - p) * 40 + bob}px) rotate(${rot}deg)`, transformOrigin: 'bottom center'}}>
+      <img
+        src={staticFile(`pose${pose}.png`)}
+        style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom', transform: `scale(${0.9 + 0.1 * p})`, transformOrigin: 'bottom center',
+          filter: light ? 'drop-shadow(0 20px 40px rgba(10,22,48,0.35))' : 'drop-shadow(0 0 36px rgba(53,224,181,0.35)) drop-shadow(0 20px 40px rgba(0,0,0,0.5))'}}
+      />
+      {pose === 6 && (
+        <svg width={120} height={120} viewBox="0 0 24 24" style={{position: 'absolute', left: 10, top: -40, transform: `scale(${bulb}) rotate(${Math.sin(t * 6) * 6}deg)`, filter: 'drop-shadow(0 0 18px rgba(255,201,60,0.9))'}}>
+          <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke={SUN} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const a = (-150 + i * 30) * (Math.PI / 180);
+            return <line key={i} x1={12 + Math.cos(a) * 8.5} y1={9 + Math.sin(a) * 8.5} x2={12 + Math.cos(a) * 11} y2={9 + Math.sin(a) * 11} stroke={SUN} strokeWidth={1.6} strokeLinecap="round" />;
+          })}
+        </svg>
+      )}
+    </div>
+  );
+};
+
 const SCENES = [S1, S2, S3, S4, S5, S6, S7, S8];
 
 /* ---------------- wipe between scenes ---------------- */
@@ -586,6 +622,7 @@ export const Main: React.FC = () => {
         <AbsoluteFill style={{transform: `scale(${1.04 - 0.04 * enter})`}}>
           <Scene t={t} />
         </AbsoluteFill>
+        <Avatar t={t} light={light} />
         <Tag t={t} i={i} light={light} />
         <Captions t={t} light={light} />
       </AbsoluteFill>
