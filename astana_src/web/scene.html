@@ -45,7 +45,7 @@ const tex=await new THREE.TextureLoader().loadAsync('sat.jpg'); tex.colorSpace=T
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(gx1-gx0,gz1-gz0),new THREE.MeshLambertMaterial({map:tex}));
 ground.rotation.x=-Math.PI/2; ground.position.set((gx0+gx1)/2,0,(gz0+gz1)/2); ground.receiveShadow=true; scene.add(ground);
 const outer=new THREE.Mesh(new THREE.PlaneGeometry(200000,200000),new THREE.MeshLambertMaterial({color:0x4d5a3c}));
-outer.rotation.x=-Math.PI/2; outer.position.y=-1; scene.add(outer);
+outer.rotation.x=-Math.PI/2; outer.position.y=-60; scene.add(outer);
 
 // water sheen
 {
@@ -229,7 +229,7 @@ window.shot=function(o){
   setGlow(o.glow??0); glow.position.y=glowCore.position.y=o.glowY??4; glowMat.opacity=o.glowOp??1;
   window.setBuild(o.build??{});
   window.setCars(o.time??0,o.upper??false,o.lower??1,o.carWin);
-  for(const b of window.bld){b.visible=(o.bld??true)&&(o.bldH??1)>0.002;b.scale.y=Math.max(0.002,o.bldH??1);} window.nearR.value=o.nearR??0;
+  for(const b of window.bld){b.visible=(o.bld??true)&&(o.bldH??1)>0.002;b.scale.y=0.12+0.88*(o.bldH??1);} window.nearR.value=o.nearR??0;
   bloom.strength=o.bloom??0.9;
   renderer.toneMappingExposure=o.exp??0.5; scene.fog.density=o.fog??0.00004;
   if(o.dark!=null){hemi.intensity=1.9*(1-o.dark*0.6);}
