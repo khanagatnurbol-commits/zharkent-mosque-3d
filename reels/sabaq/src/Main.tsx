@@ -5,9 +5,35 @@ import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
 import WORDS from './words.json';
+import OLDW from './words_v1.json';
+
+// --- time remap: scene animations were timed to v1 voice; map them onto the new voice ---
+type WW = {w: string; s: number; e: number};
+const NW = WORDS as WW[];
+const OW = OLDW as WW[];
+const ANCH: [number, number][] = [
+  ...Array.from({length: 63}, (_, i) => [OW[i].s, NW[i].s] as [number, number]),
+  ...Array.from({length: 10}, (_, j) => [OW[71 + j].s, NW[69 + j].s] as [number, number]),
+];
+const pl = (x: number, pairs: [number, number][]) => {
+  if (x <= pairs[0][0]) return pairs[0][1] + (x - pairs[0][0]);
+  for (let k = 1; k < pairs.length; k++) {
+    const [a0, b0] = pairs[k - 1];
+    const [a1, b1] = pairs[k];
+    if (x <= a1) return a1 === a0 ? b1 : b0 + ((x - a0) / (a1 - a0)) * (b1 - b0);
+  }
+  const [a, b] = pairs[pairs.length - 1];
+  return b + (x - a);
+};
+const toNew = (old: number) => pl(old, ANCH);
+const toOld = (nw: number) => pl(nw, ANCH.map(([a, b]) => [b, a] as [number, number]));
+const OldFrame = React.createContext(0);
+const useF = () => React.useContext(OldFrame);
+const AUD = NW[66].s; // "мыңдаған" (new timeline)
 
 export const FPS = 30;
-export const TOTAL = Math.ceil((32.8 + 1.5) * FPS);
+export const TOTAL = Math.ceil((33.45 + 1.5) * FPS);
+
 
 const NAVY = '#0A1630';
 const NAVY2 = '#14336B';
@@ -73,7 +99,7 @@ const Background: React.FC<{t: number; light: boolean}> = ({t, light}) => {
 
 /* ---------------- top tag ---------------- */
 const Tag: React.FC<{t: number; i: number; light: boolean}> = ({t, i, light}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const s = pop(f, CUTS[i] + 0.05, 16);
   const blink = Math.floor(t * 2) % 2 === 0 ? 1 : 0.35;
   return (
@@ -115,7 +141,7 @@ const DISPLAY: Record<string, string | null> = {
   'мың': null,
   '—': null,
 };
-const HL = new Set(['клондалған', 'монтаждаған', 'Claude', 'Code-қа', 'сценарий', 'анимация', 'субтитр', 'PDF', 'монтажшы', 'ондаған', '200 000', '«САБАҚ»', 'емеспін.']);
+const HL = new Set(['клондалған', 'монтаждаған', 'Claude', 'Code-қа', 'сценарий', 'анимация', 'субтитр', 'PDF', 'монтажшы', 'ондаған', 'мыңдаған', 'аудитория', '«САБАҚ»', 'емеспін.']);
 
 const CHUNKS: W[][] = (() => {
   const out: W[][] = [];
@@ -216,7 +242,7 @@ const Check: React.FC<{size: number; p: number; color?: string}> = ({size, p, co
 
 /* ---------------- scenes ---------------- */
 const S1: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const a = pop(f, 0.0);
   const b = pop(f, 1.5, 10);
   const strike = lerp(t, 1.68, 1.95);
@@ -238,7 +264,7 @@ const S1: React.FC<{t: number}> = ({t}) => {
 };
 
 const S2: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const c = pop(f, 2.45, 14);
   const on = lerp(t, 3.2, 3.45);
   const pct = Math.round(lerp(t, 3.3, 4.2) * 98);
@@ -272,7 +298,7 @@ const S2: React.FC<{t: number}> = ({t}) => {
 };
 
 const S3: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const c = pop(f, 4.6, 14);
   const tracks = [
     {color: MINT, clips: [[0, 0.3], [0.33, 0.62], [0.65, 1]]},
@@ -313,7 +339,7 @@ const S3: React.FC<{t: number}> = ({t}) => {
 
 const PROMPT = 'Жаркент мешіті туралы 30 секундтық видео жаса';
 const S4: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const c = pop(f, 6.55, 14);
   const typed = Math.floor(lerp(t, 7.2, 9.4) * PROMPT.length);
   const sent = pop(f, 9.7, 12);
@@ -369,7 +395,7 @@ const STEPS: [string, number][] = [
   ['Сток кадр', 16.16],
 ];
 const S5: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const c = pop(f, 10.3, 14);
   const pdf = pop(f, 18.9, 11);
   const done = STEPS.filter(([, at]) => t > at + 0.7).length;
@@ -424,7 +450,7 @@ const S5: React.FC<{t: number}> = ({t}) => {
 };
 
 const S6: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const a = pop(f, 20.6);
   const b = pop(f, 21.85, 11);
   const c = pop(f, 22.2, 9);
@@ -455,12 +481,12 @@ const S6: React.FC<{t: number}> = ({t}) => {
 
 const THUMBS = Array.from({length: 12}).map((_, i) => i);
 const S7: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const h1 = pop(f, 23.65);
   const h2 = pop(f, 24.15, 10);
   const pick = lerp(t, 25.6, 26.1);
-  const cnt = pop(f, 26.6, 11);
-  const views = Math.round(lerp(t, 26.64, 27.7) * 200000);
+  const audOld = toOld(AUD - 0.1);
+  const cnt = pop(f, audOld, 11);
   const HERO = 5;
   return (
     <AbsoluteFill style={{fontFamily: FONT, color: NAVY}}>
@@ -484,16 +510,21 @@ const S7: React.FC<{t: number}> = ({t}) => {
           );
         })}
       </div>
-      {t > 26.5 && (
-        <div style={{position: 'absolute', zIndex: 10, left: 130, top: 960, padding: '28px 44px', borderRadius: 32, background: NAVY, color: WHITE, display: 'flex', alignItems: 'center', gap: 28, transform: `scale(${cnt})`, boxShadow: '0 40px 80px rgba(10,22,48,0.45)'}}>
-          <svg width={84} height={84} viewBox="0 0 24 24">
-            <path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z" fill="none" stroke={MINT} strokeWidth={2} />
-            <circle cx={12} cy={12} r={3.6} fill={MINT} />
-          </svg>
-          <div>
-            <div style={{fontSize: 96, fontWeight: 900, lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{views.toLocaleString('ru-RU').replace(/,/g, ' ')}</div>
-            <div style={{fontSize: 30, fontWeight: 700, color: 'rgba(247,250,255,0.65)', marginTop: 6}}>қаралым · бір видео</div>
+      {t > audOld - 0.05 && (
+        <div style={{position: 'absolute', zIndex: 10, left: 100, top: 900, width: 700, padding: '34px 40px', boxSizing: 'border-box', borderRadius: 36, background: NAVY, color: WHITE, transform: `scale(${cnt})`, boxShadow: '0 40px 80px rgba(10,22,48,0.45)'}}>
+          <div style={{display: 'flex', alignItems: 'center', height: 96}}>
+            {Array.from({length: 9}).map((_, i) => {
+              const ap = pop(f, audOld + 0.1 + i * 0.07, 10);
+              const cols = [MINT, SUN, '#6C8CFF', '#FF8FA3'];
+              return (
+                <div key={i} style={{width: 92, height: 92, borderRadius: 46, marginLeft: i ? -26 : 0, background: cols[i % 4], border: `6px solid ${NAVY}`, boxSizing: 'border-box', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden', transform: `scale(${ap})`}}>
+                  <svg width={66} height={66} viewBox="0 0 24 24"><circle cx={12} cy={9} r={4.2} fill="rgba(10,22,48,0.55)" /><path d="M3.5 24c0-5 3.8-8.2 8.5-8.2s8.5 3.2 8.5 8.2z" fill="rgba(10,22,48,0.55)" /></svg>
+                </div>
+              );
+            })}
           </div>
+          <div style={{fontSize: 84, fontWeight: 900, lineHeight: 1, marginTop: 26, color: MINT}}>+ мыңдаған</div>
+          <div style={{fontSize: 52, fontWeight: 800, marginTop: 8}}>аудитория</div>
         </div>
       )}
     </AbsoluteFill>
@@ -501,7 +532,7 @@ const S7: React.FC<{t: number}> = ({t}) => {
 };
 
 const S8: React.FC<{t: number}> = ({t}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const q = pop(f, 28.4);
   const big = pop(f, 30.75, 12);
   const word = pop(f, 31.65, 8);
@@ -557,7 +588,10 @@ const S8: React.FC<{t: number}> = ({t}) => {
 
 /* ---------------- avatar ---------------- */
 const POSES: [number, number][] = [
-  [0, 0], [2.4, 1], [4.55, 2], [6.5, 3], [10.25, 4], [18.9, 6], [20.55, 0], [22.85, 4], [25.6, 5], [28.35, 7],
+  ...([[0, 0], [2.4, 1], [4.55, 2], [6.5, 3], [10.25, 4], [18.9, 6], [20.55, 0], [22.85, 4]] as [number, number][]).map(([a, p]) => [toNew(a), p] as [number, number]),
+  [NW[63].s, 0],
+  [AUD, 5],
+  [toNew(28.35), 7],
 ];
 const Avatar: React.FC<{t: number; light: boolean}> = ({t, light}) => {
   const f = useCurrentFrame();
@@ -590,6 +624,12 @@ const Avatar: React.FC<{t: number; light: boolean}> = ({t, light}) => {
   );
 };
 
+const Handle: React.FC<{light: boolean}> = ({light}) => (
+  <div style={{position: 'absolute', left: 80, top: 1545, fontFamily: FONT, fontWeight: 700, fontSize: 36, letterSpacing: 0.5, color: light ? 'rgba(10,22,48,0.75)' : 'rgba(247,250,255,0.8)'}}>
+    @qanagat_nurbol
+  </div>
+);
+
 const SCENES = [S1, S2, S3, S4, S5, S6, S7, S8];
 
 /* ---------------- wipe between scenes ---------------- */
@@ -609,24 +649,30 @@ const Wipe: React.FC<{t: number}> = ({t}) => {
 export const Main: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const i = Math.max(0, sceneAt(t));
+  const to = toOld(t);
+  const i = Math.max(0, sceneAt(to));
   const light = LIGHT[i];
   const Scene = SCENES[i];
-  const enter = spring({frame: frame - Math.round(CUTS[i] * FPS), fps: FPS, config: {damping: 18, stiffness: 160}});
-  const fadeOut = interpolate(t, [33.7, 34.3], [1, 0], cl);
+  const enter = spring({frame: Math.round((to - CUTS[i]) * FPS), fps: FPS, config: {damping: 18, stiffness: 160}});
+  const fadeOut = interpolate(t, [TOTAL / FPS - 0.6, TOTAL / FPS], [1, 0], cl);
   return (
     <AbsoluteFill style={{background: NAVY}}>
       <Audio src={staticFile('voice.mp3')} />
       <AbsoluteFill style={{opacity: fadeOut}}>
         <Background t={t} light={light} />
-        <AbsoluteFill style={{transform: `scale(${1.04 - 0.04 * enter})`}}>
-          <Scene t={t} />
-        </AbsoluteFill>
+        <OldFrame.Provider value={to * FPS}>
+          <AbsoluteFill style={{transform: `scale(${1.04 - 0.04 * enter})`}}>
+            <Scene t={to} />
+          </AbsoluteFill>
+          <Tag t={to} i={i} light={light} />
+        </OldFrame.Provider>
         <Avatar t={t} light={light} />
-        <Tag t={t} i={i} light={light} />
         <Captions t={t} light={light} />
+        <Handle light={light} />
       </AbsoluteFill>
-      <Wipe t={t} />
+      <OldFrame.Provider value={to * FPS}>
+        <Wipe t={to} />
+      </OldFrame.Provider>
     </AbsoluteFill>
   );
 };
