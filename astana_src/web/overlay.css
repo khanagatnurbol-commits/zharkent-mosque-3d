@@ -22,7 +22,7 @@
 .lbl.water:after{display:none}
 .nick{position:absolute;left:80px;width:840px;text-align:center;font-weight:900;font-size:64px}
 .src{position:absolute;left:80px;width:840px;bottom:430px;text-align:center;font-weight:500;font-size:24px;opacity:.8}
-.xs{position:absolute;left:40px;top:420px;width:1000px;height:860px;background:rgba(6,14,24,.86);border-radius:28px;border:2px solid rgba(127,233,255,.35)}
+.xs{position:absolute;left:90px;top:310px;width:900px;height:790px;overflow:hidden;background:rgba(6,14,24,.86);border-radius:28px;border:2px solid rgba(127,233,255,.35)}
 .xs h3{margin:26px 0 0;text-align:center;font-weight:900;font-size:44px;color:#7fe9ff}
 .title>div{display:block}
 .sub i{font-style:normal}
@@ -39,3 +39,6 @@
 .endsub{position:absolute;top:960px;left:80px;width:840px;text-align:center;font-weight:700;font-size:34px;color:#ffd54a;text-shadow:0 2px 12px #000}
 
 .title.q{font-size:64px}
+
+.xs svg{transform:scale(.9);transform-origin:0 0;left:0 !important;top:76px !important}
+.xs h3{margin-top:18px;font-size:40px}
