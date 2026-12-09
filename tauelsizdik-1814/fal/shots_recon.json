@@ -1,5 +1,26 @@
 [
- {"id":"vote_button","sec":5,"prompt":"Extreme close-up, 1991 Soviet parliament desk, wooden desk with a built-in electronic voting console with three square buttons, a deputy in a dark suit sleeve presses the green button firmly with his index finger, the button lights up green, shallow depth of field, archival 16mm film look, slightly desaturated warm tones, film grain, documentary reconstruction","negative":"modern, smartphone, cartoon, text, letters, watermark, extra fingers"},
- {"id":"vote_hall","sec":5,"prompt":"Slow crane shot rising over a 1991 Soviet-era parliament session hall in Almaty, rows of deputies in dark suits at wooden desks, many green indicator lights turning on across the hall, heavy curtains, chandeliers, archival 16mm film look, desaturated, film grain, documentary reconstruction","negative":"modern, flags, readable text, cartoon, watermark"},
- {"id":"almaty1991","sec":5,"prompt":"Winter evening in Almaty in December 1991, snowy wide avenue with old Soviet cars and trolleybus, people in fur hats and coats walking, Soviet-era buildings, snow-capped mountains in the distance, warm street lamps, archival 16mm film look, desaturated, film grain, documentary reconstruction","negative":"modern cars, smartphones, readable text, cartoon, watermark"}
+ {
+  "id": "phone_call",
+  "sec": 5,
+  "prompt": "Night, December 1991, a small dim Soviet-era office in Almaty, a journalist in a sweater dials an old rotary telephone, then lifts the receiver to his ear, wall clock shows evening, desk lamp warm light, papers and typewriter on desk, frost on the window, archival 16mm film look, desaturated, film grain, documentary reconstruction",
+  "negative": "modern, smartphone, readable text, cartoon, watermark, extra fingers"
+ },
+ {
+  "id": "vote_button",
+  "sec": 5,
+  "prompt": "Extreme close-up, 1991 Soviet parliament desk, wooden desk with a built-in electronic voting console with three square buttons, a deputy in a dark suit sleeve presses the green button firmly with his index finger, the button lights up green, shallow depth of field, archival 16mm film look, slightly desaturated warm tones, film grain, documentary reconstruction",
+  "negative": "modern, smartphone, cartoon, text, letters, watermark, extra fingers"
+ },
+ {
+  "id": "vote_hall",
+  "sec": 5,
+  "prompt": "Slow crane shot rising over a 1991 Soviet-era parliament session hall in Almaty, rows of deputies in dark suits at wooden desks, many green indicator lights turning on across the hall, heavy curtains, chandeliers, archival 16mm film look, desaturated, film grain, documentary reconstruction",
+  "negative": "modern, flags, readable text, cartoon, watermark"
+ },
+ {
+  "id": "almaty1991",
+  "sec": 5,
+  "prompt": "Winter evening in Almaty in December 1991, snowy wide avenue with old Soviet cars and trolleybus, people in fur hats and coats walking, Soviet-era buildings, snow-capped mountains in the distance, warm street lamps, archival 16mm film look, desaturated, film grain, documentary reconstruction",
+  "negative": "modern cars, smartphones, readable text, cartoon, watermark"
+ }
 ]
