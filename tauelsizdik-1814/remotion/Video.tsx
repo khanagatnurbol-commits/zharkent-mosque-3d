@@ -212,10 +212,10 @@ const SHook: React.FC<{s: Scene}> = ({s}) => {
   return (
     <>
       <Clock hours={hours} t={t + 8} zoom={io(t, 0, 3) * 0.08} />
-      <div style={{position: 'absolute', left: 80, top: 990}}>
+      <div style={{position: 'absolute', left: 80, top: 930}}>
         <div style={{display: 'inline-block', background: INK, color: '#fff', padding: '10px 20px', font: `500 30px ${BODY}`, letterSpacing: 4}}>ЕКІ САҒАТҚА ЖУЫҚ БҰРЫН</div>
         <div style={{font: `700 190px/0.95 ${HEAD}`, color: RED, transform: `scale(${1.6 - 0.6 * stamp}) rotate(${-4 * stamp}deg)`, transformOrigin: 'left center', opacity: stamp}}>18:14</div>
-        <div style={{font: `700 40px ${HEAD}`, color: INK, textTransform: 'uppercase', opacity: stamp}}>Тәуелсіздік туралы заң қабылданды</div>
+        <div style={{display: 'inline-block', font: `700 40px ${HEAD}`, color: '#fff', background: INK, padding: '6px 16px', marginTop: 8, textTransform: 'uppercase', opacity: stamp}}>Тәуелсіздік туралы заң қабылданды</div>
       </div>
       <Src y={1262}>* 18:14 уақыты — куәгерлер естелігі бойынша</Src>
     </>
