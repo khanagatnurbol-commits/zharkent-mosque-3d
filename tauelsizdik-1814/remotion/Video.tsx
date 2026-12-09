@@ -320,8 +320,8 @@ const Console: React.FC<{t: number}> = ({t}) => {
     <div style={{position: 'absolute', left: 0, top: 260, width: 1080, height: 1020, overflow: 'hidden', background: '#2a1a10'}}>
       {/* wooden desk */}
       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(97deg, #5b3419 0 18px, #4d2c14 18px 31px, #63391b 31px 44px)', filter: 'blur(.6px)'}} />
-      <div style={{position: 'absolute', inset: 0, perspective: 1400}}>
-        <div style={{position: 'absolute', left: 90, top: 250, width: 900, height: 520, transform: `rotateX(38deg) scale(${1.05 + t * 0.02})`, transformOrigin: '50% 60%',
+      <div style={{position: 'absolute', inset: 0}}>
+        <div style={{position: 'absolute', left: 90, top: 250, width: 900, height: 520, transform: `scale(${1.05 + t * 0.02}, ${(1.05 + t * 0.02) * 0.78})`, transformOrigin: '50% 60%', clipPath: 'polygon(4% 0, 96% 0, 100% 100%, 0 100%)',
           background: 'linear-gradient(#3b3b39,#262625)', borderRadius: 20, boxShadow: '0 50px 80px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,255,255,.12)',
           display: 'flex', justifyContent: 'space-around', alignItems: 'center', padding: '0 30px'}}>
           {btn('ИӘ', GREEN, lit, true)}{btn('ҚАРСЫ', '#c0392b', 0)}{btn('ҚАЛЫС', '#c9a23a', 0)}
@@ -334,7 +334,7 @@ const Console: React.FC<{t: number}> = ({t}) => {
           <linearGradient id="sleeve" x1="0" x2="1"><stop offset="0" stopColor="#111" /><stop offset=".5" stopColor="#2b2b30" /><stop offset="1" stopColor="#0c0c0e" /></linearGradient>
           <filter id="fs"><feDropShadow dx="-20" dy="30" stdDeviation="18" floodOpacity=".55" /></filter>
         </defs>
-        <g transform={`translate(${380 - 140 * (1 - down)}, ${-620 + 620 * down}) rotate(${-14 + 4 * down} 120 900)`}>
+        <g transform={`translate(${150 - 120 * (1 - down)}, ${-1080 + 640 * down}) rotate(${-10 + 4 * down} 120 900)`}>
           <path d="M40,0 L230,0 L225,520 L45,520 Z" fill="url(#sleeve)" />
           <rect x={30} y={500} width={210} height={40} rx={8} fill="#e8e4da" />
           <path d="M55,530 C40,620 60,700 70,760 L170,770 C190,700 215,620 210,530 Z" fill="url(#skin)" />
@@ -371,8 +371,8 @@ const SVote: React.FC<{s: Scene}> = ({s}) => {
       <div style={{opacity: showB}}>
         <div style={{position: 'absolute', left: 80, top: 285, font: `500 26px ${BODY}`, letterSpacing: 5, color: MUTED}}>ЖОҒАРҒЫ КЕҢЕС · 16.12.1991</div>
         <Title a="Дауыс беру" b="нәтижесі" t={t - tB} size={72} y={325} />
-        <div style={{position: 'absolute', left: 0, top: 490, width: 1080, height: 520, perspective: 1600}}>
-          <svg width={1080} height={520} viewBox="-540 -470 1080 520" style={{transform: `rotateX(${io(t, tB, tB + 3, 38, 22)}deg)`, transformOrigin: '50% 90%'}}>
+        <div style={{position: 'absolute', left: 0, top: 490, width: 1080, height: 520}}>
+          <svg width={1080} height={520} viewBox="-540 -470 1080 520" style={{transform: `scaleY(${Math.cos(io(t, tB, tB + 3, 38, 22) * Math.PI / 180)})`, transformOrigin: '50% 90%'}}>
             <ellipse cx={0} cy={30} rx={480} ry={36} fill={INK} opacity={0.08} />
             {seatsCache.map((p, i) => {const on = filled(i); return <circle key={i} cx={p.x} cy={p.y} r={11.5} fill={on > 0.05 ? col[i] : '#cfc5b1'} opacity={0.35 + on * 0.65} transform={`translate(0 ${(1 - on) * -6})`} />;})}
             <text x={0} y={-40} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={124} fill={INK}>{yesN}</text>
@@ -412,8 +412,8 @@ const SLaw: React.FC<{s: Scene}> = ({s}) => {
             <div style={{font: `700 ${i === 2 ? 56 : 76}px/1 ${HEAD}`, color: RED}}>{a}</div>
             <div style={{font: `500 24px ${BODY}`, color: MUTED, letterSpacing: 3, textTransform: 'uppercase', marginTop: 6}}>{b}</div></div>);})}
       </div>
-      <div style={{position: 'absolute', left: 150, top: 480, width: 660, height: 760, perspective: 1600}}>
-        <div style={{position: 'absolute', inset: 0, transform: `rotateX(12deg) rotateY(${ry}deg) rotateZ(-3deg) translateY(${io(t, 0, 1, 200, 0)}px)`, opacity: io(t, 0, 0.6),
+      <div style={{position: 'absolute', left: 150, top: 480, width: 660, height: 760}}>
+        <div style={{position: 'absolute', inset: 0, transform: `translateY(${io(t, 0, 1, 200, 0)}px) rotate(-3deg) skewY(${ry * 0.25}deg) scale(${1 - Math.abs(ry) * 0.004}, 0.97)`, opacity: io(t, 0, 0.6),
           background: '#f7f2e6', padding: '46px 46px', boxShadow: '0 60px 90px rgba(0,0,0,.45)', color: INK}}>
           <div style={{textAlign: 'center', font: `700 24px/1.35 'PT Serif'`, textTransform: 'uppercase'}}>Қазақстан Республикасының<br />мемлекеттік тәуелсіздігі туралы<br />Конституциялық заң</div>
           <div style={{textAlign: 'center', font: `400 20px 'PT Serif'`, margin: '12px 0 18px', opacity: 0.75}}>Алматы, 1991 жылғы 16 желтоқсан, № 1007-XII</div>
