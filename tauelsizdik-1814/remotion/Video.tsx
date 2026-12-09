@@ -120,8 +120,17 @@ const Clock: React.FC<{hours: number; t: number; zoom?: number}> = ({hours, t, z
         transform: `scale(${sc})`, transformOrigin: `${PIV.x * k}px ${PIV.y * k}px`}}>
         <Img src={f('clock_clean.jpg')} style={{width: '100%', height: '100%'}} />
         <svg viewBox="0 0 1290 860" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
-          <defs><filter id="hs"><feDropShadow dx="4" dy="6" stdDeviation="3" floodOpacity=".45" /></filter></defs>
-          <g filter="url(#hs)" fill="#17120c">
+          <g transform="translate(5 7)" fill="rgba(0,0,0,.38)">
+            <g transform={`rotate(${ha} ${PIV.x} ${PIV.y})`}>
+              <path d={`M${PIV.x - 5},${PIV.y + 22} L${PIV.x - 4},${PIV.y - 80} L${PIV.x - 14},${PIV.y - 92} L${PIV.x},${PIV.y - 118} L${PIV.x + 14},${PIV.y - 92} L${PIV.x + 4},${PIV.y - 80} L${PIV.x + 5},${PIV.y + 22}Z`} />
+            </g>
+            <g transform={`rotate(${ma} ${PIV.x} ${PIV.y})`}>
+              <path d={`M${PIV.x - 4},${PIV.y + 70} L${PIV.x - 3},${PIV.y - 140} L${PIV.x - 10},${PIV.y - 140} L${PIV.x},${PIV.y - 166} L${PIV.x + 10},${PIV.y - 140} L${PIV.x + 3},${PIV.y - 140} L${PIV.x + 4},${PIV.y + 70}Z`} />
+              <circle cx={PIV.x} cy={PIV.y + 66} r={10} />
+            </g>
+            <circle cx={PIV.x} cy={PIV.y} r={13} />
+          </g>
+          <g fill="#17120c">
             <g transform={`rotate(${ha} ${PIV.x} ${PIV.y})`}>
               <path d={`M${PIV.x - 5},${PIV.y + 22} L${PIV.x - 4},${PIV.y - 80} L${PIV.x - 14},${PIV.y - 92} L${PIV.x},${PIV.y - 118} L${PIV.x + 14},${PIV.y - 92} L${PIV.x + 4},${PIV.y - 80} L${PIV.x + 5},${PIV.y + 22}Z`} />
             </g>
@@ -319,13 +328,13 @@ const Console: React.FC<{t: number}> = ({t}) => {
         </div>
       </div>
       {/* finger */}
-      <svg width={1080} height={1020} style={{position: 'absolute', inset: 0}}>
+      <svg width={1080} height={1020} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(-20px 30px 18px rgba(0,0,0,.55))'}}>
         <defs>
           <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stopColor="#b9805c" /><stop offset=".5" stopColor="#e0a982" /><stop offset="1" stopColor="#a8704f" /></linearGradient>
           <linearGradient id="sleeve" x1="0" x2="1"><stop offset="0" stopColor="#111" /><stop offset=".5" stopColor="#2b2b30" /><stop offset="1" stopColor="#0c0c0e" /></linearGradient>
           <filter id="fs"><feDropShadow dx="-20" dy="30" stdDeviation="18" floodOpacity=".55" /></filter>
         </defs>
-        <g filter="url(#fs)" transform={`translate(${380 - 140 * (1 - down)}, ${-620 + 620 * down}) rotate(${-14 + 4 * down} 120 900)`}>
+        <g transform={`translate(${380 - 140 * (1 - down)}, ${-620 + 620 * down}) rotate(${-14 + 4 * down} 120 900)`}>
           <path d="M40,0 L230,0 L225,520 L45,520 Z" fill="url(#sleeve)" />
           <rect x={30} y={500} width={210} height={40} rx={8} fill="#e8e4da" />
           <path d="M55,530 C40,620 60,700 70,760 L170,770 C190,700 215,620 210,530 Z" fill="url(#skin)" />
