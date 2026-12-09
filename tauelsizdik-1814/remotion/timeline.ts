@@ -1,10 +1,10 @@
 import data from './words.json';
 
 export const FPS = 30;
-export const LEAD = 0.3; // sec of silence before each scene's voice
+export const LEAD = 0.25; // sec of silence before each scene's voice
 const HOLD: Record<string, number> = {
-  call: 2.5, hook: 2.5, almaty: 2, ussr: 3, council: 2, vote: 4.5,
-  law: 3, map: 4, radio: 2.5, papers: 2, later: 2.5, final: 3.2,
+  call: 0.8, hook: 1.0, almaty: 0.6, ussr: 0.8, council: 0.6, vote: 1.2,
+  law: 0.8, map: 1.0, radio: 0.8, papers: 0.6, later: 1.0, final: 2.5,
 };
 
 export type Word = {text: string; start: number; end: number};

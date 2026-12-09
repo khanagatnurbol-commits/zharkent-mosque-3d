@@ -97,7 +97,7 @@ const Card: React.FC<{x: number; y: number; w: number; h: number; rot?: number; 
 
 // 3D clip that stretches over the scene
 const Clip3D: React.FC<{src: string; dur: number; sepia?: boolean}> = ({src, dur, sepia}) => (
-  <OffthreadVideo src={f('p3d/' + src)} muted playbackRate={Math.min(1, 6 / Math.max(dur, 0.1))}
+  <OffthreadVideo src={f('p3d/' + src)} muted
     style={{width: '100%', height: '100%', objectFit: 'cover', filter: sepia ? 'sepia(.35) contrast(1.05)' : 'grayscale(1) contrast(1.08)'}} />
 );
 const Photo: React.FC<{src: string; sepia?: boolean; pos?: string}> = ({src, sepia, pos = 'center'}) => (
@@ -603,7 +603,7 @@ export const Video: React.FC = () => {
         return (
           <Sequence key={s.id} from={Math.round(s.start * FPS)} durationInFrames={Math.round(s.dur * FPS) + 8}>
             <SceneWrap dur={s.dur}><C s={s} /></SceneWrap>
-            <Audio src={f('vo/vo.mp3')} startFrom={Math.max(0, Math.round((s.voStart - LEAD) * FPS))} endAt={Math.round((s.voEnd + 0.15) * FPS)} />
+            <Sequence from={Math.round(LEAD * FPS)}><Audio src={f('vo/vo.mp3')} startFrom={Math.max(0, Math.round(s.voStart * FPS) - 1)} endAt={Math.round(s.voEnd * FPS) + 1} /></Sequence>
           </Sequence>
         );
       })}
