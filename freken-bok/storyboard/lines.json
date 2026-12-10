@@ -1,0 +1,98 @@
+[
+{
+"id": "l01",
+"who": "ana",
+"voice": "cgSgspJ2msm6clMCkdW9",
+"at": 0.7,
+"text": "Мына асүйде соғыс болған ба?!"
+},
+{
+"id": "l02",
+"who": "kirmurin",
+"voice": "pNInz6obpgDQGcFmaJgB",
+"pitch": -4,
+"at": 9.2,
+"text": "Ха-ха-ха! Енді бұл асүй менікі!"
+},
+{
+"id": "l03",
+"who": "max",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"at": 12.5,
+"text": "Тазалық агенттері, іске кірісеміз!"
+},
+{
+"id": "l04",
+"who": "max",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"at": 16.7,
+"text": "Асүйді шатастырып алған сияқтысың!"
+},
+{
+"id": "l05",
+"who": "narrator",
+"voice": "KMUIPdxghSWOUWRT4NLe",
+"at": 24.0,
+"text": "Фрекен Бок Максима — ыдыс жуудағы сенімді көмекшіңіз!",
+"sub": "Freken BOK Maxima — ыдыс жуудағы сенімді көмекшіңіз!"
+},
+{
+"id": "l06",
+"who": "max",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"at": 31.0,
+"text": "Бок! Ендігі кезек сенікі!"
+},
+{
+"id": "l07",
+"who": "bok",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"at": 35.2,
+"text": "Қоқыс бар жерде мен бармын!"
+},
+{
+"id": "l08",
+"who": "narrator",
+"voice": "KMUIPdxghSWOUWRT4NLe",
+"at": 37.7,
+"text": "Фрекен Бок қоқыс пакеттері — жинауға да, алып шығуға да ыңғайлы.",
+"sub": "Freken BOK қоқыс пакеттері — жинауға да, алып шығуға да ыңғайлы."
+},
+{
+"id": "l09",
+"who": "bok",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"at": 42.2,
+"text": "Операция аяқталды!"
+},
+{
+"id": "l10",
+"who": "kid",
+"voice": "FGY2WhTYpPnrIDTdsKH5",
+"pitch": 3,
+"at": 50.0,
+"text": "Мама, тамақ бар ма?"
+},
+{
+"id": "l11a",
+"who": "max",
+"voice": "TX3LPaxmHKxFdv7VOQHJ",
+"at": 52.3,
+"text": "Ойбай, тағы басталды!"
+},
+{
+"id": "l11b",
+"who": "bok",
+"voice": "N2lVS1w4EtoT3dr4eOWO",
+"at": 52.3,
+"text": "Ойбай, тағы басталды!"
+},
+{
+"id": "l12",
+"who": "narrator",
+"voice": "KMUIPdxghSWOUWRT4NLe",
+"at": 55.3,
+"text": "Фрекен Бок — тазалық оңай, өмір қызық!",
+"sub": "Freken BOK — тазалық оңай, өмір қызық!"
+}
+]
