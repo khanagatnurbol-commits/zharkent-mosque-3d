@@ -2,3 +2,4 @@ build/
 clips/*.mp4
 clips/run_*.log
 final/
+clips/fal-log.jsonl
