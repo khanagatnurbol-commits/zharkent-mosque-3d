@@ -1,0 +1,58 @@
+[
+{
+"id": "s07",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. The sponge hero jumps out heroically, blue cape flutters, bubbles and droplets fly, camera tilts up. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s07.png"
+},
+{
+"id": "s08",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. Sponge hero points at the monster and speaks with a confident grin, mouth moving, cape moving gently. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s08.png"
+},
+{
+"id": "s10",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. Slow motion acrobatic dodge between grease drops, landing on a greasy plate, cape swirling. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s10.png"
+},
+{
+"id": "s14",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. Water rinses plates to a sparkle, the monster shrinks and runs away, sponge hero shouts, mouth moving. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s14.png"
+},
+{
+"id": "s19",
+"sec": 5,
+"prompt": "The blue trash-bag character keeps EXACTLY its design: shiny BLUE polyethylene body, yellow drawstring bow on top, white gloves, blue-white sneakers. Any trash bag in the scene stays BLUE, never black. The blue bag character pulls the yellow drawstrings tight from both sides, the BLUE bag closes over the small grumpy goo monster and the trash, then he says something proudly, mouth moving. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s19.png"
+},
+{
+"id": "s20",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. The blue trash-bag character keeps EXACTLY its design: shiny BLUE polyethylene body, yellow drawstring bow on top, white gloves, blue-white sneakers. Any trash bag in the scene stays BLUE, never black. They high-five, sparkles burst, both laugh. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s20.png"
+},
+{
+"id": "s24",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. The blue trash-bag character keeps EXACTLY its design: shiny BLUE polyethylene body, yellow drawstring bow on top, white gloves, blue-white sneakers. Any trash bag in the scene stays BLUE, never black. Their eyes widen, they look at each other and say together in panic, mouths moving. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s24.png"
+},
+{
+"id": "s25",
+"sec": 5,
+"prompt": "The sponge hero keeps EXACTLY the design from the first frame for the whole clip: soft wavy-edged sponge body (not a rectangle), green scrub layer on its back, big brown eyes, blue cape, white gloves, blue-white sneakers, thin bare yellow legs, NO pants, NO shorts, NO tie, NO shirt, NO buck teeth. The blue trash-bag character keeps EXACTLY its design: shiny BLUE polyethylene body, yellow drawstring bow on top, white gloves, blue-white sneakers. Any trash bag in the scene stays BLUE, never black. Slow gentle camera push-in toward the products, the sponge hero smiles proudly with arms crossed, the bag character gives a thumbs up and winks, soft blue and gold light sparkles. Products stay sharp and unchanged. Premium cinematic 3D animation, smooth natural motion, soft cinematic light, depth of field.",
+"negative": "SpongeBob, square pants, brown shorts, red tie, white shirt, buck teeth, rectangular body, black bag, character redesign, morphing, extra limbs, distorted face, garbled text, watermark, blurry",
+"image": "../keyframes/s25.png"
+}
+]

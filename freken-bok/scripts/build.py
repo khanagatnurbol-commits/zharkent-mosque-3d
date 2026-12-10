@@ -12,9 +12,9 @@ FX = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
 def run(*a): subprocess.run(['ffmpeg', '-y', '-v', 'error', *a], check=True)
 
 # per-shot edit params: speed and source offset (s)
-EDIT = {'s03': (1.5, 0.0), 's07': (1.25, 0.0), 's09': (1.3, 0.0), 's10': (0.9, 0.3),
-        's13': (1.2, 0.0), 's17': (1.3, 0.0), 's18': (1.3, 0.0), 's19': (1.25, 0.0),
-        's20': (1.3, 0.0), 's21': (1.0, 0.5), 's24': (1.0, 0.3)}
+EDIT = {'s03': (1.5, 0.0), 's07': (1.25, 0.0), 's09': (1.3, 0.0), 's10': (1.0, 0.0),
+        's13': (1.6, 0.0), 's17': (1.3, 0.0), 's18': (1.3, 0.0), 's19': (1.0, 0.0),
+        's20': (1.3, 1.0), 's21': (1.0, 0.5), 's24': (1.0, 0.3), 's25': (0.9, 0.0)}
 
 # 1. shots
 parts = []
@@ -22,7 +22,10 @@ for s in S:
     dur = round(s['t'][1] - s['t'][0], 3)
     sp, off = EDIT.get(s['id'], (1.0, 0.0))
     src, out = f"clips/{s['id']}.mp4", f"{B}/shots/{s['id']}.mp4"
-    vf = f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:flags=lanczos,setsar=1"
+    if os.path.exists(f"clips/kling/{s['id']}.mp4"): src = f"clips/kling/{s['id']}.mp4"  # identity-safe redo
+    vf = f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"
+    if s['id'] == 's25':  # 3s of motion, then hold the last good frame with a slow push-in
+        vf = f"trim=0:2.7,setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},tpad=stop_mode=clone:stop_duration=3.2,zoompan=z='1+0.00035*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},setsar=1"
     if os.path.exists(src):
         run('-ss', str(off), '-i', src, '-vf', vf, '-t', str(dur), '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', out)
     else:  # placeholder only so the cut can be reviewed; never shipped

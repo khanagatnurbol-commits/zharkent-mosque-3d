@@ -1,5 +1,5 @@
 build/
 clips/*.mp4
 clips/run_*.log
-final/
+final/*.mp4
 clips/fal-log.jsonl

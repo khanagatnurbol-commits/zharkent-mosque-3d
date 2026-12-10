@@ -323,12 +323,10 @@
 60
 ],
 "refs": [
-"../keyframes/s07",
-"../keyframes/s16",
-"sponge_pack",
+"../keyframes/old/s25_v3",
 "bag_roll"
 ],
-"key": "Close hero packshot, camera low and close to a clean wooden kitchen table. The products are LARGE and fill the middle of the vertical frame: a pack of yellow-green kitchen sponges (third reference) and a blue roll of drawstring trash bags (fourth reference), side by side, sharp and detailed. The sponge hero (first reference, about as tall as the products) stands on the left with arms crossed and a proud smile; the blue trash-bag character (second reference) stands on the right giving a thumbs up. Soft blue and golden glow behind them, blurred bright kitchen. The top 20 percent of the frame is soft blue light, empty for a logo. The table occupies only the bottom 15 percent.",
+"key": "Edit the first image only minimally: do not change the characters, their size, poses, faces or the background. Place the blue roll of trash bags from the second image (same size as the sponge pack) on the floor directly to the right of the sponge pack, between the sponge pack and the blue bag character's legs. Everything else stays pixel-identical.",
 "motion": "Slow push-in toward the products, gentle blue and gold light glows, characters smile."
 }
 ]
