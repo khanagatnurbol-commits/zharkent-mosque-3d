@@ -1,27 +1,324 @@
 [
-{"id":"s01","t":[0,3],"refs":["kitchen_dirty","family"],"key":"Fast push-in from the kitchen doorway into a messy bright kitchen: scattered food scraps on the wooden table, greasy plates, overflowing trash bin, dirty pans; the young mother (dark hair in a bun, light t-shirt, blue-grey apron) in the middle ground, shocked, hands on cheeks.","motion":"Camera rushes fast through the doorway and dolly-zooms onto the mother's shocked face, she gasps and speaks, mouth moving."},
-{"id":"s02","t":[3,5],"refs":["family","family_faces"],"key":"Medium shot of the three kids (older boy in grey hoodie, little girl in pink with two pigtails, younger boy in light-blue hoodie) standing next to the messy table, looking at each other with innocent guilty faces.","motion":"Kids exchange guilty glances, blink, the older boy slowly steps backwards."},
-{"id":"s03","t":[5,7],"refs":["family","kitchen_dirty"],"key":"The three kids run out through the kitchen door, the mother in foreground with hands on hips looking at the mess.","motion":"Kids sprint out the door one after another, mother puts hands on hips, camera pans to the dirty dishes."},
-{"id":"s04","t":[7,9],"refs":["kirmurin_sheet","kitchen_dirty"],"key":"Extreme macro of a greasy plate with brown sauce and fat droplets, the sauce starts bubbling and forming a blob.","motion":"Macro: grease droplets slide together and merge, sauce bubbles and rises into a gooey shape."},
-{"id":"s05","t":[9,11],"refs":["kirmurin_sheet","kitchen_dirty"],"key":"Low angle: the comedic greasy sauce monster (brown-orange glossy slime body with food bits, big eyes, goofy teeth, drip crown) rising from a pile of dirty dishes, arms spread wide, laughing.","motion":"The goo monster rises between the dishes, spreads arms wide and laughs, grease drops splash, mouth moving."},
-{"id":"s06","t":[11,14],"refs":["sponge_pack","max_sheet"],"key":"On a kitchen shelf, a pack of yellow-green kitchen sponges glows with blue light; one sponge with cartoon face opens its big brown eyes.","motion":"Slow push-in to the sponge pack, a blue light pulses, the sponge character opens its eyes and speaks determinedly, mouth moving."},
-{"id":"s07","t":[14,16.5],"refs":["max_sheet"],"key":"Low angle hero shot: the sponge superhero (yellow porous body, green scrub layer on back, wavy shape, big brown eyes, blue cape, white gloves, blue-white sneakers) leaps out from the shelf, soap bubbles and water droplets around.","motion":"The sponge hero jumps out heroically, blue cape flutters, bubbles and droplets fly, camera tilts up."},
-{"id":"s08","t":[16.5,19],"refs":["max_sheet","kirmurin_sheet"],"key":"Over-the-shoulder: the sponge hero lands on the counter facing the goo monster, pointing at him with a cocky grin.","motion":"Sponge hero points at the monster and speaks with a confident grin, mouth moving, cape moving gently."},
-{"id":"s09","t":[19,21],"refs":["kirmurin_sheet","kitchen_dirty"],"key":"The goo monster throws blobs of grease in all directions across the kitchen counter.","motion":"Monster flings grease blobs, droplets fly toward camera, comedic action."},
-{"id":"s10","t":[21,23],"refs":["max_sheet"],"key":"Slow motion: the sponge hero flips through flying grease droplets and lands on a dirty plate.","motion":"Slow motion acrobatic dodge between grease drops, landing on a greasy plate, cape swirling."},
-{"id":"s11","t":[23,25.5],"refs":["sponge_macro"],"key":"Photoreal product macro: a yellow kitchen sponge with green abrasive scrub layer and wavy shape on a wet wooden counter, porous texture visible, water droplets.","motion":"Slow macro orbit around the real sponge showing soft yellow pores and green abrasive layer."},
-{"id":"s12","t":[25.5,28],"refs":["sponge_macro","sponge_pack"],"key":"Product macro: water and dish soap poured onto the yellow-green sponge, rich white foam forming.","motion":"Water pours and soap drips, the sponge is squeezed and natural foam builds up, bubbles burst."},
-{"id":"s13","t":[28,30.5],"refs":["max_sheet","sponge_macro"],"key":"Close-up: the sponge hero scrubs a greasy plate, half of the plate already shiny clean, half dirty with brown sauce, foam.","motion":"Sponge hero scrubs energetically, grease disappears leaving clean shiny porcelain, foam bubbles."},
-{"id":"s14","t":[30.5,33],"refs":["max_sheet","kirmurin_sheet"],"key":"Sparkling clean plates rinsed with water in the sink; the shrinking goo monster flees into a trash pile; the sponge hero turns and calls out.","motion":"Water rinses plates to a sparkle, the monster shrinks and runs away, sponge hero shouts, mouth moving."},
-{"id":"s15","t":[33,35],"refs":["bag_roll"],"key":"A roll of blue drawstring trash bags with yellow ties standing on the kitchen counter, warm light.","motion":"Slow push-in on the blue bag roll, a sparkle of light runs across it."},
-{"id":"s16","t":[35,37],"refs":["bok_sheet","bag_roll"],"key":"The blue trash-bag character (shiny blue polyethylene body, yellow drawstring tie on top, big expressive eyes, white gloves, blue-white sneakers) jumps out next to the bag roll, giving a thumbs up.","motion":"Bag character pops out, plastic crinkles and stretches, lands and gives thumbs up, speaks boastfully, mouth moving."},
-{"id":"s17","t":[37,39],"refs":["bag_usage","bag_roll"],"key":"Hands tear a blue bag from the roll and open it over a grey trash bin, fitting it inside.","motion":"A blue bag is pulled off the roll, shaken open with crinkling plastic and fitted into the bin."},
-{"id":"s18","t":[39,41],"refs":["bag_usage"],"key":"Paper, food scraps and empty packaging being dropped into a grey bin lined with a blue bag.","motion":"Trash falls into the lined bin with realistic weight, the bag stretches."},
-{"id":"s19","t":[41,43],"refs":["bok_sheet","kirmurin_sheet"],"key":"The blue bag character has the goo monster and trash inside a blue bag and pulls the yellow drawstrings closed from both sides.","motion":"Bag character pulls the yellow ties tight, the bag closes over the struggling monster, says the line, mouth moving."},
-{"id":"s20","t":[43,44.5],"refs":["max_sheet","bok_sheet"],"key":"The sponge hero and the blue bag character give each other a high five on the clean counter, sparkles.","motion":"They high-five, sparkles burst, both laugh."},
-{"id":"s21","t":[44.5,47],"refs":["kitchen_clean","kitchen_dirty"],"key":"Wide shot of the bright kitchen transforming from messy to perfectly clean: shiny plates, clean table with flowers and green apples, clean sink.","motion":"Camera orbits 360 around the kitchen as mess magically disappears and everything turns spotless."},
-{"id":"s22","t":[47,49],"refs":["family","kitchen_clean"],"key":"The mother sits at the clean table happily sipping tea from a blue mug, steam rising, eyes closed.","motion":"Mother sips tea blissfully, steam rises, warm sunlight."},
-{"id":"s23","t":[49,52],"refs":["door_peek","family"],"key":"The three kids peek from behind the kitchen door, stacked heads; the youngest boy in light-blue hoodie holds a spoon and asks.","motion":"Kids peek in, the youngest boy raises a spoon and asks hopefully, mouth moving."},
-{"id":"s24","t":[52,54],"refs":["max_sheet","bok_sheet"],"key":"Comedic close-up: the sponge hero and the blue bag character look at each other with huge widened eyes.","motion":"Their eyes widen, they look at each other and say together in panic, mouths moving."},
-{"id":"s25","t":[54,60],"refs":["max_sheet","bok_sheet","sponge_pack","bag_roll"],"key":"Packshot on a clean kitchen table: the sponge pack and the blue bag roll in the center, the sponge hero on the left with crossed arms smiling, the bag character on the right with thumbs up; soft blue and gold background glow; empty space at the top for a logo.","motion":"Slow push-in toward the products, gentle blue and gold light glows, characters smile."}
+{
+"id": "s01",
+"t": [
+0,
+3
+],
+"refs": [
+"panels/p01_family_shock",
+"family"
+],
+"key": "Recreate the composition of the first reference image as a full vertical frame. Fast push-in from the kitchen doorway into a messy bright kitchen: scattered food scraps on the wooden table, greasy plates, overflowing trash bin, dirty pans; the young mother (dark hair in a bun, light t-shirt, blue-grey apron) in the middle ground, shocked, hands on cheeks.",
+"motion": "Camera rushes fast through the doorway and dolly-zooms onto the mother's shocked face, she gasps and speaks, mouth moving."
+},
+{
+"id": "s02",
+"t": [
+3,
+5
+],
+"refs": [
+"family",
+"family_faces"
+],
+"key": "Medium shot of the three kids (older boy in grey hoodie, little girl in pink with two pigtails, younger boy in light-blue hoodie) standing next to the messy table, looking at each other with innocent guilty faces.",
+"motion": "Kids exchange guilty glances, blink, the older boy slowly steps backwards."
+},
+{
+"id": "s03",
+"t": [
+5,
+7
+],
+"refs": [
+"family",
+"kitchen_dirty"
+],
+"key": "The three kids run out through the kitchen door, the mother in foreground with hands on hips looking at the mess.",
+"motion": "Kids sprint out the door one after another, mother puts hands on hips, camera pans to the dirty dishes."
+},
+{
+"id": "s04",
+"t": [
+7,
+9
+],
+"refs": [
+"kirmurin_sheet",
+"kitchen_dirty"
+],
+"key": "Extreme macro of a greasy plate with brown sauce and fat droplets, the sauce starts bubbling and forming a blob.",
+"motion": "Macro: grease droplets slide together and merge, sauce bubbles and rises into a gooey shape."
+},
+{
+"id": "s05",
+"t": [
+9,
+11
+],
+"refs": [
+"panels/p02_kirmurin",
+"kirmurin_sheet"
+],
+"key": "Recreate the composition of the first reference image as a full vertical frame. Low angle: the comedic greasy sauce monster (brown-orange glossy slime body with food bits, big eyes, goofy teeth, drip crown) rising from a pile of dirty dishes, arms spread wide, laughing.",
+"motion": "The goo monster rises between the dishes, spreads arms wide and laughs, grease drops splash, mouth moving."
+},
+{
+"id": "s06",
+"t": [
+11,
+14
+],
+"refs": [
+"sponge_pack",
+"max_sheet"
+],
+"key": "On a kitchen shelf, a pack of yellow-green kitchen sponges glows with blue light; one sponge with cartoon face opens its big brown eyes.",
+"motion": "Slow push-in to the sponge pack, a blue light pulses, the sponge character opens its eyes and speaks determinedly, mouth moving."
+},
+{
+"id": "s07",
+"t": [
+14,
+16.5
+],
+"refs": [
+"panels/p03_max_hero",
+"max_sheet"
+],
+"key": "Recreate the composition of the first reference image as a full vertical frame. Low angle hero shot: the sponge superhero (yellow porous body, green scrub layer on back, wavy shape, big brown eyes, blue cape, white gloves, blue-white sneakers) leaps out from the shelf, soap bubbles and water droplets around.",
+"motion": "The sponge hero jumps out heroically, blue cape flutters, bubbles and droplets fly, camera tilts up."
+},
+{
+"id": "s08",
+"t": [
+16.5,
+19
+],
+"refs": [
+"max_sheet",
+"kirmurin_sheet"
+],
+"key": "Over-the-shoulder: the sponge hero lands on the counter facing the goo monster, pointing at him with a cocky grin.",
+"motion": "Sponge hero points at the monster and speaks with a confident grin, mouth moving, cape moving gently."
+},
+{
+"id": "s09",
+"t": [
+19,
+21
+],
+"refs": [
+"kirmurin_sheet",
+"kitchen_dirty"
+],
+"key": "The goo monster throws blobs of grease in all directions across the kitchen counter.",
+"motion": "Monster flings grease blobs, droplets fly toward camera, comedic action."
+},
+{
+"id": "s10",
+"t": [
+21,
+23
+],
+"refs": [
+"max_sheet"
+],
+"key": "Slow motion: the sponge hero flips through flying grease droplets and lands on a dirty plate.",
+"motion": "Slow motion acrobatic dodge between grease drops, landing on a greasy plate, cape swirling."
+},
+{
+"id": "s11",
+"t": [
+23,
+25.5
+],
+"refs": [
+"sponge_macro"
+],
+"key": "Photoreal product macro: a yellow kitchen sponge with green abrasive scrub layer and wavy shape on a wet wooden counter, porous texture visible, water droplets.",
+"motion": "Slow macro orbit around the real sponge showing soft yellow pores and green abrasive layer."
+},
+{
+"id": "s12",
+"t": [
+25.5,
+28
+],
+"refs": [
+"sponge_macro",
+"sponge_pack"
+],
+"key": "Product macro: water and dish soap poured onto the yellow-green sponge, rich white foam forming.",
+"motion": "Water pours and soap drips, the sponge is squeezed and natural foam builds up, bubbles burst."
+},
+{
+"id": "s13",
+"t": [
+28,
+30.5
+],
+"refs": [
+"max_sheet",
+"sponge_macro"
+],
+"key": "Close-up: the sponge hero scrubs a greasy plate, half of the plate already shiny clean, half dirty with brown sauce, foam.",
+"motion": "Sponge hero scrubs energetically, grease disappears leaving clean shiny porcelain, foam bubbles."
+},
+{
+"id": "s14",
+"t": [
+30.5,
+33
+],
+"refs": [
+"max_sheet",
+"kirmurin_sheet"
+],
+"key": "Sparkling clean plates rinsed with water in the sink; the shrinking goo monster flees into a trash pile; the sponge hero turns and calls out.",
+"motion": "Water rinses plates to a sparkle, the monster shrinks and runs away, sponge hero shouts, mouth moving."
+},
+{
+"id": "s15",
+"t": [
+33,
+35
+],
+"refs": [
+"bag_roll"
+],
+"key": "A roll of blue drawstring trash bags with yellow ties standing on the kitchen counter, warm light.",
+"motion": "Slow push-in on the blue bag roll, a sparkle of light runs across it."
+},
+{
+"id": "s16",
+"t": [
+35,
+37
+],
+"refs": [
+"panels/p04_bok_hero",
+"bok_sheet"
+],
+"key": "Recreate the composition of the first reference image as a full vertical frame. The blue trash-bag character (shiny blue polyethylene body, yellow drawstring tie on top, big expressive eyes, white gloves, blue-white sneakers) jumps out next to the bag roll, giving a thumbs up.",
+"motion": "Bag character pops out, plastic crinkles and stretches, lands and gives thumbs up, speaks boastfully, mouth moving."
+},
+{
+"id": "s17",
+"t": [
+37,
+39
+],
+"refs": [
+"bag_usage",
+"bag_roll"
+],
+"key": "Hands tear a blue bag from the roll and open it over a grey trash bin, fitting it inside.",
+"motion": "A blue bag is pulled off the roll, shaken open with crinkling plastic and fitted into the bin."
+},
+{
+"id": "s18",
+"t": [
+39,
+41
+],
+"refs": [
+"bag_usage"
+],
+"key": "Paper, food scraps and empty packaging being dropped into a grey bin lined with a blue bag.",
+"motion": "Trash falls into the lined bin with realistic weight, the bag stretches."
+},
+{
+"id": "s19",
+"t": [
+41,
+43
+],
+"refs": [
+"bok_sheet",
+"kirmurin_sheet"
+],
+"key": "The blue bag character has the goo monster and trash inside a blue bag and pulls the yellow drawstrings closed from both sides.",
+"motion": "Bag character pulls the yellow ties tight, the bag closes over the struggling monster, says the line, mouth moving."
+},
+{
+"id": "s20",
+"t": [
+43,
+44.5
+],
+"refs": [
+"max_sheet",
+"bok_sheet"
+],
+"key": "The sponge hero and the blue bag character give each other a high five on the clean counter, sparkles.",
+"motion": "They high-five, sparkles burst, both laugh."
+},
+{
+"id": "s21",
+"t": [
+44.5,
+47
+],
+"refs": [
+"kitchen_clean",
+"kitchen_dirty"
+],
+"key": "Wide shot of the bright kitchen transforming from messy to perfectly clean: shiny plates, clean table with flowers and green apples, clean sink.",
+"motion": "Camera orbits 360 around the kitchen as mess magically disappears and everything turns spotless."
+},
+{
+"id": "s22",
+"t": [
+47,
+49
+],
+"refs": [
+"family",
+"kitchen_clean"
+],
+"key": "The mother sits at the clean table happily sipping tea from a blue mug, steam rising, eyes closed.",
+"motion": "Mother sips tea blissfully, steam rises, warm sunlight."
+},
+{
+"id": "s23",
+"t": [
+49,
+52
+],
+"refs": [
+"door_peek",
+"family"
+],
+"key": "The three kids peek from behind the kitchen door, stacked heads; the youngest boy in light-blue hoodie holds a spoon and asks.",
+"motion": "Kids peek in, the youngest boy raises a spoon and asks hopefully, mouth moving."
+},
+{
+"id": "s24",
+"t": [
+52,
+54
+],
+"refs": [
+"max_sheet",
+"bok_sheet"
+],
+"key": "Comedic close-up: the sponge hero and the blue bag character look at each other with huge widened eyes.",
+"motion": "Their eyes widen, they look at each other and say together in panic, mouths moving."
+},
+{
+"id": "s25",
+"t": [
+54,
+60
+],
+"refs": [
+"panels/p10_packshot",
+"max_sheet",
+"bok_sheet"
+],
+"key": "Recreate the composition of the first reference image as a full vertical frame. Packshot on a clean kitchen table: the sponge pack and the blue bag roll in the center, the sponge hero on the left with crossed arms smiling, the bag character on the right with thumbs up; soft blue and gold background glow; empty space at the top for a logo.",
+"motion": "Slow push-in toward the products, gentle blue and gold light glows, characters smile."
+}
 ]
